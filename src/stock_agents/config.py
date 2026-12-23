@@ -81,6 +81,7 @@ class ModelsConfig(StrictModel):
 class DataConfig(StrictModel):
     cache_dir: Path
     price_start: date
+    predecessor_ciks: dict[str, list[int]] = Field(default_factory=dict)
 
     @property
     def cache_path(self) -> Path:

@@ -206,7 +206,7 @@ Compare vector-only, hybrid, and hybrid + reranking, and publish the table in th
 | Prices | yfinance | Unofficial and can break; cache everything |
 | Financials | SEC EDGAR `companyfacts` API | Free, no key. Use the `filed` date for `as_of` |
 | Filings | SEC EDGAR | Needs a User-Agent with contact details; respect rate limits |
-| News | Alpaca news API | Confirm free access and history in phase 1 |
+| News | Alpaca news API | Free access confirmed. History starts 29 April 2026 (see below) |
 | Paper trading | Alpaca paper account | Needed from phase 7 |
 
 Put each source behind an interface (`PriceProvider`, `FundamentalsProvider`, `NewsProvider`) so it can be replaced.
@@ -216,6 +216,11 @@ Put each source behind an interface (`PriceProvider`, `FundamentalsProvider`, `N
 - Q4 is often not reported separately. Derive it as full year minus the first nine months.
 - Restated values appear later. Use only facts with `filed <= as_of`.
 - yfinance fundamentals show today's view, so never use them in backtests.
+
+**News findings (checked 23 December 2026):**
+- Alpaca returned no articles from before 29 April 2026, so test B cannot start earlier. It is not known whether this start date moves, so keep every downloaded article.
+- Alphabet's news is listed under `GOOG`, not `GOOGL`.
+- 200 requests per minute. Articles may have only a headline and a short summary.
 
 ## 7. Models
 

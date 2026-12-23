@@ -5,20 +5,18 @@ that before caching. The cached rows then never change, and none of them reveal 
 or dividend that came later. Use `analysis.prices.adjust_prices` to compare over time.
 """
 
-import re
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Protocol
-from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
 
-NEW_YORK = ZoneInfo("America/New_York")
+from stock_agents.data.common import NEW_YORK, is_valid_ticker
+
 # The market closes at 16:00. Wait until volumes have settled before trusting a day's bar.
 DAY_COMPLETE_AT = time(18, 0)
-TICKER_PATTERN = re.compile(r"[A-Z][A-Z0-9.\-]{0,9}")
 
 PRICE_COLUMNS = ["open", "high", "low", "close"]
 COLUMNS = [*PRICE_COLUMNS, "volume", "dividend", "split"]
@@ -89,7 +87,7 @@ class YahooPriceProvider:
         self._now = now
 
     def get_prices(self, ticker: str, as_of: date) -> pd.DataFrame:
-        if not TICKER_PATTERN.fullmatch(ticker):
+        if not is_valid_ticker(ticker):
             raise PriceDataError(f"not a valid ticker: {ticker!r}")
         needed_through = min(as_of, self._last_complete_day())
         prices = self._read_cache(ticker, needed_through)

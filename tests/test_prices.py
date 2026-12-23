@@ -4,7 +4,8 @@ import pandas as pd
 import pytest
 
 from stock_agents.analysis.prices import adjust_prices
-from stock_agents.data.prices import NEW_YORK, PriceDataError, YahooPriceProvider
+from stock_agents.data.common import NEW_YORK
+from stock_agents.data.prices import PriceDataError, YahooPriceProvider
 
 START = date(2024, 1, 1)
 EVENING = datetime(2024, 1, 8, 20, 0, tzinfo=NEW_YORK)

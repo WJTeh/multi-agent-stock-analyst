@@ -5,6 +5,7 @@ import pytest
 def raw_config() -> dict:
     """A minimal config with made-up model names, as parsed from YAML."""
     return {
+        "demo_tickers": ["AAA"],
         "models": {
             "profiles": {
                 "small": {
@@ -24,5 +25,5 @@ def raw_config() -> dict:
             },
             "default": "small",
             "roles": {"judge": "big"},
-        }
+        },
     }

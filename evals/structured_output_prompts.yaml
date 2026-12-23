@@ -1,0 +1,40 @@
+# 20 fixed prompts for the structured-output test (SPEC.md section 7).
+# All companies, figures and passages are invented, so answers cannot come from memory.
+# Each prompt is `instructions[schema]` followed by one of the inputs.
+instructions:
+  ArticleLabel: >-
+    Label the sentiment of this news article for the named stock: -1 negative, 0 neutral,
+    1 positive. Also give its relevance to the stock, from 0 to 1.
+  MetricSummary: >-
+    Explain these calculated metrics to an investor in two or three sentences.
+    Use only the numbers given. Do not calculate anything new.
+  RelevanceGrade: >-
+    Decide whether the filing passage helps answer the question, and give a short reason.
+  JudgeDecision: >-
+    Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and
+    cite the IDs of the evidence you relied on.
+inputs:
+  ArticleLabel:
+    - "Stock: Northwind Tools. Article: Northwind Tools raised its full-year profit forecast after record orders."
+    - "Stock: Halden Foods. Article: Halden Foods recalls 2 million jars of sauce; regulators open an inquiry."
+    - "Stock: Corvid Air. Article: Corvid Air will hold its annual meeting on 14 May in Denver."
+    - "Stock: Pella Chips. Article: Ten stocks to watch this week, including Pella Chips, Orrin Bank and Vasco Energy."
+    - "Stock: Lumen Rail. Article: Lumen Rail beat revenue estimates but cut its outlook, citing weak freight demand."
+  MetricSummary:
+    - "Revenue growth (12 months): 12.4%. Net margin change: -1.8 points. Return on equity: 17.2%."
+    - "Close: 84.10. SMA50: 88.70. SMA200: 93.20. RSI(14): 27.5. MACD histogram: -0.42."
+    - "Debt / equity: 2.6. Free cash flow yield: 1.4%. P/E against 5-year median: 1.31x."
+    - "Six-month momentum: +14.9%. OBV slope: rising. RSI(14): 74.0. MACD histogram: 0.18."
+    - "Revenue growth (12 months): -3.1%. Return on equity: unavailable (negative equity). Free cash flow yield: 6.2%."
+  RelevanceGrade:
+    - "Question: Why did gross margin fall? Passage: Gross margin declined to 38% from 41% because of higher freight and resin costs."
+    - "Question: Why did gross margin fall? Passage: Our headquarters is a leased building of 210,000 square feet in Ohio."
+    - "Question: How large is customer concentration? Passage: One distributor accounted for 23% of net sales in the year."
+    - "Question: What is the dividend policy? Passage: We compete with several larger companies that have greater resources."
+    - "Question: What drove revenue growth? Passage: Net sales rose, mainly from higher unit volumes in Europe, partly offset by currency."
+  JudgeDecision:
+    - "Base score: 0.31. Bull: revenue growth is strong [F1] and the trend is up [T1]. Bear: the valuation is above its median [F6]."
+    - "Base score: -0.22. Bull: cash flow yield is high [F5]. Bear: revenue is shrinking [F1] and a key contract was lost [C12]."
+    - "Base score: 0.05. Bull: sentiment is improving [S1]. Bear: debt is high [F4] and RSI is overbought [T4]."
+    - "Base score: 0.62. Bull: margins widened [F2], the trend is up [T1]. Bear: a lawsuit may be costly [C7]."
+    - "Base score: -0.40. Bull: the share price is oversold [T4]. Bear: margins fell [F2] because of input costs [C3]."

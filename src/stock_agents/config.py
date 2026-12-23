@@ -78,6 +78,7 @@ class ModelsConfig(StrictModel):
 
 
 class Config(StrictModel):
+    demo_tickers: list[str]
     models: ModelsConfig
 
 

@@ -1,3 +1,6 @@
+# Stocks used in the demo, evaluations and backtests.
+demo_tickers: [AAPL, MSFT, NVDA, GOOGL, AMZN, WMT, KO, JNJ, CAT, XOM]
+
 # Model settings. No model name may appear anywhere else in the code.
 models:
   # Named model setups. The model tests in evals/ compare these.

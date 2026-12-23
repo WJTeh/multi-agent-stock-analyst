@@ -235,6 +235,7 @@ The hardware is an RTX 4060 Ti with 8 GB of VRAM.
 - Load models through one factory function that reads config. Support Ollama and one hosted API.
 - Set the Ollama context length explicitly. Start at 8192 tokens and keep each prompt under about 6000.
 - Run `ollama ps` during a real call. If the model is not 100% on GPU, use the fallback or reduce the context length.
+- Accepted exception: `qwen3.5:9b` runs 87% on GPU at 8192 tokens. It reaches 100% at 4096, but then 6000-token prompts do not fit. It took 4.7 s on a 5,500-token prompt, against 2.8 s for `qwen3.5:4b`, and gave more balanced judge answers in the phase 1 test. Recheck after the phase 4 model tests.
 - Do tool calls and structured output in separate steps. Combining them is unreliable on small models.
 - If output fails validation, retry once with the error message, then mark that analyst as failed.
 - Branches are parallel in the graph, but one GPU may still process LLM calls one at a time.

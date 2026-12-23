@@ -1,0 +1,272 @@
+{
+  "summary": {
+    "profile": "local",
+    "provider": "ollama",
+    "model": "qwen3.5:9b",
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "temperature": 0.0,
+    "seed": 42,
+    "reasoning": false,
+    "base_url": null,
+    "timeout_seconds": 300,
+    "cases": 20,
+    "valid_first_try": 1.0,
+    "valid_after_retry": 1.0,
+    "passed": true,
+    "median_seconds": 1.92,
+    "max_seconds": 4.0,
+    "load_seconds": 7.48,
+    "gpu_share": 0.873
+  },
+  "cases": [
+    {
+      "schema": "ArticleLabel",
+      "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Northwind Tools. Article: Northwind Tools raised its full-year profit forecast after record orders.",
+      "seconds": 0.85,
+      "attempts": 1,
+      "answer": {
+        "label": 1,
+        "relevance": 1.0
+      }
+    },
+    {
+      "schema": "ArticleLabel",
+      "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Halden Foods. Article: Halden Foods recalls 2 million jars of sauce; regulators open an inquiry.",
+      "seconds": 0.71,
+      "attempts": 1,
+      "answer": {
+        "label": -1,
+        "relevance": 1.0
+      }
+    },
+    {
+      "schema": "ArticleLabel",
+      "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Corvid Air. Article: Corvid Air will hold its annual meeting on 14 May in Denver.",
+      "seconds": 0.71,
+      "attempts": 1,
+      "answer": {
+        "label": 0,
+        "relevance": 1.0
+      }
+    },
+    {
+      "schema": "ArticleLabel",
+      "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Pella Chips. Article: Ten stocks to watch this week, including Pella Chips, Orrin Bank and Vasco Energy.",
+      "seconds": 0.71,
+      "attempts": 1,
+      "answer": {
+        "label": 0,
+        "relevance": 0.5
+      }
+    },
+    {
+      "schema": "ArticleLabel",
+      "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Lumen Rail. Article: Lumen Rail beat revenue estimates but cut its outlook, citing weak freight demand.",
+      "seconds": 0.7,
+      "attempts": 1,
+      "answer": {
+        "label": -1,
+        "relevance": 1.0
+      }
+    },
+    {
+      "schema": "MetricSummary",
+      "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nRevenue growth (12 months): 12.4%. Net margin change: -1.8 points. Return on equity: 17.2%.",
+      "seconds": 3.15,
+      "attempts": 1,
+      "answer": {
+        "summary": "The company achieved a 12.4% revenue growth over the last 12 months, though net margins decreased by 1.8 percentage points during this period. Despite the margin compression, the business maintained a strong Return on Equity of 17.2%.",
+        "metrics_used": [
+          "Revenue growth (12 months): 12.4%",
+          "Net margin change: -1.8 points",
+          "Return on equity: 17.2%"
+        ]
+      }
+    },
+    {
+      "schema": "MetricSummary",
+      "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nClose: 84.10. SMA50: 88.70. SMA200: 93.20. RSI(14): 27.5. MACD histogram: -0.42.",
+      "seconds": 4.0,
+      "attempts": 1,
+      "answer": {
+        "summary": "The stock is trading at $84.10, significantly below its 50-day ($88.70) and 200-day ($93.20) moving averages, indicating a downtrend. Technical indicators reinforce this weakness with an RSI of 27.5 showing oversold conditions and a negative MACD histogram of -0.42.",
+        "metrics_used": [
+          "Close: 84.10",
+          "SMA50: 88.70",
+          "SMA200: 93.20",
+          "RSI(14): 27.5",
+          "MACD histogram: -0.42"
+        ]
+      }
+    },
+    {
+      "schema": "MetricSummary",
+      "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nDebt / equity: 2.6. Free cash flow yield: 1.4%. P/E against 5-year median: 1.31x.",
+      "seconds": 2.44,
+      "attempts": 1,
+      "answer": {
+        "summary": "The company carries a debt-to-equity ratio of 2.6, indicating significant leverage relative to its equity base.",
+        "metrics_used": [
+          "Debt / equity: 2.6",
+          "Free cash flow yield: 1.4%",
+          "P/E against 5-year median: 1.31x"
+        ]
+      }
+    },
+    {
+      "schema": "MetricSummary",
+      "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nSix-month momentum: +14.9%. OBV slope: rising. RSI(14): 74.0. MACD histogram: 0.18.",
+      "seconds": 2.62,
+      "attempts": 1,
+      "answer": {
+        "summary": "The stock has gained 14.9% over the last six months, showing a rising OBV slope and an RSI of 74.0, while the MACD histogram stands at 0.18.",
+        "metrics_used": [
+          "+14.9%",
+          "rising",
+          "74.0",
+          "0.18"
+        ]
+      }
+    },
+    {
+      "schema": "MetricSummary",
+      "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nRevenue growth (12 months): -3.1%. Return on equity: unavailable (negative equity). Free cash flow yield: 6.2%.",
+      "seconds": 2.46,
+      "attempts": 1,
+      "answer": {
+        "summary": "The company experienced a revenue decline of 3.1% over the last 12 months and currently has negative equity, making its return on equity unavailable. However, it maintains a positive free cash flow yield of 6.2%.",
+        "metrics_used": [
+          "-3.1%",
+          "negative equity",
+          "6.2%"
+        ]
+      }
+    },
+    {
+      "schema": "RelevanceGrade",
+      "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: Why did gross margin fall? Passage: Gross margin declined to 38% from 41% because of higher freight and resin costs.",
+      "seconds": 1.29,
+      "attempts": 1,
+      "answer": {
+        "relevant": true,
+        "reason": "The passage directly answers the question by stating that the decline in gross margin was caused by higher freight and resin costs."
+      }
+    },
+    {
+      "schema": "RelevanceGrade",
+      "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: Why did gross margin fall? Passage: Our headquarters is a leased building of 210,000 square feet in Ohio.",
+      "seconds": 1.34,
+      "attempts": 1,
+      "answer": {
+        "relevant": false,
+        "reason": "The passage describes the company's physical location and lease details, which has no connection to financial metrics like gross margin."
+      }
+    },
+    {
+      "schema": "RelevanceGrade",
+      "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: How large is customer concentration? Passage: One distributor accounted for 23% of net sales in the year.",
+      "seconds": 1.29,
+      "attempts": 1,
+      "answer": {
+        "relevant": true,
+        "reason": "The passage directly quantifies customer concentration by stating that a single distributor accounts for 23% of net sales."
+      }
+    },
+    {
+      "schema": "RelevanceGrade",
+      "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: What is the dividend policy? Passage: We compete with several larger companies that have greater resources.",
+      "seconds": 1.17,
+      "attempts": 1,
+      "answer": {
+        "relevant": false,
+        "reason": "The passage discusses competition and company resources but does not mention dividends or any financial distribution policies."
+      }
+    },
+    {
+      "schema": "RelevanceGrade",
+      "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: What drove revenue growth? Passage: Net sales rose, mainly from higher unit volumes in Europe, partly offset by currency.",
+      "seconds": 1.41,
+      "attempts": 1,
+      "answer": {
+        "relevant": true,
+        "reason": "The passage directly attributes revenue growth (net sales) to higher unit volumes in Europe and notes the mitigating effect of currency fluctuations."
+      }
+    },
+    {
+      "schema": "JudgeDecision",
+      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.31. Bull: revenue growth is strong [F1] and the trend is up [T1]. Bear: the valuation is above its median [F6].",
+      "seconds": 3.95,
+      "attempts": 1,
+      "answer": {
+        "adjustment": -0.05,
+        "reason": "The bull case highlights strong revenue growth (F1) and an upward trend (T1), which are positive indicators for future performance. However, the bear case points to a valuation above its median (F6), suggesting the stock may be overpriced relative to historical norms or peers. While high valuation is a significant concern, it does not necessarily negate strong growth; rather, it implies limited upside potential if earnings don't accelerate further. Therefore, the negative impact of the high valuation slightly outweighs the positive momentum from revenue growth in this specific context.",
+        "evidence_ids": [
+          "F1",
+          "T1",
+          "F6"
+        ]
+      }
+    },
+    {
+      "schema": "JudgeDecision",
+      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: -0.22. Bull: cash flow yield is high [F5]. Bear: revenue is shrinking [F1] and a key contract was lost [C12].",
+      "seconds": 3.55,
+      "attempts": 1,
+      "answer": {
+        "adjustment": 0.0,
+        "reason": "The base score of -0.22 reflects the negative impact of shrinking revenue (F1) and the lost key contract (C12). However, the high cash flow yield (F5) provides a significant counterweight, suggesting strong liquidity and operational efficiency that can offset top-line concerns. Since the bull case (strong cash generation) effectively balances the bear case (revenue decline and contract loss), no further adjustment to the base score is necessary.",
+        "evidence_ids": [
+          "F5",
+          "F1",
+          "C12"
+        ]
+      }
+    },
+    {
+      "schema": "JudgeDecision",
+      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.05. Bull: sentiment is improving [S1]. Bear: debt is high [F4] and RSI is overbought [T4].",
+      "seconds": 3.08,
+      "attempts": 1,
+      "answer": {
+        "adjustment": -0.08,
+        "reason": "The bear case carries more weight because the high debt level (F4) represents a fundamental structural risk that could limit future growth regardless of sentiment, and the overbought RSI (T4) indicates an immediate technical correction risk. While improving sentiment (S1) is positive, it is often less reliable as a standalone driver compared to balance sheet health in this context.",
+        "evidence_ids": [
+          "S1",
+          "F4",
+          "T4"
+        ]
+      }
+    },
+    {
+      "schema": "JudgeDecision",
+      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.62. Bull: margins widened [F2], the trend is up [T1]. Bear: a lawsuit may be costly [C7].",
+      "seconds": 2.67,
+      "attempts": 1,
+      "answer": {
+        "adjustment": -0.05,
+        "reason": "While margin expansion (F2) and an upward trend (T1) provide positive momentum, the potential cost of a lawsuit (C7) introduces a significant near-term risk that could offset some of the bullish sentiment. The negative adjustment reflects this downside uncertainty without completely negating the positive fundamentals.",
+        "evidence_ids": [
+          "F2",
+          "T1",
+          "C7"
+        ]
+      }
+    },
+    {
+      "schema": "JudgeDecision",
+      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: -0.40. Bull: the share price is oversold [T4]. Bear: margins fell [F2] because of input costs [C3].",
+      "seconds": 3.88,
+      "attempts": 1,
+      "answer": {
+        "adjustment": 0.1,
+        "reason": "The bear case regarding falling margins due to input costs (F2, C3) is a fundamental operational issue that typically has a more lasting negative impact on earnings than the temporary technical condition of an oversold share price (T4). While the oversold status suggests potential short-term rebound value, it does not correct for the underlying profitability deterioration. Therefore, while the base score is negative (-0.40), the evidence of input cost pressures warrants a slight upward adjustment to reflect the severity of the fundamental headwind relative to the technical bounce.",
+        "evidence_ids": [
+          "T4",
+          "F2",
+          "C3"
+        ]
+      }
+    }
+  ]
+}

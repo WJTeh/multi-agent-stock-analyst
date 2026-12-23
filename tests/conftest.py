@@ -1,0 +1,28 @@
+import pytest
+
+
+@pytest.fixture
+def raw_config() -> dict:
+    """A minimal config with made-up model names, as parsed from YAML."""
+    return {
+        "models": {
+            "profiles": {
+                "small": {
+                    "provider": "ollama",
+                    "model": "fake-local",
+                    "num_ctx": 4096,
+                    "num_predict": 512,
+                    "temperature": 0.1,
+                    "seed": 7,
+                },
+                "big": {
+                    "provider": "anthropic",
+                    "model": "fake-hosted",
+                    "max_tokens": 1000,
+                    "effort": "low",
+                },
+            },
+            "default": "small",
+            "roles": {"judge": "big"},
+        }
+    }

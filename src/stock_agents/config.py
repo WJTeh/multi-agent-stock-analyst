@@ -1,0 +1,85 @@
+"""Load and validate config.yaml."""
+
+from pathlib import Path
+from typing import Annotated, Literal, Self
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config.yaml"
+
+# The LLM nodes in SPEC.md section 3, plus the retrieval grader from section 5.
+Role = Literal[
+    "router",
+    "technical_analyst",
+    "financial_analyst",
+    "sentiment_analyst",
+    "retrieval_grader",
+    "bull",
+    "bear",
+    "judge",
+    "report_writer",
+    "qa_agent",
+]
+
+
+class StrictModel(BaseModel):
+    """Reject unknown keys, so a typo in the config fails at startup."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class OllamaProfile(StrictModel):
+    provider: Literal["ollama"]
+    model: str
+    num_ctx: int = Field(gt=0)
+    num_predict: int = Field(gt=0)
+    temperature: float = Field(default=0, ge=0)
+    seed: int | None = None
+    reasoning: bool = False
+    base_url: str | None = None
+    timeout_seconds: float = Field(default=300, gt=0)
+
+    @model_validator(mode="after")
+    def output_fits_in_context(self) -> Self:
+        if self.num_predict >= self.num_ctx:
+            raise ValueError("num_predict must be smaller than num_ctx")
+        return self
+
+
+class AnthropicProfile(StrictModel):
+    """Has no temperature setting because current Claude models reject it."""
+
+    provider: Literal["anthropic"]
+    model: str
+    max_tokens: int = Field(gt=0)
+    effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
+    timeout_seconds: float = Field(default=300, gt=0)
+
+
+ModelProfile = Annotated[OllamaProfile | AnthropicProfile, Field(discriminator="provider")]
+
+
+class ModelsConfig(StrictModel):
+    profiles: dict[str, ModelProfile]
+    default: str
+    roles: dict[Role, str] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def referenced_profiles_exist(self) -> Self:
+        unknown = {self.default, *self.roles.values()} - self.profiles.keys()
+        if unknown:
+            raise ValueError(f"unknown model profiles: {sorted(unknown)}")
+        return self
+
+    def for_role(self, role: Role) -> ModelProfile:
+        return self.profiles[self.roles.get(role, self.default)]
+
+
+class Config(StrictModel):
+    models: ModelsConfig
+
+
+def load_config(path: Path = DEFAULT_CONFIG_PATH) -> Config:
+    return Config.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))

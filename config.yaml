@@ -1,0 +1,47 @@
+# Model settings. No model name may appear anywhere else in the code.
+models:
+  # Named model setups. The model tests in evals/ compare these.
+  profiles:
+    local:
+      provider: ollama
+      model: qwen3.5:9b
+      num_ctx: 8192 # context window: prompt + output
+      num_predict: 2048 # output limit; leaves about 6000 tokens for the prompt
+      temperature: 0
+      seed: 42
+      reasoning: false # thinking tokens would use up the small context
+    local_small:
+      provider: ollama
+      model: qwen3.5:4b
+      num_ctx: 8192
+      num_predict: 2048
+      temperature: 0
+      seed: 42
+      reasoning: false
+    local_granite:
+      provider: ollama
+      model: granite4.2:8b
+      num_ctx: 8192
+      num_predict: 2048
+      temperature: 0
+      seed: 42
+      reasoning: false
+    local_comparison:
+      provider: ollama
+      model: deepseek-r1:8b
+      num_ctx: 8192
+      num_predict: 2048
+      temperature: 0
+      seed: 42
+      reasoning: true # a reasoning model; keeps its thinking out of the answer
+    hosted:
+      provider: anthropic
+      model: claude-opus-5-6
+      max_tokens: 16000 # includes thinking tokens
+      effort: medium
+
+  # Every role uses this profile unless it is listed under `roles`.
+  default: local
+
+  # Per-role overrides, for example `judge: hosted`.
+  roles: {}

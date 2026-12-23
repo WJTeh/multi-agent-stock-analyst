@@ -1,0 +1,35 @@
+[project]
+name = "stock-agents"
+version = "0.1.0"
+description = "Multi-agent stock analyst built with LangGraph. Educational project, not financial advice."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=1.0,<2",
+    "langchain-anthropic>=1.0,<2",
+    "langchain-ollama>=1.0,<2",
+    "langgraph>=1.0,<2",
+    "pydantic>=2,<3",
+    "python-dotenv>=1,<2",
+    "pyyaml>=6,<7",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stock_agents"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

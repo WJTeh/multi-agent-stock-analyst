@@ -82,10 +82,18 @@ class DataConfig(StrictModel):
     cache_dir: Path
     price_start: date
     predecessor_ciks: dict[str, list[int]] = Field(default_factory=dict)
+    news_archive_dir: Path
+    news_start: date
+    news_lookback_days: int = Field(gt=0)
+    news_symbols: dict[str, str] = Field(default_factory=dict)
 
     @property
     def cache_path(self) -> Path:
         return PROJECT_ROOT / self.cache_dir
+
+    @property
+    def news_archive_path(self) -> Path:
+        return PROJECT_ROOT / self.news_archive_dir
 
 
 class Config(StrictModel):

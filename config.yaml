@@ -9,6 +9,13 @@ data:
   # Exxon moved to a new holding company in July 2026.
   predecessor_ciks:
     XOM: [34088]
+  # Do not delete: old articles may no longer be available for download.
+  news_archive_dir: data/news
+  news_start: 2026-04-29 # Alpaca returned nothing earlier (checked 23 December 2026)
+  news_lookback_days: 14
+  # Tickers whose news is listed under another symbol.
+  news_symbols:
+    GOOGL: GOOG
 
 # Model settings. No model name may appear anywhere else in the code.
 models:

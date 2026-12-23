@@ -3,7 +3,7 @@
 A LangGraph system that analyses a US stock and returns a cited Buy, Hold or Sell
 recommendation. **Educational project, not financial advice.**
 
-Status: phase 1 (foundations) in progress. See [SPEC.md](SPEC.md) for the design.
+Status: phase 1 (foundations) built. See [SPEC.md](SPEC.md) for the design.
 
 ## Setup
 
@@ -17,3 +17,36 @@ uv run pytest
 
 Models are chosen in `config.yaml`. To move one role to another model, add it under
 `models.roles`, for example `judge: hosted`.
+
+## Data
+
+Every provider takes an `as_of` date and returns only what was public by the end of that day.
+
+| Data | Source | How later information is kept out |
+|---|---|---|
+| Prices | yfinance | Yahoo's split adjustment is undone; prices are adjusted only for events up to `as_of` |
+| Financials | SEC EDGAR | Only facts filed by `as_of`, so later restatements are invisible |
+| News | Alpaca | Only articles published, and last edited, by `as_of` |
+
+Prices and financials are cached in `.cache/`, which is safe to delete. News is kept in
+`data/news/`. Do not delete it, because old articles may no longer be available.
+
+## Model test
+
+20 fixed prompts per model on an RTX 4060 Ti (8 GB), with an 8192-token context. Run it with
+`uv run python -m evals.structured_output local`.
+
+| Model | Valid first try | Valid after retry | Median seconds | On GPU |
+|---|---|---|---|---|
+| `qwen3.5:9b` (default) | 100% | 100% | 1.9 | 87% |
+| `qwen3.5:4b` (fallback) | 100% | 100% | 1.0 | 100% |
+| `granite4.2:8b` | 100% | 100% | 1.7 | 91% |
+| `deepseek-r1:8b` | 95% | 100% | 8.2 | 100% |
+
+## Known limitations
+
+- News history starts on 29 April 2026, so sentiment cannot be tested on earlier dates.
+- NVDA has no free cash flow yield before November 2024: the SEC data lacks some of its
+  capital spending figures.
+- CAT's total debt is available once a year and includes its lending business.
+- A trading day that Yahoo skips is filled in only when the price cache next refreshes.

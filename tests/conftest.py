@@ -6,6 +6,7 @@ def raw_config() -> dict:
     """A minimal config with made-up model names, as parsed from YAML."""
     return {
         "demo_tickers": ["AAA"],
+        "data": {"cache_dir": ".cache", "price_start": "2020-01-01"},
         "models": {
             "profiles": {
                 "small": {

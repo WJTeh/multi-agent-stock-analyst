@@ -1,6 +1,11 @@
 # Stocks used in the demo, evaluations and backtests.
 demo_tickers: [AAPL, MSFT, NVDA, GOOGL, AMZN, WMT, KO, JNJ, CAT, XOM]
 
+data:
+  cache_dir: .cache # relative to the project folder; safe to delete
+  # Ten years or more, so a 5-year backtest can still see a 5-year P/E median.
+  price_start: 2014-01-01
+
 # Model settings. No model name may appear anywhere else in the code.
 models:
   # Named model setups. The model tests in evals/ compare these.

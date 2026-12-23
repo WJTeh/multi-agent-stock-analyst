@@ -1,5 +1,6 @@
 """Load and validate config.yaml."""
 
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
@@ -77,8 +78,18 @@ class ModelsConfig(StrictModel):
         return self.profiles[self.roles.get(role, self.default)]
 
 
+class DataConfig(StrictModel):
+    cache_dir: Path
+    price_start: date
+
+    @property
+    def cache_path(self) -> Path:
+        return PROJECT_ROOT / self.cache_dir
+
+
 class Config(StrictModel):
     demo_tickers: list[str]
+    data: DataConfig
     models: ModelsConfig
 
 

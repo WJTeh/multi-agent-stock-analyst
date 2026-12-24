@@ -46,7 +46,9 @@ class FakeYahoo:
 
 
 def provider(tmp_path, yahoo, now=EVENING) -> YahooPriceProvider:
-    return YahooPriceProvider(tmp_path, START, download=yahoo, now=lambda: now)
+    return YahooPriceProvider(
+        tmp_path, START, download=yahoo, now=lambda: now, sleep=lambda _: None
+    )
 
 
 def test_prices_after_as_of_never_appear(tmp_path):
@@ -138,6 +140,25 @@ def test_weekend_does_not_trigger_a_new_download(tmp_path):
 def test_invalid_ticker_is_rejected(tmp_path, ticker):
     with pytest.raises(PriceDataError, match="valid ticker"):
         provider(tmp_path, FakeYahoo()).get_prices(ticker, date(2024, 1, 8))
+
+
+@pytest.mark.parametrize(("empty_answers", "succeeds"), [(2, True), (3, False)])
+def test_empty_download_is_retried_twice(tmp_path, empty_answers, succeeds):
+    answers = [yahoo_history().iloc[:0]] * empty_answers + [yahoo_history()]
+    waits: list[float] = []
+    prices = YahooPriceProvider(
+        tmp_path,
+        START,
+        download=lambda ticker, start: answers.pop(0),
+        now=lambda: EVENING,
+        sleep=waits.append,
+    )
+    if succeeds:
+        assert len(prices.get_prices("AAA", EVENING.date())) == 5
+    else:
+        with pytest.raises(PriceDataError, match="no prices"):
+            prices.get_prices("AAA", EVENING.date())
+    assert len(waits) == 2
 
 
 def test_missing_data_raises_instead_of_being_filled(tmp_path):

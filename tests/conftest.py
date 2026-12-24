@@ -13,6 +13,23 @@ def raw_config() -> dict:
             "news_start": "2024-01-01",
             "news_lookback_days": 14,
         },
+        "scoring": {
+            "technical": {
+                "weights": {"trend": 0.35, "momentum": 0.25, "macd": 0.15, "rsi": 0.15, "obv": 0.1},
+                "momentum": {"good": 0.10, "bad": -0.10},
+                "rsi": {"good": 30, "bad": 70},
+            },
+            "financial": {
+                "revenue_growth": {"good": 0.10, "bad": 0.0},
+                "margin_change": {"good": 0.01, "bad": -0.01},
+                "return_on_equity": {"good": 0.15, "bad": 0.05},
+                "debt_to_equity": {"good": 0.5, "bad": 2.0},
+                "fcf_yield": {"good": 0.05, "bad": 0.02},
+                "pe_to_median": {"good": 0.85, "bad": 1.25},
+            },
+            "pe_history_months": 60,
+            "pe_min_months": 36,
+        },
         "models": {
             "profiles": {
                 "small": {

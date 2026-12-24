@@ -127,7 +127,7 @@ The thresholds below are reasonable starting points, not proven values. Keep the
 | RSI(14) | Below 30 | Above 70 | 0.15 |
 | OBV slope (20 days) | Rising | Falling | 0.10 |
 
-Anything else scores 0. Confidence is the share of total weight that could be calculated.
+OBV slope is the sign of a straight-line fit through the last 20 daily values. Anything else scores 0. The score is the weighted average of the signals that could be calculated. Confidence is the share of total weight that could be calculated.
 
 ### Financial (equal weights)
 
@@ -141,6 +141,9 @@ Anything else scores 0. Confidence is the share of total weight that could be ca
 | P/E against its own 5-year median | Below 0.85x | Above 1.25x |
 
 Confidence is available metrics divided by six. Mark ROE and debt/equity as unavailable if equity is negative, and P/E as unavailable if earnings are negative.
+
+- Use values from the latest reported quarter. If it has no debt figure, debt/equity is unavailable (CAT reports full debt once a year).
+- The 5-year P/E median uses month-end P/Es, each with only the earnings filed by then. It needs at least 36 of the 60 months.
 
 ### Sentiment
 - Use news from the 14 days before `as_of`.
@@ -357,13 +360,13 @@ stock-agents/
 Finish and test each phase before starting the next.
 
 ### Phase 1: foundations
-- [ ] Repo setup, config, model factory with per-role overrides
-- [ ] Structured-output and speed test for each model; news API check
-- [ ] Price, financials and news providers with cache
+- [x] Repo setup, config, model factory with per-role overrides
+- [x] Structured-output and speed test for each model; news API check
+- [x] Price, financials and news providers with cache
 - **Done when:** all three data types load for all 10 stocks at any `as_of` date, and tests prove that later data is excluded.
 
 ### Phase 2: scoring
-- [ ] Indicators, ratios and scoring
+- [x] Indicators, ratios and scoring
 - **Done when:** a command prints technical and financial scores for all 10 stocks, and values match hand-checked examples.
 
 ### Phase 3: RAG

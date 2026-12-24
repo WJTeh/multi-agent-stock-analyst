@@ -1,5 +1,6 @@
 """Load and validate config.yaml."""
 
+import math
 from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal, Self
@@ -96,9 +97,65 @@ class DataConfig(StrictModel):
         return PROJECT_ROOT / self.news_archive_dir
 
 
+class Band(StrictModel):
+    """Beyond `good` scores +1 and beyond `bad` scores -1. good < bad: lower is better."""
+
+    good: float
+    bad: float
+
+    @model_validator(mode="after")
+    def limits_differ(self) -> Self:
+        if self.good == self.bad:
+            raise ValueError("good and bad must differ")
+        return self
+
+
+class TechnicalWeights(StrictModel):
+    trend: float = Field(ge=0)
+    momentum: float = Field(ge=0)
+    macd: float = Field(ge=0)
+    rsi: float = Field(ge=0)
+    obv: float = Field(ge=0)
+
+    @model_validator(mode="after")
+    def sum_to_one(self) -> Self:
+        if not math.isclose(sum(self.model_dump().values()), 1):
+            raise ValueError("technical weights must sum to 1")
+        return self
+
+
+class TechnicalConfig(StrictModel):
+    weights: TechnicalWeights
+    momentum: Band
+    rsi: Band
+
+
+class FinancialConfig(StrictModel):
+    revenue_growth: Band
+    margin_change: Band
+    return_on_equity: Band
+    debt_to_equity: Band
+    fcf_yield: Band
+    pe_to_median: Band
+
+
+class ScoringConfig(StrictModel):
+    technical: TechnicalConfig
+    financial: FinancialConfig
+    pe_history_months: int = Field(gt=0)
+    pe_min_months: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def minimum_fits_in_history(self) -> Self:
+        if self.pe_min_months > self.pe_history_months:
+            raise ValueError("pe_min_months must not exceed pe_history_months")
+        return self
+
+
 class Config(StrictModel):
     demo_tickers: list[str]
     data: DataConfig
+    scoring: ScoringConfig
     models: ModelsConfig
 
 

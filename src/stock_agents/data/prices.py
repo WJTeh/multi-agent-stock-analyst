@@ -5,6 +5,7 @@ that before caching. The cached rows then never change, and none of them reveal 
 or dividend that came later. Use `analysis.prices.adjust_prices` to compare over time.
 """
 
+import time as clock
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -17,6 +18,8 @@ from stock_agents.data.common import NEW_YORK, is_valid_ticker
 
 # The market closes at 16:00. Wait until volumes have settled before trusting a day's bar.
 DAY_COMPLETE_AT = time(18, 0)
+# Yahoo sometimes returns nothing for a valid ticker and works again moments later.
+RETRY_WAIT_SECONDS = (2, 5)
 
 PRICE_COLUMNS = ["open", "high", "low", "close"]
 COLUMNS = [*PRICE_COLUMNS, "volume", "dividend", "split"]
@@ -80,11 +83,13 @@ class YahooPriceProvider:
         start: date,
         download: Callable[[str, date], pd.DataFrame] = download_from_yahoo,
         now: Callable[[], datetime] = lambda: datetime.now(NEW_YORK),
+        sleep: Callable[[float], None] = clock.sleep,
     ) -> None:
         self._folder = cache_path / "prices"
         self._start = start
         self._download = download
         self._now = now
+        self._sleep = sleep
 
     def get_prices(self, ticker: str, as_of: date) -> pd.DataFrame:
         if not is_valid_ticker(ticker):
@@ -113,6 +118,11 @@ class YahooPriceProvider:
     def _refresh_cache(self, ticker: str) -> pd.DataFrame:
         through = self._last_complete_day()
         yahoo = self._download(ticker, self._start)
+        for seconds in RETRY_WAIT_SECONDS:
+            if not yahoo.empty:
+                break
+            self._sleep(seconds)
+            yahoo = self._download(ticker, self._start)
         if yahoo.empty:
             raise PriceDataError(f"Yahoo returned no prices for {ticker}")
         # Undo splits before cutting: Yahoo may already have applied one that is effective today.

@@ -3,7 +3,7 @@
 A LangGraph system that analyses a US stock and returns a cited Buy, Hold or Sell
 recommendation. **Educational project, not financial advice.**
 
-Status: phase 1 (foundations) built. See [SPEC.md](SPEC.md) for the design.
+Status: phases 1 (foundations) and 2 (scoring) built. See [SPEC.md](SPEC.md) for the design.
 
 ## Setup
 
@@ -31,6 +31,17 @@ Every provider takes an `as_of` date and returns only what was public by the end
 Prices and financials are cached in `.cache/`, which is safe to delete. News is kept in
 `data/news/`. Do not delete it, because old articles may no longer be available.
 
+## Scores
+
+```shell
+uv run python -m stock_agents.scores                          # all 10 demo stocks, today
+uv run python -m stock_agents.scores AAPL --as-of 2024-06-28  # one stock on a past date
+```
+
+Technical and financial scores run from -1 to 1 and are calculated entirely in Python. A metric
+that cannot be calculated lowers the confidence instead of being guessed. Thresholds are in
+`config.yaml`.
+
 ## Model test
 
 20 fixed prompts per model on an RTX 4060 Ti (8 GB), with an 8192-token context. Run it with
@@ -48,5 +59,7 @@ Prices and financials are cached in `.cache/`, which is safe to delete. News is 
 - News history starts on 29 April 2026, so sentiment cannot be tested on earlier dates.
 - NVDA has no free cash flow yield before November 2024: the SEC data lacks some of its
   capital spending figures.
-- CAT's total debt is available once a year and includes its lending business.
+- CAT's total debt is available once a year and includes its lending business. In other quarters
+  its debt/equity is missing, which may flatter its score.
+- Debt excludes most lease obligations, so debt/equity can be lower than on sites such as Yahoo.
 - A trading day that Yahoo skips is filled in only when the price cache next refreshes.

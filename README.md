@@ -62,6 +62,14 @@ This runs a vector search and a BM25 keyword search over the filings public on t
 with reciprocal rank fusion, reranks the top 20 and prints the best 5. `--method vector` or
 `--method hybrid` leaves out the later stages for comparison.
 
+```shell
+uv run python -m stock_agents.rag.cite AAPL "Why did gross margin change?"   # needs Ollama running
+```
+
+This also asks the local model which passages are relevant, rewrites the search at most twice if none
+are, and writes a short cited answer. Code rejects any claim that cites a passage that was not
+retrieved. That proves the source exists, not that it supports the claim.
+
 ## Model test
 
 20 fixed prompts per model on an RTX 4060 Ti (8 GB), with an 8192-token context. Run it with

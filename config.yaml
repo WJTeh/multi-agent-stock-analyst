@@ -44,6 +44,7 @@ rag:
   filings: {10-K: 1, 10-Q: 3, 8-K: 4}
   candidates: 20 # taken from each search, and again after merging, for reranking
   results: 5 # passages kept for the answer
+  max_rewrites: 2 # new searches when no passage is relevant; 2 is the most allowed
 
 # Model settings. No model name may appear anywhere else in the code.
 models:

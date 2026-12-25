@@ -372,7 +372,7 @@ Finish and test each phase before starting the next.
 ### Phase 3: RAG
 - [x] Filing ingestion and metadata
 - [x] Hybrid retrieval, then reranking
-- [ ] Relevance grading, query retry and citation checks
+- [x] Relevance grading, query retry and citation checks
 - [ ] 30-question evaluation comparing the three retrieval setups
 - **Done when:** the evaluation table exists and meets the targets, or the misses are explained.
 

@@ -1,0 +1,866 @@
+{
+  "as_of": "2026-12-25",
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "max_chunk_tokens": 450,
+    "overlap_tokens": 60,
+    "filings": {
+      "10-K": 1,
+      "10-Q": 3,
+      "8-K": 4
+    },
+    "candidates": 20,
+    "results": 10,
+    "max_passage_tokens": 5600,
+    "max_rewrites": 2
+  },
+  "retrieval": {
+    "vector": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.5,
+        "median_seconds": 0.07500000000000001,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-iphone",
+          "seconds": 0.15,
+          "retrieved": [
+            "AAPL-8K-20260430-006",
+            "AAPL-8K-20260430-001",
+            "AAPL-10Q-20260130-004",
+            "AAPL-8K-20261102-006",
+            "AAPL-8K-20260730-006",
+            "AAPL-8K-20261102-001",
+            "AAPL-10Q-20260501-007",
+            "AAPL-8K-20260129-005"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-capex",
+          "seconds": 0.07,
+          "retrieved": [
+            "MSFT-8K-20261028-014",
+            "MSFT-10Q-20260429-017",
+            "MSFT-8K-20261028-006",
+            "MSFT-8K-20261028-003",
+            "MSFT-10Q-20260429-013",
+            "MSFT-8K-20260128-003",
+            "MSFT-10Q-20260429-011",
+            "MSFT-8K-20261028-009",
+            "MSFT-10Q-20260429-014",
+            "MSFT-8K-20260429-003"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-rivals",
+          "seconds": 0.08,
+          "retrieved": [
+            "NVDA-10K-20260225-005",
+            "NVDA-10K-20260225-002",
+            "NVDA-10K-20260225-008",
+            "NVDA-8K-20261117-009",
+            "NVDA-10K-20260225-001",
+            "NVDA-10K-20260225-029",
+            "NVDA-10K-20260225-088",
+            "NVDA-8K-20261117-005",
+            "NVDA-8K-20260225-010",
+            "NVDA-10K-20260225-006"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-backstop",
+          "seconds": 0.07,
+          "retrieved": [
+            "GOOGL-8K-20261028-003",
+            "GOOGL-8K-20260429-004",
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20261029-001",
+            "GOOGL-10Q-20260723-001",
+            "GOOGL-8K-20261028-011",
+            "GOOGL-8K-20261028-008",
+            "GOOGL-8K-20260722-003",
+            "GOOGL-10Q-20260430-001"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "amzn-other-income",
+          "seconds": 0.1,
+          "retrieved": [
+            "AMZN-8K-20260730-002",
+            "AMZN-8K-20260730-001",
+            "AMZN-8K-20261029-027",
+            "AMZN-10Q-20260731-020",
+            "AMZN-8K-20260429-009",
+            "AMZN-8K-20260730-027",
+            "AMZN-8K-20261029-002",
+            "AMZN-8K-20260429-024",
+            "AMZN-10Q-20261030-024",
+            "AMZN-10K-20260206-064"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-court",
+          "seconds": 0.08,
+          "retrieved": [
+            "WMT-10K-20260313-019",
+            "WMT-8K-20260219-016",
+            "WMT-10K-20260313-052",
+            "WMT-10K-20260313-065",
+            "WMT-8K-20260521-014",
+            "WMT-10K-20260313-066",
+            "WMT-8K-20260820-015",
+            "WMT-8K-20261119-008",
+            "WMT-8K-20260820-008",
+            "WMT-8K-20261119-015"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "ko-alcohol",
+          "seconds": 0.07,
+          "retrieved": [
+            "KO-10K-20260220-007",
+            "KO-10K-20260220-001",
+            "KO-10K-20260220-008",
+            "KO-10K-20260220-005",
+            "KO-10K-20260220-009",
+            "KO-10K-20260220-012",
+            "KO-10K-20260220-079",
+            "KO-10K-20260220-010",
+            "KO-10K-20260220-013",
+            "KO-10K-20260220-011"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-medicare",
+          "seconds": 0.05,
+          "retrieved": [
+            "JNJ-10K-20260211-014",
+            "JNJ-8K-20260715-007",
+            "JNJ-8K-20260414-008",
+            "JNJ-8K-20260414-007",
+            "JNJ-10Q-20261021-013",
+            "JNJ-8K-20260121-009",
+            "JNJ-8K-20260715-009",
+            "JNJ-8K-20260121-011",
+            "JNJ-8K-20260121-001",
+            "JNJ-8K-20260414-027"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.875,
+        "median_seconds": 0.11499999999999999,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-iphone",
+          "seconds": 0.08,
+          "retrieved": [
+            "AAPL-8K-20260430-001",
+            "AAPL-10Q-20260130-004",
+            "AAPL-10Q-20260501-007",
+            "AAPL-8K-20260430-006",
+            "AAPL-10Q-20260130-005",
+            "AAPL-10Q-20260501-008",
+            "AAPL-10Q-20260501-006",
+            "AAPL-10Q-20260501-005",
+            "AAPL-8K-20261102-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-capex",
+          "seconds": 0.12,
+          "retrieved": [
+            "MSFT-10Q-20260429-017",
+            "MSFT-10Q-20260429-011",
+            "MSFT-8K-20260128-003",
+            "MSFT-8K-20260729-001",
+            "MSFT-10Q-20260429-007",
+            "MSFT-10K-20260729-060",
+            "MSFT-8K-20261028-014",
+            "MSFT-10Q-20260429-018",
+            "MSFT-8K-20261028-006",
+            "MSFT-10Q-20260429-020"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-rivals",
+          "seconds": 0.12,
+          "retrieved": [
+            "NVDA-10K-20260225-015",
+            "NVDA-10K-20260225-007",
+            "NVDA-10K-20260225-005",
+            "NVDA-10K-20260225-030",
+            "NVDA-10K-20260225-002",
+            "NVDA-10Q-20260520-019",
+            "NVDA-10K-20260225-008",
+            "NVDA-8K-20261117-009",
+            "NVDA-10Q-20260826-039",
+            "NVDA-10K-20260225-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-backstop",
+          "seconds": 0.1,
+          "retrieved": [
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20261029-026",
+            "GOOGL-8K-20261028-003",
+            "GOOGL-10Q-20260723-026",
+            "GOOGL-10Q-20260430-008",
+            "GOOGL-8K-20260429-004",
+            "GOOGL-10Q-20261029-021",
+            "GOOGL-10Q-20261029-001",
+            "GOOGL-10Q-20261029-022",
+            "GOOGL-10Q-20260723-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-other-income",
+          "seconds": 0.11,
+          "retrieved": [
+            "AMZN-8K-20260730-001",
+            "AMZN-8K-20260730-002",
+            "AMZN-8K-20260429-009",
+            "AMZN-10Q-20261030-024",
+            "AMZN-8K-20261029-002",
+            "AMZN-8K-20261029-009",
+            "AMZN-10Q-20260430-019",
+            "AMZN-10K-20260206-064",
+            "AMZN-10Q-20260731-024",
+            "AMZN-10Q-20260430-020"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-court",
+          "seconds": 0.13,
+          "retrieved": [
+            "WMT-8K-20260219-016",
+            "WMT-10K-20260313-067",
+            "WMT-10K-20260313-019",
+            "WMT-8K-20260521-014",
+            "WMT-8K-20260820-015",
+            "WMT-8K-20261119-015",
+            "WMT-10K-20260313-040",
+            "WMT-10K-20260313-052",
+            "WMT-10K-20260313-044",
+            "WMT-10K-20260313-065"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-alcohol",
+          "seconds": 0.13,
+          "retrieved": [
+            "KO-10K-20260220-008",
+            "KO-10K-20260220-007",
+            "KO-10K-20260220-005",
+            "KO-10K-20260220-010",
+            "KO-10K-20260220-016",
+            "KO-10K-20260220-001",
+            "KO-10K-20260220-009",
+            "KO-10K-20260220-006",
+            "KO-10K-20260220-011",
+            "KO-10K-20260220-012"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-medicare",
+          "seconds": 0.09,
+          "retrieved": [
+            "JNJ-10K-20260211-014",
+            "JNJ-10K-20260211-015",
+            "JNJ-10K-20260211-025",
+            "JNJ-10Q-20261021-013",
+            "JNJ-8K-20260121-011",
+            "JNJ-8K-20260715-007",
+            "JNJ-8K-20260414-008",
+            "JNJ-10K-20260211-053",
+            "JNJ-8K-20260414-007",
+            "JNJ-10Q-20260723-010"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.75,
+        "median_seconds": 1.0750000000000002,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-iphone",
+          "seconds": 1.01,
+          "retrieved": [
+            "AAPL-8K-20260430-001",
+            "AAPL-10Q-20260501-007",
+            "AAPL-10Q-20260130-005",
+            "AAPL-10Q-20260501-005",
+            "AAPL-8K-20260430-006",
+            "AAPL-10Q-20260130-004",
+            "AAPL-10Q-20260731-007",
+            "AAPL-8K-20261102-001",
+            "AAPL-8K-20260129-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-capex",
+          "seconds": 1.07,
+          "retrieved": [
+            "MSFT-8K-20260429-001",
+            "MSFT-10Q-20260429-014",
+            "MSFT-10Q-20260429-011",
+            "MSFT-10Q-20260429-007",
+            "MSFT-8K-20260729-001",
+            "MSFT-10Q-20260429-025",
+            "MSFT-10Q-20260429-017",
+            "MSFT-10Q-20260429-013",
+            "MSFT-10K-20260729-060",
+            "MSFT-10Q-20260429-020"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-rivals",
+          "seconds": 1.13,
+          "retrieved": [
+            "NVDA-10K-20260225-002",
+            "NVDA-10Q-20260826-039",
+            "NVDA-10Q-20260520-039",
+            "NVDA-10Q-20260520-040",
+            "NVDA-8K-20261117-009",
+            "NVDA-10K-20260225-006",
+            "NVDA-10K-20260225-001",
+            "NVDA-10K-20260225-005",
+            "NVDA-8K-20260225-010",
+            "NVDA-10K-20260225-088"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-backstop",
+          "seconds": 1.15,
+          "retrieved": [
+            "GOOGL-10Q-20261029-022",
+            "GOOGL-10Q-20261029-026",
+            "GOOGL-10Q-20260723-026",
+            "GOOGL-8K-20261028-008",
+            "GOOGL-8K-20261028-011",
+            "GOOGL-10Q-20261029-021",
+            "GOOGL-8K-20261028-003",
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20261029-015"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-other-income",
+          "seconds": 1.08,
+          "retrieved": [
+            "AMZN-8K-20260730-002",
+            "AMZN-8K-20260730-001",
+            "AMZN-8K-20260429-009",
+            "AMZN-8K-20261029-001",
+            "AMZN-8K-20260429-001",
+            "AMZN-8K-20261029-002",
+            "AMZN-8K-20260205-001",
+            "AMZN-10Q-20260430-020",
+            "AMZN-8K-20261029-009",
+            "AMZN-10Q-20261030-024"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-court",
+          "seconds": 1.03,
+          "retrieved": [
+            "WMT-10K-20260313-067",
+            "WMT-8K-20260219-016",
+            "WMT-10K-20260313-019",
+            "WMT-10K-20260313-100",
+            "WMT-10K-20260313-025",
+            "WMT-8K-20260521-014",
+            "WMT-8K-20261119-015",
+            "WMT-8K-20260820-015",
+            "WMT-10K-20260313-066",
+            "WMT-10K-20260313-052"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-alcohol",
+          "seconds": 1.14,
+          "retrieved": [
+            "KO-10K-20260220-007",
+            "KO-10K-20260220-049",
+            "KO-10K-20260220-001",
+            "KO-10K-20260220-010",
+            "KO-8K-20260210-058",
+            "KO-10K-20260220-012",
+            "KO-10K-20260220-008",
+            "KO-10K-20260220-013",
+            "KO-10K-20260220-006",
+            "KO-8K-20260428-035"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-medicare",
+          "seconds": 1.04,
+          "retrieved": [
+            "JNJ-8K-20260414-027",
+            "JNJ-8K-20260121-011",
+            "JNJ-8K-20260414-007",
+            "JNJ-8K-20260715-007",
+            "JNJ-8K-20260121-009",
+            "JNJ-8K-20260715-009",
+            "JNJ-8K-20260121-001",
+            "JNJ-10K-20260211-001",
+            "JNJ-10K-20260211-014",
+            "JNJ-8K-20260414-008"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    }
+  },
+  "answers": {
+    "summary": {
+      "method": "hybrid",
+      "grader": "qwen3.5:9b",
+      "answerer": "qwen3.5:9b",
+      "answered": 7,
+      "wrongly_declined": 1,
+      "failed": 0,
+      "answerable_questions": 8,
+      "correctly_declined": 2,
+      "unanswerable_questions": 2,
+      "evidence_cited": 7,
+      "evidence_retrieved": 7,
+      "all_evidence_dropped_by_grader": 0,
+      "claims": 28,
+      "rejected_claims": 0,
+      "median_seconds": 14.245000000000001,
+      "passed_declining": true
+    },
+    "cases": [
+      {
+        "id": "aapl-iphone",
+        "answerable": true,
+        "question": "How much did iPhone sales grow in the quarter ended March 28, 2026, and what drove it?",
+        "outcome": "answered",
+        "seconds": 13.5,
+        "expected": "They grew 22%, from $46,841 million to $56,994 million, due to higher sales of Pro models.",
+        "searches": [
+          "How much did iPhone sales grow in the quarter ended March 28, 2026, and what drove it?"
+        ],
+        "evidence_retrieved": [
+          "AAPL-10Q-20260501-007",
+          "AAPL-8K-20260430-006"
+        ],
+        "evidence_dropped_by_grader": [
+          "AAPL-8K-20260430-006"
+        ],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "iPhone sales grew by 22% in the three months ended March 28, 2026 compared to the same period in 2025.",
+            "chunk_ids": [
+              "AAPL-10Q-20260501-007"
+            ]
+          },
+          {
+            "text": "iPhone sales grew by $10,153 million (from $46,841 million to $56,994 million) in the quarter ended March 28, 2026 compared to the year before.",
+            "chunk_ids": [
+              "AAPL-10Q-20260501-007"
+            ]
+          },
+          {
+            "text": "The growth in iPhone sales was driven by higher net sales of Pro models.",
+            "chunk_ids": [
+              "AAPL-10Q-20260501-007"
+            ]
+          },
+          {
+            "text": "iPhone achieved a March quarter revenue record fueled by extraordinary demand for the iPhone 17 lineup.",
+            "chunk_ids": [
+              "AAPL-8K-20260430-001"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "msft-capex",
+        "answerable": true,
+        "question": "How much did Microsoft spend on property and equipment in the quarter ended March 31, 2026, compared with a year earlier?",
+        "outcome": "declined",
+        "seconds": 13.29,
+        "expected": "$30,876 million, compared with $16,745 million.",
+        "searches": [
+          "How much did Microsoft spend on property and equipment in the quarter ended March 31, 2026, compared with a year earlier?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "nvda-rivals",
+        "answerable": true,
+        "question": "What advantages do some of NVIDIA's competitors have over it?",
+        "outcome": "answered",
+        "seconds": 17.39,
+        "expected": "Their own fabrication facilities, longer histories, more customers, broader patents, more design wins and greater resources.",
+        "searches": [
+          "What advantages do some of NVIDIA's competitors have over it?"
+        ],
+        "evidence_retrieved": [
+          "NVDA-10K-20260225-030",
+          "NVDA-10Q-20260520-019"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Some competitors have greater marketing, financial, distribution and manufacturing resources than NVIDIA.",
+            "chunk_ids": [
+              "NVDA-10K-20260225-015",
+              "NVDA-10Q-20260520-019"
+            ]
+          },
+          {
+            "text": "Some competitors operate their own fabrication facilities.",
+            "chunk_ids": [
+              "NVDA-10K-20260225-030",
+              "NVDA-10Q-20260520-019"
+            ]
+          },
+          {
+            "text": "Some competitors have longer operating histories, larger customer bases, more comprehensive IP portfolios and patent protections, more design wins.",
+            "chunk_ids": [
+              "NVDA-10K-20260225-030",
+              "NVDA-10Q-20260520-019"
+            ]
+          },
+          {
+            "text": "Some competitors may be able to acquire market share and/or prevent NVIDIA from doing so.",
+            "chunk_ids": [
+              "NVDA-10K-20260225-030",
+              "NVDA-10Q-20260520-019"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "googl-backstop",
+        "answerable": true,
+        "question": "How much financial support has Alphabet promised to back up data center deals as of September 30, 2026?",
+        "outcome": "answered",
+        "seconds": 17.65,
+        "expected": "$75.7 billion of backstop obligations relating to data centers.",
+        "searches": [
+          "How much financial support has Alphabet promised to back up data center deals as of September 30, 2026?"
+        ],
+        "evidence_retrieved": [
+          "GOOGL-10Q-20261029-026"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "As of September 30, 2026, Alphabet has entered into contingent commitments consisting of $75.7 billion of financial support in the form of backstop obligations relating to data centers.",
+            "chunk_ids": [
+              "GOOGL-10Q-20261029-026"
+            ]
+          },
+          {
+            "text": "Of the $75.7 billion in financial support, $48.0 billion is executed with third-party data center providers and accounted for as credit derivatives.",
+            "chunk_ids": [
+              "GOOGL-10Q-20261029-026"
+            ]
+          },
+          {
+            "text": "$27.7 billion represents the obligation to put in place future backstops to support data center and energy supply infrastructure, of which $10.0 billion is with Crux AI.",
+            "chunk_ids": [
+              "GOOGL-10Q-20261029-026"
+            ]
+          },
+          {
+            "text": "As of March 31, 2026, Alphabet had entered into an agreement to provide up to $33.3 billion of future backstops to support the build-out of data center and energy supply infrastructure.",
+            "chunk_ids": [
+              "GOOGL-10Q-20260430-021"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "amzn-other-income",
+        "answerable": true,
+        "question": "Where did Amazon's large other income in the second quarter of 2026 come from?",
+        "outcome": "answered",
+        "seconds": 17.19,
+        "expected": "Mainly gains on its investments in Anthropic. Other income was $53.4 billion.",
+        "searches": [
+          "Where did Amazon's large other income in the second quarter of 2026 come from?"
+        ],
+        "evidence_retrieved": [
+          "AMZN-8K-20260730-001",
+          "AMZN-8K-20260730-002"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Amazon's second quarter 2026 net income included non-operating pre-tax other income of $53.4 billion.",
+            "chunk_ids": [
+              "AMZN-8K-20260730-001",
+              "AMZN-8K-20260730-002"
+            ]
+          },
+          {
+            "text": "This other income was primarily derived from investments in Anthropic.",
+            "chunk_ids": [
+              "AMZN-8K-20260730-001",
+              "AMZN-8K-20260730-002"
+            ]
+          },
+          {
+            "text": "The $53.4 billion amount is described as non-operating pre-tax other income.",
+            "chunk_ids": [
+              "AMZN-8K-20260730-001",
+              "AMZN-8K-20260730-002"
+            ]
+          },
+          {
+            "text": "The financial results cover the second quarter ended June 30, 2026.",
+            "chunk_ids": [
+              "AMZN-8K-20260730-001",
+              "AMZN-8K-20260730-002"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "wmt-court",
+        "answerable": true,
+        "question": "In which court must Walmart shareholders bring certain lawsuits against the company?",
+        "outcome": "answered",
+        "seconds": 13.94,
+        "expected": "The Delaware Court of Chancery.",
+        "searches": [
+          "In which court must Walmart shareholders bring certain lawsuits against the company?"
+        ],
+        "evidence_retrieved": [
+          "WMT-10K-20260313-067"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "The amended and restated bylaws designate the Court of Chancery of the State of Delaware as the sole and exclusive forum for certain types of actions initiated by shareholders.",
+            "chunk_ids": [
+              "WMT-10K-20260313-067"
+            ]
+          },
+          {
+            "text": "The Delaware Court of Chancery is designated as the exclusive forum for certain shareholder claims, including derivative claims alleging a violation of duty by a current or former director, officer, associate or shareholder.",
+            "chunk_ids": [
+              "WMT-10K-20260313-067"
+            ]
+          },
+          {
+            "text": "This exclusive forum provision applies unless the company agrees otherwise in writing.",
+            "chunk_ids": [
+              "WMT-10K-20260313-067"
+            ]
+          },
+          {
+            "text": "The exclusive forum provision does not affect the exclusive or concurrent jurisdiction of federal courts over actions brought under the federal securities laws.",
+            "chunk_ids": [
+              "WMT-10K-20260313-067"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-alcohol",
+        "answerable": true,
+        "question": "How does Coca-Cola sell alcoholic drinks in the United States?",
+        "outcome": "answered",
+        "seconds": 15.68,
+        "expected": "Through a separate firewalled subsidiary that uses third-party manufacturers and distributors, and by licensing its trademarks.",
+        "searches": [
+          "How does Coca-Cola sell alcoholic drinks in the United States?"
+        ],
+        "evidence_retrieved": [
+          "KO-10K-20260220-007",
+          "KO-10K-20260220-016"
+        ],
+        "evidence_dropped_by_grader": [
+          "KO-10K-20260220-016"
+        ],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "In the United States, Coca-Cola has established a wholly owned, indirect, firewalled subsidiary that uses third-party manufacturers and distributors to produce, distribute and sell alcohol products.",
+            "chunk_ids": [
+              "KO-10K-20260220-007"
+            ]
+          },
+          {
+            "text": "The Company authorizes alcohol-licensed third parties to use certain of its trademarks and related intellectual property on alcohol beverages that contain Company beverage bases in the United States.",
+            "chunk_ids": [
+              "KO-10K-20260220-007"
+            ]
+          },
+          {
+            "text": "Coca-Cola's approach in alcohol focuses on three segments of alcohol ready-to-drink beverages: pre-mixed cocktails, flavored alcohol beverages, and hard seltzers.",
+            "chunk_ids": [
+              "KO-10K-20260220-007"
+            ]
+          },
+          {
+            "text": "Certain Coca-Cola system bottlers distribute certain brands of Monster in designated territories in the United States pursuant to distribution coordination agreements between the Company and Monster.",
+            "chunk_ids": [
+              "KO-10K-20260220-007"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "jnj-medicare",
+        "answerable": true,
+        "question": "Which Johnson & Johnson medicines were picked for Medicare price setting?",
+        "outcome": "answered",
+        "seconds": 14.55,
+        "expected": "XARELTO, STELARA and IMBRUVICA on the first list, and ERLEADA on the list for 2028.",
+        "searches": [
+          "Which Johnson & Johnson medicines were picked for Medicare price setting?"
+        ],
+        "evidence_retrieved": [
+          "JNJ-10K-20260211-014"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "The first Selected Drug list published by CMS in 2023 included XARELTO and STELARA.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-014"
+            ]
+          },
+          {
+            "text": "The first Selected Drug list published by CMS in 2023 also included IMBRUVICA, which is developed in collaboration and co-commercialized in the U.S. with Pharmacyclics LLC.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-014"
+            ]
+          },
+          {
+            "text": "The Selected Drug list for 2028 published by CMS in January 2026 includes ERLEADA.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-014"
+            ]
+          },
+          {
+            "text": "CMS indicated that beginning in 2027, it will remove Xarelto and Stelara from the Selected Drug List.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-014"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "none-orthopaedics-value",
+        "answerable": false,
+        "question": "How much does Johnson & Johnson expect its Orthopaedics business to be worth after the separation?",
+        "outcome": "declined",
+        "seconds": 5.77,
+        "expected": "Not stated. The filings give separation costs, not a value for the business.",
+        "searches": [
+          "How much does Johnson & Johnson expect its Orthopaedics business to be worth after the separation?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-zero-sugar-cans",
+        "answerable": false,
+        "question": "How many cans of Coca-Cola Zero Sugar were sold in Mexico in 2025?",
+        "outcome": "declined",
+        "seconds": 12.88,
+        "expected": "Not stated. The filings give volume changes by country, not cans of one drink.",
+        "searches": [
+          "How many cans of Coca-Cola Zero Sugar were sold in Mexico in 2025?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      }
+    ]
+  }
+}

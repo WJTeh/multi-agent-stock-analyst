@@ -39,7 +39,10 @@ class FakeSec:
         self.pages = {
             TICKERS_URL: json.dumps({"0": {"ticker": "AAA", "cik_str": 1}}),
             self.listing(1): json.dumps(
-                {"filings": {"recent": RECENT, "files": [{"name": "older.json"}]}}
+                {
+                    "name": "Triple A Inc.",
+                    "filings": {"recent": RECENT, "files": [{"name": "older.json"}]},
+                }
             ),
             SUBMISSIONS_URL.format(name="older.json"): json.dumps(OLDER),
         }
@@ -85,9 +88,14 @@ def test_filings_after_as_of_never_appear(tmp_path):
 def test_predecessor_company_fills_in_missing_forms(tmp_path):
     sec = FakeSec()
     sec.pages[sec.listing(1)] = json.dumps(
-        {"filings": {"recent": columns(("10-Q", "2026-11-02", "")), "files": []}}
+        {
+            "name": "Triple A Inc.",
+            "filings": {"recent": columns(("10-Q", "2026-11-02", "")), "files": []},
+        }
     )
-    sec.pages[sec.listing(2)] = json.dumps({"filings": {"recent": OLDER, "files": []}})
+    sec.pages[sec.listing(2)] = json.dumps(
+        {"name": "Triple A Inc.", "filings": {"recent": OLDER, "files": []}}
+    )
     filings = provider(tmp_path, sec, {"AAA": [2]}).list_filings("AAA", date(2026, 11, 30), COUNTS)
     assert listed(filings) == [
         ("10-K", "2026-02-02"),
@@ -101,7 +109,7 @@ def test_report_filed_under_both_companies_counts_once(tmp_path):
     sec = FakeSec()
     shared = ("10-Q", "2026-08-02", "")
     for cik, rows in {1: [shared], 2: [shared, ("10-Q", "2026-05-02", "")]}.items():
-        listing = {"filings": {"recent": columns(*rows), "files": []}}
+        listing = {"name": "Triple A Inc.", "filings": {"recent": columns(*rows), "files": []}}
         sec.pages[sec.listing(cik)] = json.dumps(listing)
     filings = provider(tmp_path, sec, {"AAA": [2]}).list_filings(
         "AAA", date(2026, 11, 30), {"10-Q": 2}

@@ -15,7 +15,7 @@ from stock_agents.data.filings import (
     FilingsProvider,
     SecFilingsProvider,
 )
-from stock_agents.rag.parse import CountTokens, parse_filing
+from stock_agents.rag.parse import CountTokens, Section, parse_filing
 from stock_agents.rag.store import CpuEmbeddings, open_store
 
 
@@ -74,7 +74,7 @@ def _ingest_filing(
         raise RuntimeError(f"chunk IDs of {filing.accession} are already used by another filing")
     # One call, so an interrupted run cannot leave a filing half indexed.
     store.add_texts(
-        texts=[chunk.text for _, chunk in chunks],
+        texts=[f"{chunk_label(filing, chunk.section)}\n{chunk.text}" for _, chunk in chunks],
         metadatas=[
             {
                 "chunk_id": id_,
@@ -91,6 +91,18 @@ def _ingest_filing(
         ids=ids,
     )
     return IngestResult(filing=filing, chunks=dict(sections), problem=problem)
+
+
+def chunk_label(filing: Filing, section: Section) -> str:
+    """The first line of every chunk, because its own text rarely says what period it covers."""
+    if filing.form == "8-K":  # its `period_end` is the day of the announcement
+        return f"{filing.company} earnings release, published {_written_date(filing.filed_at)}"
+    report = {"10-K": "annual report", "10-Q": "quarterly report"}[filing.form]
+    return f"{filing.company} {report}, {section}, period ended {_written_date(filing.period_end)}"
+
+
+def _written_date(day: date) -> str:
+    return f"{day:%B} {day.day}, {day.year}"
 
 
 def chunk_id(filing: Filing, number: int) -> str:

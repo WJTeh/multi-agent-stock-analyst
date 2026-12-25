@@ -43,7 +43,8 @@ rag:
   # How many of the latest filings to index. 8-K means earnings releases only.
   filings: {10-K: 1, 10-Q: 3, 8-K: 4}
   candidates: 20 # taken from each search, and again after merging, for reranking
-  results: 5 # passages kept for the answer
+  results: 5 # the most passages kept for the answer
+  max_passage_tokens: 5600 # fewer are kept if they are longer; leaves room for instructions
   max_rewrites: 2 # new searches when no passage is relevant; 2 is the most allowed
 
 # Model settings. No model name may appear anywhere else in the code.

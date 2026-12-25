@@ -19,6 +19,7 @@ def words(text: str) -> int:
 def filing(form: str, filed: str) -> Filing:
     return Filing(
         ticker="AAA",
+        company="Triple A Inc.",
         form=form,
         accession=f"{form}-{filed}",
         filed_at=date.fromisoformat(filed),
@@ -74,6 +75,19 @@ def test_chunks_are_stored_with_metadata(store, config):
             "accession": "10-Q-2026-05-02",
         }
     ]
+
+
+def test_every_chunk_starts_with_its_label(store, config):
+    run(FakeFilings({filing("10-Q", "2026-05-02"): REPORT}), store, config)
+    label = "Triple A Inc. quarterly report, MD&A, period ended March 31, 2026\n"
+    texts = store.get()["documents"]
+    assert len(texts) > 1 and all(text.startswith(label) for text in texts)
+
+
+def test_earnings_release_label_does_not_call_the_announcement_a_period_end(store, config):
+    run(FakeFilings({filing("8-K", "2026-05-01"): RELEASE}), store, config)
+    [text] = store.get()["documents"]
+    assert text == "Triple A Inc. earnings release, published May 1, 2026\nRecord quarter"
 
 
 def test_indexed_filings_are_skipped(store, config):

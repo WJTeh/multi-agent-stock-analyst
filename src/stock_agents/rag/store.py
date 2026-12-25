@@ -10,8 +10,8 @@ from langchain_core.embeddings import Embeddings
 
 from stock_agents.config import Config
 
-# Raise this when parsing or chunking changes, so that old chunks are not reused.
-CHUNK_VERSION = 1
+# Raise this when parsing, chunking or labels change, so that old chunks are not reused.
+CHUNK_VERSION = 2
 
 
 class CpuEmbeddings(Embeddings):

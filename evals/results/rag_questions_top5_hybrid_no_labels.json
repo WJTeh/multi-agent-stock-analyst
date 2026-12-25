@@ -1,0 +1,2144 @@
+{
+  "as_of": "2026-12-25",
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "max_chunk_tokens": 450,
+    "overlap_tokens": 60,
+    "filings": {
+      "10-K": 1,
+      "10-Q": 3,
+      "8-K": 4
+    },
+    "candidates": 20,
+    "results": 5,
+    "max_passage_tokens": 5600,
+    "max_rewrites": 2
+  },
+  "retrieval": {
+    "vector": {
+      "summary": {
+        "questions": 25,
+        "section_found": 0.96,
+        "evidence_found": 0.64,
+        "median_seconds": 0.05,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-tax",
+          "seconds": 0.16,
+          "retrieved": [
+            "AAPL-8K-20260730-001",
+            "AAPL-8K-20261102-001",
+            "AAPL-10Q-20260731-010",
+            "AAPL-10Q-20260130-004",
+            "AAPL-8K-20260129-005"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "aapl-rnd",
+          "seconds": 0.08,
+          "retrieved": [
+            "AAPL-10K-20261103-056",
+            "AAPL-10Q-20260130-007",
+            "AAPL-8K-20261102-001",
+            "AAPL-8K-20260129-005",
+            "AAPL-8K-20260129-008"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "aapl-compute",
+          "seconds": 0.07,
+          "retrieved": [
+            "AAPL-10K-20261103-006",
+            "AAPL-10K-20261103-021",
+            "AAPL-10Q-20260731-016",
+            "AAPL-10K-20261103-024",
+            "AAPL-10K-20261103-022"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-cloud",
+          "seconds": 0.08,
+          "retrieved": [
+            "MSFT-8K-20260729-003",
+            "MSFT-10Q-20260429-008",
+            "MSFT-8K-20260128-003",
+            "MSFT-10Q-20260128-008",
+            "MSFT-8K-20260429-003"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "msft-openai",
+          "seconds": 0.08,
+          "retrieved": [
+            "MSFT-8K-20261028-002",
+            "MSFT-8K-20260729-005",
+            "MSFT-8K-20260729-002",
+            "MSFT-10Q-20260429-008",
+            "MSFT-10Q-20260128-007"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-azure",
+          "seconds": 0.07,
+          "retrieved": [
+            "MSFT-8K-20261028-014",
+            "MSFT-10Q-20261028-008",
+            "MSFT-8K-20261028-006",
+            "MSFT-8K-20260429-003",
+            "MSFT-8K-20260128-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-foundry",
+          "seconds": 0.05,
+          "retrieved": [
+            "NVDA-8K-20260826-008",
+            "NVDA-8K-20261117-009",
+            "NVDA-8K-20261117-005",
+            "NVDA-8K-20260225-010",
+            "NVDA-10K-20260225-001"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-supply",
+          "seconds": 0.05,
+          "retrieved": [
+            "NVDA-8K-20261117-024",
+            "NVDA-8K-20260826-003",
+            "NVDA-8K-20260826-026",
+            "NVDA-8K-20261117-001",
+            "NVDA-10Q-20261209-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-margin",
+          "seconds": 0.05,
+          "retrieved": [
+            "NVDA-8K-20261117-028",
+            "NVDA-8K-20260520-004",
+            "NVDA-8K-20260826-002",
+            "NVDA-8K-20260225-002",
+            "NVDA-8K-20260520-002"
+          ],
+          "section_found": false,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-other-income",
+          "seconds": 0.05,
+          "retrieved": [
+            "GOOGL-8K-20260722-001",
+            "GOOGL-8K-20260429-009",
+            "GOOGL-8K-20260722-010",
+            "GOOGL-8K-20260722-003",
+            "GOOGL-8K-20260429-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-fcf",
+          "seconds": 0.05,
+          "retrieved": [
+            "GOOGL-8K-20261028-011",
+            "GOOGL-8K-20260722-011",
+            "GOOGL-8K-20260429-004",
+            "GOOGL-8K-20260204-009",
+            "GOOGL-8K-20260204-004"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-trademark",
+          "seconds": 0.05,
+          "retrieved": [
+            "GOOGL-10K-20260205-020",
+            "GOOGL-10K-20260205-021",
+            "GOOGL-10Q-20261029-038",
+            "GOOGL-10Q-20261029-001",
+            "GOOGL-10Q-20260723-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-inventory",
+          "seconds": 0.05,
+          "retrieved": [
+            "AMZN-10Q-20260430-015",
+            "AMZN-8K-20260730-029",
+            "AMZN-8K-20261029-009",
+            "AMZN-8K-20261029-020",
+            "AMZN-10Q-20261030-014"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "amzn-employees",
+          "seconds": 0.05,
+          "retrieved": [
+            "AMZN-8K-20260730-020",
+            "AMZN-8K-20260205-018",
+            "AMZN-8K-20260730-009",
+            "AMZN-8K-20261029-020",
+            "AMZN-10Q-20260430-019"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "wmt-health",
+          "seconds": 0.06,
+          "retrieved": [
+            "WMT-10Q-20261130-004",
+            "WMT-10Q-20261130-018",
+            "WMT-10Q-20260828-004",
+            "WMT-8K-20261119-019",
+            "WMT-10Q-20261130-006"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-international",
+          "seconds": 0.05,
+          "retrieved": [
+            "WMT-10Q-20261130-020",
+            "WMT-8K-20261119-026",
+            "WMT-10Q-20260529-015",
+            "WMT-10Q-20260828-020",
+            "WMT-8K-20261119-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-irs",
+          "seconds": 0.05,
+          "retrieved": [
+            "KO-10Q-20261028-039",
+            "KO-10K-20260220-125",
+            "KO-10K-20260220-116",
+            "KO-10K-20260220-124",
+            "KO-10K-20260220-117"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-juice",
+          "seconds": 0.05,
+          "retrieved": [
+            "KO-10K-20260220-019",
+            "KO-10K-20260220-009",
+            "KO-8K-20260210-058",
+            "KO-10K-20260220-001",
+            "KO-8K-20261027-050"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-sga",
+          "seconds": 0.05,
+          "retrieved": [
+            "KO-10Q-20261028-019",
+            "KO-8K-20261027-050",
+            "KO-8K-20260728-049",
+            "KO-8K-20261027-020",
+            "KO-8K-20261027-017"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-costs",
+          "seconds": 0.05,
+          "retrieved": [
+            "JNJ-8K-20260715-015",
+            "JNJ-8K-20260715-002",
+            "JNJ-8K-20260715-016",
+            "JNJ-10Q-20260723-023",
+            "JNJ-8K-20261013-014"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "jnj-areas",
+          "seconds": 0.05,
+          "retrieved": [
+            "JNJ-10K-20260211-044",
+            "JNJ-8K-20260715-009",
+            "JNJ-8K-20260121-011",
+            "JNJ-8K-20260414-008",
+            "JNJ-8K-20261013-009"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-power",
+          "seconds": 0.06,
+          "retrieved": [
+            "CAT-10K-20260213-051",
+            "CAT-10Q-20261104-004",
+            "CAT-8K-20261029-014",
+            "CAT-10Q-20260805-004",
+            "CAT-10Q-20260506-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-rating",
+          "seconds": 0.05,
+          "retrieved": [
+            "CAT-10Q-20260506-029",
+            "CAT-10K-20260213-077",
+            "CAT-10Q-20261104-042",
+            "CAT-10K-20260213-035",
+            "CAT-10Q-20260805-041"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-new-business",
+          "seconds": 0.05,
+          "retrieved": [
+            "XOM-10K-20260218-040",
+            "XOM-8K-20260130-022",
+            "XOM-10K-20260218-027",
+            "XOM-10K-20260218-015",
+            "XOM-10K-20260218-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-fcf",
+          "seconds": 0.04,
+          "retrieved": [
+            "XOM-8K-20260731-002",
+            "XOM-8K-20260731-001",
+            "XOM-8K-20260501-003",
+            "XOM-10Q-20260803-010",
+            "XOM-10Q-20261102-010"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 25,
+        "section_found": 0.96,
+        "evidence_found": 0.76,
+        "median_seconds": 0.11,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-tax",
+          "seconds": 0.07,
+          "retrieved": [
+            "AAPL-10Q-20260731-010",
+            "AAPL-8K-20260730-001",
+            "AAPL-10Q-20260731-011",
+            "AAPL-8K-20261102-001",
+            "AAPL-10Q-20260501-010"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "aapl-rnd",
+          "seconds": 0.07,
+          "retrieved": [
+            "AAPL-8K-20261102-001",
+            "AAPL-10K-20261103-056",
+            "AAPL-10Q-20260731-010",
+            "AAPL-10Q-20260130-007",
+            "AAPL-10K-20261103-061"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "aapl-compute",
+          "seconds": 0.07,
+          "retrieved": [
+            "AAPL-10K-20261103-006",
+            "AAPL-10K-20261103-021",
+            "AAPL-10Q-20260731-016",
+            "AAPL-10K-20261103-029",
+            "AAPL-8K-20261102-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-cloud",
+          "seconds": 0.12,
+          "retrieved": [
+            "MSFT-8K-20260729-003",
+            "MSFT-8K-20260128-003",
+            "MSFT-8K-20260429-003",
+            "MSFT-10K-20260729-067",
+            "MSFT-8K-20261028-014"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-openai",
+          "seconds": 0.11,
+          "retrieved": [
+            "MSFT-8K-20260729-005",
+            "MSFT-8K-20260729-002",
+            "MSFT-8K-20260128-004",
+            "MSFT-8K-20260429-004",
+            "MSFT-8K-20260729-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-azure",
+          "seconds": 0.11,
+          "retrieved": [
+            "MSFT-10Q-20261028-008",
+            "MSFT-8K-20261028-014",
+            "MSFT-8K-20260729-001",
+            "MSFT-8K-20260128-003",
+            "MSFT-10Q-20261028-009"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-foundry",
+          "seconds": 0.12,
+          "retrieved": [
+            "NVDA-10K-20260225-007",
+            "NVDA-10K-20260225-001",
+            "NVDA-8K-20261117-011",
+            "NVDA-8K-20260826-030",
+            "NVDA-8K-20260826-010"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-supply",
+          "seconds": 0.12,
+          "retrieved": [
+            "NVDA-8K-20261117-024",
+            "NVDA-8K-20260826-023",
+            "NVDA-10Q-20261209-003",
+            "NVDA-8K-20261117-001",
+            "NVDA-8K-20260826-026"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-margin",
+          "seconds": 0.15,
+          "retrieved": [
+            "NVDA-8K-20260826-002",
+            "NVDA-8K-20260225-002",
+            "NVDA-8K-20260225-022",
+            "NVDA-8K-20261117-002",
+            "NVDA-8K-20260225-001"
+          ],
+          "section_found": false,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-other-income",
+          "seconds": 0.09,
+          "retrieved": [
+            "GOOGL-8K-20260722-001",
+            "GOOGL-8K-20260429-001",
+            "GOOGL-8K-20260722-003",
+            "GOOGL-8K-20260429-009",
+            "GOOGL-8K-20260204-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-fcf",
+          "seconds": 0.09,
+          "retrieved": [
+            "GOOGL-8K-20260722-016",
+            "GOOGL-8K-20261028-016",
+            "GOOGL-8K-20261028-011",
+            "GOOGL-8K-20260429-013",
+            "GOOGL-8K-20260722-011"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-trademark",
+          "seconds": 0.1,
+          "retrieved": [
+            "GOOGL-10K-20260205-020",
+            "GOOGL-10K-20260205-021",
+            "GOOGL-10K-20260205-041",
+            "GOOGL-10Q-20260723-001",
+            "GOOGL-10Q-20261029-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-inventory",
+          "seconds": 0.11,
+          "retrieved": [
+            "AMZN-10Q-20261030-018",
+            "AMZN-10Q-20261030-014",
+            "AMZN-10K-20260206-046",
+            "AMZN-8K-20261029-020",
+            "AMZN-10Q-20260731-014"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "amzn-employees",
+          "seconds": 0.11,
+          "retrieved": [
+            "AMZN-8K-20260730-009",
+            "AMZN-10Q-20260731-024",
+            "AMZN-8K-20261029-001",
+            "AMZN-8K-20261029-009",
+            "AMZN-10Q-20261030-024"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "wmt-health",
+          "seconds": 0.13,
+          "retrieved": [
+            "WMT-10Q-20261130-004",
+            "WMT-10Q-20261130-018",
+            "WMT-10Q-20260828-004",
+            "WMT-10Q-20261130-006",
+            "WMT-10Q-20261130-015"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-international",
+          "seconds": 0.13,
+          "retrieved": [
+            "WMT-8K-20261119-025",
+            "WMT-10Q-20261130-006",
+            "WMT-10Q-20261130-015",
+            "WMT-10Q-20261130-020",
+            "WMT-8K-20261119-024"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "ko-irs",
+          "seconds": 0.13,
+          "retrieved": [
+            "KO-10Q-20261028-039",
+            "KO-10K-20260220-124",
+            "KO-10K-20260220-125",
+            "KO-10Q-20260430-026",
+            "KO-10Q-20260729-039"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-juice",
+          "seconds": 0.13,
+          "retrieved": [
+            "KO-10K-20260220-019",
+            "KO-10K-20260220-104",
+            "KO-8K-20260210-058",
+            "KO-10K-20260220-001",
+            "KO-10Q-20260430-009"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-sga",
+          "seconds": 0.13,
+          "retrieved": [
+            "KO-10Q-20261028-019",
+            "KO-8K-20261027-036",
+            "KO-8K-20261027-014",
+            "KO-8K-20261027-013",
+            "KO-8K-20261027-050"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-costs",
+          "seconds": 0.1,
+          "retrieved": [
+            "JNJ-10Q-20260723-023",
+            "JNJ-8K-20260715-017",
+            "JNJ-8K-20260715-021",
+            "JNJ-8K-20260715-015",
+            "JNJ-10Q-20260723-026"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "jnj-areas",
+          "seconds": 0.09,
+          "retrieved": [
+            "JNJ-10K-20260211-044",
+            "JNJ-10K-20260211-083",
+            "JNJ-10K-20260211-001",
+            "JNJ-8K-20260715-009",
+            "JNJ-8K-20260121-011"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-power",
+          "seconds": 0.13,
+          "retrieved": [
+            "CAT-10Q-20261104-004",
+            "CAT-10K-20260213-051",
+            "CAT-10Q-20260506-003",
+            "CAT-10Q-20260805-004",
+            "CAT-10K-20260213-006"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-rating",
+          "seconds": 0.13,
+          "retrieved": [
+            "CAT-10Q-20260506-029",
+            "CAT-10K-20260213-077",
+            "CAT-10Q-20261104-042",
+            "CAT-10K-20260213-035",
+            "CAT-10Q-20260805-041"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-new-business",
+          "seconds": 0.1,
+          "retrieved": [
+            "XOM-10K-20260218-001",
+            "XOM-10K-20260218-015",
+            "XOM-10K-20260218-029",
+            "XOM-10K-20260218-040",
+            "XOM-10K-20260218-028"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-fcf",
+          "seconds": 0.1,
+          "retrieved": [
+            "XOM-8K-20260731-002",
+            "XOM-8K-20260501-003",
+            "XOM-8K-20260501-005",
+            "XOM-8K-20260130-002",
+            "XOM-8K-20260731-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "questions": 25,
+        "section_found": 0.92,
+        "evidence_found": 0.72,
+        "median_seconds": 1.09,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "aapl-tax",
+          "seconds": 1.12,
+          "retrieved": [
+            "AAPL-10Q-20260731-011",
+            "AAPL-10Q-20260501-011",
+            "AAPL-10Q-20260731-010",
+            "AAPL-10Q-20260501-010",
+            "AAPL-8K-20260730-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "aapl-rnd",
+          "seconds": 1.09,
+          "retrieved": [
+            "AAPL-8K-20261102-001",
+            "AAPL-10Q-20260731-010",
+            "AAPL-8K-20260129-001",
+            "AAPL-8K-20260430-001",
+            "AAPL-10Q-20260501-010"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "aapl-compute",
+          "seconds": 1.06,
+          "retrieved": [
+            "AAPL-10K-20261103-021",
+            "AAPL-10K-20261103-006",
+            "AAPL-10Q-20260731-016",
+            "AAPL-10K-20261103-002",
+            "AAPL-10K-20261103-018"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-cloud",
+          "seconds": 1.09,
+          "retrieved": [
+            "MSFT-8K-20260128-003",
+            "MSFT-8K-20260429-003",
+            "MSFT-10K-20260729-067",
+            "MSFT-10Q-20260429-014",
+            "MSFT-10Q-20260429-007"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-openai",
+          "seconds": 1.11,
+          "retrieved": [
+            "MSFT-8K-20261028-004",
+            "MSFT-8K-20260729-002",
+            "MSFT-8K-20260729-005",
+            "MSFT-8K-20260729-004",
+            "MSFT-8K-20260128-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-azure",
+          "seconds": 1.1,
+          "retrieved": [
+            "MSFT-10Q-20261028-008",
+            "MSFT-8K-20260729-001",
+            "MSFT-8K-20261028-014",
+            "MSFT-8K-20261028-001",
+            "MSFT-8K-20261028-002"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-foundry",
+          "seconds": 0.95,
+          "retrieved": [
+            "NVDA-8K-20261117-011",
+            "NVDA-10K-20260225-001",
+            "NVDA-8K-20260826-030",
+            "NVDA-8K-20260826-008",
+            "NVDA-8K-20260225-010"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "nvda-supply",
+          "seconds": 1.13,
+          "retrieved": [
+            "NVDA-8K-20261117-024",
+            "NVDA-10Q-20260826-003",
+            "NVDA-8K-20261117-001",
+            "NVDA-8K-20260826-003",
+            "NVDA-10Q-20261209-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-margin",
+          "seconds": 1.0,
+          "retrieved": [
+            "NVDA-8K-20260225-002",
+            "NVDA-8K-20260520-004",
+            "NVDA-8K-20260826-002",
+            "NVDA-8K-20261117-002",
+            "NVDA-8K-20260826-003"
+          ],
+          "section_found": false,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-other-income",
+          "seconds": 1.09,
+          "retrieved": [
+            "GOOGL-8K-20260722-001",
+            "GOOGL-8K-20260429-001",
+            "GOOGL-8K-20260204-001",
+            "GOOGL-8K-20261028-001",
+            "GOOGL-8K-20260429-009"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-fcf",
+          "seconds": 1.17,
+          "retrieved": [
+            "GOOGL-8K-20261028-001",
+            "GOOGL-8K-20260429-004",
+            "GOOGL-8K-20261028-011",
+            "GOOGL-8K-20260722-011",
+            "GOOGL-8K-20260204-004"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "googl-trademark",
+          "seconds": 1.04,
+          "retrieved": [
+            "GOOGL-10K-20260205-020",
+            "GOOGL-10K-20260205-001",
+            "GOOGL-10K-20260205-021",
+            "GOOGL-8K-20260204-001",
+            "GOOGL-10Q-20261029-001"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-inventory",
+          "seconds": 1.13,
+          "retrieved": [
+            "AMZN-10Q-20261030-013",
+            "AMZN-10Q-20261030-018",
+            "AMZN-8K-20261029-017",
+            "AMZN-10Q-20261030-014",
+            "AMZN-8K-20261029-020"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "amzn-employees",
+          "seconds": 0.99,
+          "retrieved": [
+            "AMZN-8K-20261029-001",
+            "AMZN-8K-20261029-002",
+            "AMZN-8K-20261029-009",
+            "AMZN-10Q-20260731-024",
+            "AMZN-8K-20260429-001"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "wmt-health",
+          "seconds": 1.1,
+          "retrieved": [
+            "WMT-10Q-20261130-018",
+            "WMT-10Q-20261130-004",
+            "WMT-10Q-20260828-018",
+            "WMT-10Q-20261130-015",
+            "WMT-10Q-20261130-017"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-international",
+          "seconds": 1.03,
+          "retrieved": [
+            "WMT-10Q-20261130-020",
+            "WMT-10Q-20261130-019",
+            "WMT-10Q-20261130-015",
+            "WMT-10Q-20261130-021",
+            "WMT-10Q-20260828-020"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-irs",
+          "seconds": 1.18,
+          "retrieved": [
+            "KO-10K-20260220-125",
+            "KO-10Q-20260729-039",
+            "KO-10Q-20260430-026",
+            "KO-10K-20260220-124",
+            "KO-10Q-20261028-039"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-juice",
+          "seconds": 1.03,
+          "retrieved": [
+            "KO-10K-20260220-019",
+            "KO-8K-20260210-058",
+            "KO-10K-20260220-004",
+            "KO-10K-20260220-010",
+            "KO-10K-20260220-009"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-sga",
+          "seconds": 1.13,
+          "retrieved": [
+            "KO-10Q-20261028-019",
+            "KO-10Q-20260430-014",
+            "KO-8K-20261027-036",
+            "KO-8K-20260728-035",
+            "KO-8K-20260728-031"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-costs",
+          "seconds": 1.02,
+          "retrieved": [
+            "JNJ-8K-20260715-002",
+            "JNJ-8K-20260121-002",
+            "JNJ-8K-20260715-015",
+            "JNJ-8K-20260715-021",
+            "JNJ-8K-20260715-014"
+          ],
+          "section_found": false,
+          "evidence_found": false
+        },
+        {
+          "id": "jnj-areas",
+          "seconds": 0.94,
+          "retrieved": [
+            "JNJ-10K-20260211-044",
+            "JNJ-10K-20260211-001",
+            "JNJ-10K-20260211-017",
+            "JNJ-8K-20261013-009",
+            "JNJ-8K-20260121-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-power",
+          "seconds": 1.07,
+          "retrieved": [
+            "CAT-10K-20260213-051",
+            "CAT-10Q-20260506-003",
+            "CAT-10Q-20261104-004",
+            "CAT-10K-20260213-002",
+            "CAT-8K-20260804-014"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-rating",
+          "seconds": 1.12,
+          "retrieved": [
+            "CAT-10Q-20261104-042",
+            "CAT-10Q-20260506-029",
+            "CAT-10K-20260213-077",
+            "CAT-10K-20260213-035",
+            "CAT-10Q-20260805-041"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-new-business",
+          "seconds": 1.11,
+          "retrieved": [
+            "XOM-10K-20260218-001",
+            "XOM-10K-20260218-004",
+            "XOM-10K-20260218-029",
+            "XOM-10K-20260218-028",
+            "XOM-10K-20260218-015"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "xom-fcf",
+          "seconds": 1.17,
+          "retrieved": [
+            "XOM-8K-20260731-002",
+            "XOM-8K-20260130-002",
+            "XOM-8K-20261030-002",
+            "XOM-8K-20260731-001",
+            "XOM-8K-20260501-005"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    }
+  },
+  "answers": {
+    "summary": {
+      "method": "hybrid",
+      "grader": "qwen3.5:9b",
+      "answerer": "qwen3.5:9b",
+      "answered": 21,
+      "wrongly_declined": 4,
+      "failed": 0,
+      "answerable_questions": 25,
+      "correctly_declined": 5,
+      "unanswerable_questions": 5,
+      "evidence_cited": 19,
+      "evidence_retrieved": 19,
+      "all_evidence_dropped_by_grader": 0,
+      "claims": 84,
+      "rejected_claims": 0,
+      "median_seconds": 13.485,
+      "passed_declining": true
+    },
+    "cases": [
+      {
+        "id": "aapl-tax",
+        "answerable": true,
+        "question": "Why was Apple's effective tax rate higher in the third quarter of 2026 than a year earlier?",
+        "outcome": "answered",
+        "seconds": 14.26,
+        "expected": "Mainly a higher effective tax rate on foreign earnings.",
+        "searches": [
+          "Why was Apple's effective tax rate higher in the third quarter of 2026 than a year earlier?"
+        ],
+        "evidence_retrieved": [
+          "AAPL-10Q-20260731-011"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Apple's effective tax rate for the third quarter of 2026 was higher compared to the third quarter of 2025 primarily due to a higher effective tax rate on foreign earnings.",
+            "chunk_ids": [
+              "AAPL-10Q-20260731-011"
+            ]
+          },
+          {
+            "text": "The higher effective tax rate in the third quarter of 2026 was partially offset by the impact of changes in unrecognized tax benefits and tax benefits from share-based compensation.",
+            "chunk_ids": [
+              "AAPL-10Q-20260731-011"
+            ]
+          },
+          {
+            "text": "The effective tax rate for the first nine months of 2026 was higher compared to the same period in 2025 primarily due to a higher effective tax rate on foreign earnings.",
+            "chunk_ids": [
+              "AAPL-10Q-20260731-011"
+            ]
+          },
+          {
+            "text": "The increase in the effective tax rate for the first nine months of 2026 included the impact of foreign currency loss regulations issued by the U.S. Department of the Treasury in December 2024.",
+            "chunk_ids": [
+              "AAPL-10Q-20260731-011"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "aapl-rnd",
+        "answerable": true,
+        "question": "How much did Apple spend on research and development in fiscal 2026, and why did it rise?",
+        "outcome": "answered",
+        "seconds": 14.78,
+        "expected": "$45,765 million, up 32% from $34,550 million, mainly from infrastructure costs, including AI, and headcount.",
+        "searches": [
+          "How much did Apple spend on research and development in fiscal 2026, and why did it rise?"
+        ],
+        "evidence_retrieved": [
+          "AAPL-10K-20261103-061"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Apple spent $45,765 million on research and development in fiscal 2026.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-061"
+            ]
+          },
+          {
+            "text": "R&D expense increased during 2026 compared to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-061"
+            ]
+          },
+          {
+            "text": "R&D expense increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
+            "chunk_ids": [
+              "AAPL-10Q-20260731-010"
+            ]
+          },
+          {
+            "text": "R&D expense increased during 2026 compared to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-061"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "aapl-compute",
+        "answerable": true,
+        "question": "What could happen to Apple if it cannot get enough cloud computing power?",
+        "outcome": "answered",
+        "seconds": 18.06,
+        "expected": "Limited product and service functionality, delayed features, or significantly higher costs, which could hurt results.",
+        "searches": [
+          "What could happen to Apple if it cannot get enough cloud computing power?"
+        ],
+        "evidence_retrieved": [
+          "AAPL-10K-20261103-006",
+          "AAPL-10K-20261103-021",
+          "AAPL-10Q-20260731-016"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "If Apple cannot secure sufficient cloud compute capacity, it may be unable to meet customer demand.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-006",
+              "AAPL-10K-20261103-021",
+              "AAPL-10Q-20260731-016"
+            ]
+          },
+          {
+            "text": "Inability to obtain adequate compute capacity could limit the functionality and availability of Apple's products and services.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-006",
+              "AAPL-10K-20261103-021",
+              "AAPL-10Q-20260731-016"
+            ]
+          },
+          {
+            "text": "Failure to secure sufficient cloud capacity could delay the deployment of new features or offerings.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-006",
+              "AAPL-10K-20261103-021",
+              "AAPL-10Q-20260731-016"
+            ]
+          },
+          {
+            "text": "If Apple cannot get enough cloud computing power, it could incur significantly higher costs to operate its business.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-006",
+              "AAPL-10K-20261103-021",
+              "AAPL-10Q-20260731-016"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "msft-cloud",
+        "answerable": true,
+        "question": "How much did Intelligent Cloud revenue grow in fiscal year 2026?",
+        "outcome": "answered",
+        "seconds": 13.23,
+        "expected": "It grew 30%, or $31.5 billion, to $137,791 million.",
+        "searches": [
+          "How much did Intelligent Cloud revenue grow in fiscal year 2026?"
+        ],
+        "evidence_retrieved": [
+          "MSFT-10K-20260729-067"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Intelligent Cloud revenue increased 32% in fiscal year 2026 compared to the prior year.",
+            "chunk_ids": [
+              "MSFT-8K-20260729-003"
+            ]
+          },
+          {
+            "text": "Intelligent Cloud revenue was $39.3 billion in fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20260729-003"
+            ]
+          },
+          {
+            "text": "Intelligent Cloud revenue increased 30% in fiscal year 2026 compared to fiscal year 2025.",
+            "chunk_ids": [
+              "MSFT-10K-20260729-067"
+            ]
+          },
+          {
+            "text": "Intelligent Cloud revenue was $137,791 million in fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-10K-20260729-067"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "msft-openai",
+        "answerable": true,
+        "question": "How did the investment in OpenAI affect Microsoft's net income in fiscal year 2026?",
+        "outcome": "answered",
+        "seconds": 17.72,
+        "expected": "Net gains raised net income by about $5.0 billion, after net losses the year before.",
+        "searches": [
+          "How did the investment in OpenAI affect Microsoft's net income in fiscal year 2026?"
+        ],
+        "evidence_retrieved": [
+          "MSFT-8K-20260729-004",
+          "MSFT-8K-20260729-005"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "In fiscal year 2026, net income was impacted by net gains from investments in OpenAI.",
+            "chunk_ids": [
+              "MSFT-8K-20260729-005"
+            ]
+          },
+          {
+            "text": "The impact from investments in OpenAI resulted in an increase in net income of $4,963 million for the full fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20260729-005",
+              "MSFT-8K-20260729-004"
+            ]
+          },
+          {
+            "text": "The impact from investments in OpenAI resulted in an increase in net income of $480 million in the fourth quarter of fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20260729-005"
+            ]
+          },
+          {
+            "text": "The impact from investments in OpenAI resulted in a decrease in net income of $14 million in the third quarter of fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20260429-004"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "msft-azure",
+        "answerable": true,
+        "question": "What was Azure revenue in the quarter ended September 30, 2026, compared with a year earlier?",
+        "outcome": "answered",
+        "seconds": 13.57,
+        "expected": "$33,165 million, compared with $22,384 million.",
+        "searches": [
+          "What was Azure revenue in the quarter ended September 30, 2026, compared with a year earlier?"
+        ],
+        "evidence_retrieved": [
+          "MSFT-8K-20261028-014"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Azure revenue was $33,165 million in the three months ended September 30, 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20261028-014"
+            ]
+          },
+          {
+            "text": "Azure revenue was $22,384 million in the three months ended September 30, 2025.",
+            "chunk_ids": [
+              "MSFT-8K-20261028-014"
+            ]
+          },
+          {
+            "text": "Azure revenue increased $10.8 billion or 48% compared with the three months ended September 30, 2025.",
+            "chunk_ids": [
+              "MSFT-10Q-20261028-009"
+            ]
+          },
+          {
+            "text": "The increase in Azure revenue was driven by demand for services across the platform with continued growth across all workloads.",
+            "chunk_ids": [
+              "MSFT-10Q-20261028-009"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "nvda-foundry",
+        "answerable": true,
+        "question": "Which companies make NVIDIA's chips?",
+        "outcome": "declined",
+        "seconds": 4.33,
+        "expected": "Foundries such as TSMC and Samsung produce its semiconductor wafers.",
+        "searches": [
+          "Which companies make NVIDIA's chips?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "nvda-supply",
+        "answerable": true,
+        "question": "How much did NVIDIA's supply commitments rise in the third quarter of fiscal year 2027, and why?",
+        "outcome": "answered",
+        "seconds": 13.92,
+        "expected": "From $279 billion to $390 billion, mainly for the multi-year procurement of memory.",
+        "searches": [
+          "How much did NVIDIA's supply commitments rise in the third quarter of fiscal year 2027, and why?"
+        ],
+        "evidence_retrieved": [
+          "NVDA-10Q-20261209-003",
+          "NVDA-8K-20261117-024"
+        ],
+        "evidence_dropped_by_grader": [
+          "NVDA-10Q-20261209-003"
+        ],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "NVIDIA's supply commitments rose from $279 billion to $390 billion in the third quarter of fiscal year 2027.",
+            "chunk_ids": [
+              "NVDA-8K-20261117-024"
+            ]
+          },
+          {
+            "text": "The increase in supply commitments was primarily related to the multi-year procurement of memory supply.",
+            "chunk_ids": [
+              "NVDA-8K-20261117-024"
+            ]
+          },
+          {
+            "text": "Supply commitments increased from $119 billion last quarter to $279 billion in the second quarter of fiscal year 2027, primarily related to the procurement of memory.",
+            "chunk_ids": [
+              "NVDA-8K-20260826-023"
+            ]
+          },
+          {
+            "text": "Future supply and capacity commitments for fiscal year 2027 are projected at $92 billion as of July 26, 2026.",
+            "chunk_ids": [
+              "NVDA-8K-20260826-023"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "nvda-margin",
+        "answerable": true,
+        "question": "Why did NVIDIA's gross margin fall in fiscal year 2026?",
+        "outcome": "declined",
+        "seconds": 4.92,
+        "expected": "The move from Hopper HGX systems to Blackwell full-scale solutions, and a $4.5 billion H20 charge. It fell from 75.0% to 71.1%.",
+        "searches": [
+          "Why did NVIDIA's gross margin fall in fiscal year 2026?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "googl-other-income",
+        "answerable": true,
+        "question": "Why did Alphabet's other income jump in the second quarter of 2026?",
+        "outcome": "answered",
+        "seconds": 13.4,
+        "expected": "Mainly unrealized gains on equity securities. It rose $95.3 billion, from $2,662 million to $97,983 million.",
+        "searches": [
+          "Why did Alphabet's other income jump in the second quarter of 2026?"
+        ],
+        "evidence_retrieved": [
+          "GOOGL-8K-20260722-001"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Alphabet's other income in the second quarter of 2026 reflected a net gain of $98.0 billion.",
+            "chunk_ids": [
+              "GOOGL-8K-20260722-001"
+            ]
+          },
+          {
+            "text": "This other income was primarily the result of net unrealized gains on our equity securities.",
+            "chunk_ids": [
+              "GOOGL-8K-20260722-001"
+            ]
+          },
+          {
+            "text": "In the first quarter of 2026, other income reflected a net gain of $37.7 billion.",
+            "chunk_ids": [
+              "GOOGL-8K-20260429-001"
+            ]
+          },
+          {
+            "text": "The first quarter 2026 other income was primarily the result of net unrealized gains on our non-marketable equity securities.",
+            "chunk_ids": [
+              "GOOGL-8K-20260429-001"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "googl-fcf",
+        "answerable": true,
+        "question": "What was Alphabet's free cash flow in the third quarter of 2026, and why was it negative?",
+        "outcome": "answered",
+        "seconds": 14.64,
+        "expected": "Minus $9,065 million, because $51,355 million of property and equipment purchases exceeded $42,290 million of operating cash flow.",
+        "searches": [
+          "What was Alphabet's free cash flow in the third quarter of 2026, and why was it negative?"
+        ],
+        "evidence_retrieved": [
+          "GOOGL-8K-20261028-016"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Alphabet's free cash flow in the third quarter of 2026 was $(9,065) million.",
+            "chunk_ids": [
+              "GOOGL-8K-20261028-016"
+            ]
+          },
+          {
+            "text": "The negative free cash flow occurred because purchases of property and equipment were $51,355 million.",
+            "chunk_ids": [
+              "GOOGL-8K-20261028-016"
+            ]
+          },
+          {
+            "text": "Free cash flow is defined as net cash provided by operating activities less capital expenditures.",
+            "chunk_ids": [
+              "GOOGL-8K-20261028-016"
+            ]
+          },
+          {
+            "text": "Net cash provided by operating activities for the quarter ended September 30, 2026 was $42,290 million.",
+            "chunk_ids": [
+              "GOOGL-8K-20261028-016",
+              "GOOGL-8K-20261028-011"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "googl-trademark",
+        "answerable": true,
+        "question": "How could Alphabet lose protection for the Google name?",
+        "outcome": "answered",
+        "seconds": 11.95,
+        "expected": "If \"Google\" became so common that it meant the same as \"search\", some courts could decide it is no longer a protectable trademark.",
+        "searches": [
+          "How could Alphabet lose protection for the Google name?"
+        ],
+        "evidence_retrieved": [
+          "GOOGL-10K-20260205-020"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "The word 'Google' could become so commonly used that it becomes synonymous with the word 'search'.",
+            "chunk_ids": [
+              "GOOGL-10K-20260205-020"
+            ]
+          },
+          {
+            "text": "Some courts have ruled that 'Google' is a protectable trademark, but other courts may reach a different determination.",
+            "chunk_ids": [
+              "GOOGL-10K-20260205-020"
+            ]
+          },
+          {
+            "text": "Courts outside of the US may determine that 'Google' is not a protectable trademark.",
+            "chunk_ids": [
+              "GOOGL-10K-20260205-020"
+            ]
+          },
+          {
+            "text": "If courts determine 'Google' is not a protectable trademark, Alphabet could lose protection for this trademark.",
+            "chunk_ids": [
+              "GOOGL-10K-20260205-020"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "amzn-inventory",
+        "answerable": true,
+        "question": "As of September 30, 2026, how much would each extra 1% of inventory valuation allowance add to Amazon's cost of sales?",
+        "outcome": "declined",
+        "seconds": 3.68,
+        "expected": "About $445 million. Other filings give different amounts for other dates.",
+        "searches": [
+          "As of September 30, 2026, how much would each extra 1% of inventory valuation allowance add to Amazon's cost of sales?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "amzn-employees",
+        "answerable": true,
+        "question": "How many people did Amazon employ at the end of the third quarter of 2026?",
+        "outcome": "declined",
+        "seconds": 7.8,
+        "expected": "1,638,000 full-time and part-time employees, excluding contractors and temporary staff.",
+        "searches": [
+          "How many people did Amazon employ at the end of the third quarter of 2026?",
+          "Amazon total employees Q3 2026 SEC filing"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "wmt-health",
+        "answerable": true,
+        "question": "What reduced Walmart U.S. health and wellness sales in the quarter ended October 31, 2026?",
+        "outcome": "answered",
+        "seconds": 16.15,
+        "expected": "Maximum fair price regulation on certain prescription drugs, in effect since January 2026.",
+        "searches": [
+          "What reduced Walmart U.S. health and wellness sales in the quarter ended October 31, 2026?"
+        ],
+        "evidence_retrieved": [
+          "WMT-10Q-20261130-004",
+          "WMT-10Q-20261130-018"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Walmart U.S. health and wellness sales decreased primarily due to the impact from maximum fair price regulation on certain prescription drugs.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-004",
+              "WMT-10Q-20261130-018"
+            ]
+          },
+          {
+            "text": "The maximum fair price regulation on certain prescription drugs went into effect in January 2026.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-004",
+              "WMT-10Q-20261130-018"
+            ]
+          },
+          {
+            "text": "This decrease in health and wellness partially offset growth in transactions and average ticket for the three months ended October 31, 2026.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-004",
+              "WMT-10Q-20261130-018"
+            ]
+          },
+          {
+            "text": "This decrease in health and wellness partially offset growth in transactions and average ticket for the nine months ended October 31, 2026.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-004",
+              "WMT-10Q-20261130-018"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "wmt-international",
+        "answerable": true,
+        "question": "Why did Walmart International's operating income more than double in the quarter ended October 31, 2026?",
+        "outcome": "answered",
+        "seconds": 18.04,
+        "expected": "It rose from $700 million to $1,628 million, largely because the prior year had a $0.7 billion PhonePe share-based compensation charge. A better gross profit rate also helped.",
+        "searches": [
+          "Why did Walmart International's operating income more than double in the quarter ended October 31, 2026?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [
+          {
+            "text": "Walmart International's operating income increased by $132.6% in the three months ended October 31, 2026 compared to the same period in the previous fiscal year.",
+            "chunk_ids": [
+              "WMT-8K-20261119-024"
+            ]
+          },
+          {
+            "text": "The increase in operating income for the three months ended October 31, 2026 was primarily driven by improved business mix and merchandise mix shifts in the Walmart U.S. segment.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-006"
+            ]
+          },
+          {
+            "text": "The increase in operating income for the three months ended October 31, 2026 was also driven by a timing shift in Flipkart's The Big Billion Days sales event from the third quarter of fiscal 2026 to the fourth quarter of fiscal 2027.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-006"
+            ]
+          },
+          {
+            "text": "The increase in operating income for the three months ended October 31, 2026 was partially offset by lower margins in fuel in the Sam's Club U.S. segment.",
+            "chunk_ids": [
+              "WMT-10Q-20261130-006"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-irs",
+        "answerable": true,
+        "question": "How much more could Coca-Cola owe for 2010 through 2025 if it loses its tax dispute with the IRS?",
+        "outcome": "answered",
+        "seconds": 21.49,
+        "expected": "About $14 billion in tax and interest as of December 31, 2025.",
+        "searches": [
+          "How much more could Coca-Cola owe for 2010 through 2025 if it loses its tax dispute with the IRS?"
+        ],
+        "evidence_retrieved": [
+          "KO-10K-20260220-124",
+          "KO-10Q-20260430-026",
+          "KO-10Q-20260729-039",
+          "KO-10Q-20261028-039"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Coca-Cola estimates that the potential aggregate remaining incremental tax and interest liability for the tax years 2010 through 2025 could be approximately $14 billion as of December 31, 2025.",
+            "chunk_ids": [
+              "KO-10Q-20261028-039",
+              "KO-10K-20260220-124",
+              "KO-10Q-20260430-026",
+              "KO-10Q-20260729-039"
+            ]
+          },
+          {
+            "text": "The Company estimates the impact of the continued application of the methodology asserted by the IRS for the three months ended July 3, 2026 would increase the potential aggregate incremental tax and interest liability by approximately $450 million.",
+            "chunk_ids": [
+              "KO-10Q-20261028-039",
+              "KO-10Q-20260729-039"
+            ]
+          },
+          {
+            "text": "The Company estimates the impact of the continued application of the methodology asserted by the IRS for the six months ended July 3, 2026 would increase the potential aggregate incremental tax and interest liability by approximately $900 million.",
+            "chunk_ids": [
+              "KO-10Q-20260729-039"
+            ]
+          },
+          {
+            "text": "The Company estimates the impact of the continued application of the methodology asserted by the IRS for the nine months ended October 2, 2026 would increase the potential aggregate incremental tax and interest liability by approximately $1.4 billion.",
+            "chunk_ids": [
+              "KO-10Q-20261028-039"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-juice",
+        "answerable": true,
+        "question": "Where does Coca-Cola get its orange juice?",
+        "outcome": "answered",
+        "seconds": 11.9,
+        "expected": "Florida and the Southern Hemisphere, mainly Brazil. Cutrale is its primary supplier from Florida and Brazil.",
+        "searches": [
+          "Where does Coca-Cola get its orange juice?"
+        ],
+        "evidence_retrieved": [
+          "KO-10K-20260220-019"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Coca-Cola sources its orange juice and orange juice concentrate from Florida and the Southern Hemisphere.",
+            "chunk_ids": [
+              "KO-10K-20260220-019"
+            ]
+          },
+          {
+            "text": "Brazil represents Coca-Cola's primary sourcing location for orange juice and orange juice concentrate.",
+            "chunk_ids": [
+              "KO-10K-20260220-019"
+            ]
+          },
+          {
+            "text": "Coca-Cola works closely with Cutrale Citrus Juices U.S.A., Inc. to ensure an adequate supply of orange juice and orange juice concentrate.",
+            "chunk_ids": [
+              "KO-10K-20260220-019"
+            ]
+          },
+          {
+            "text": "Cutrale Citrus Juices U.S.A., Inc. is Coca-Cola's primary supplier of orange juice from Florida and Brazil.",
+            "chunk_ids": [
+              "KO-10K-20260220-019"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-sga",
+        "answerable": true,
+        "question": "Why did Coca-Cola's selling, general and administrative expenses rise in the first nine months of 2026?",
+        "outcome": "answered",
+        "seconds": 13.99,
+        "expected": "Mainly more marketing spending, partly offset by lower annual incentive expense. They rose $845 million, or 8%.",
+        "searches": [
+          "Why did Coca-Cola's selling, general and administrative expenses rise in the first nine months of 2026?"
+        ],
+        "evidence_retrieved": [
+          "KO-10Q-20261028-019"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Selling, general and administrative expenses increased by $845 million during the nine months ended October 2, 2026 compared to the same period in 2025.",
+            "chunk_ids": [
+              "KO-10Q-20261028-019"
+            ]
+          },
+          {
+            "text": "The increase was primarily due to increased marketing spending during the nine months ended October 2, 2026.",
+            "chunk_ids": [
+              "KO-10Q-20261028-019"
+            ]
+          },
+          {
+            "text": "Foreign currency exchange rate fluctuations increased selling, general and administrative expenses by 2% during the nine months ended October 2, 2026.",
+            "chunk_ids": [
+              "KO-10Q-20261028-019"
+            ]
+          },
+          {
+            "text": "The increase was partially offset by lower annual incentive expense during the nine months ended October 2, 2026.",
+            "chunk_ids": [
+              "KO-10Q-20261028-019"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "jnj-costs",
+        "answerable": true,
+        "question": "What pushed Johnson & Johnson's cost of products sold up or down as a percent of sales in the second quarter of 2026?",
+        "outcome": "answered",
+        "seconds": 15.6,
+        "expected": "It fell on operational drivers and favorable currency, partly offset by lower STELARA sales and MedTech tariffs.",
+        "searches": [
+          "What pushed Johnson & Johnson's cost of products sold up or down as a percent of sales in the second quarter of 2026?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [
+          {
+            "text": "Cost of products sold as a percent to sales was 31.8% in the second quarter of 2026 compared to 32.1% in the same period of 2025.",
+            "chunk_ids": [
+              "JNJ-8K-20260715-017"
+            ]
+          },
+          {
+            "text": "The decrease in cost of products sold as a percent to sales was partially driven by unfavorable product mix, primarily due to the decline of STELARA sales.",
+            "chunk_ids": [
+              "JNJ-10Q-20260723-026"
+            ]
+          },
+          {
+            "text": "The decrease in cost of products sold as a percent to sales was partially offset by tariffs included in Cost of products sold.",
+            "chunk_ids": [
+              "JNJ-10Q-20260723-026"
+            ]
+          },
+          {
+            "text": "The decrease in cost of products sold as a percent to sales was partially offset by operational drivers and favorable currency.",
+            "chunk_ids": [
+              "JNJ-10Q-20260723-026"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "jnj-areas",
+        "answerable": true,
+        "question": "Which areas of medicine does Johnson & Johnson's drug business focus on?",
+        "outcome": "answered",
+        "seconds": 10.68,
+        "expected": "Oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular and metabolism.",
+        "searches": [
+          "Which areas of medicine does Johnson & Johnson's drug business focus on?"
+        ],
+        "evidence_retrieved": [
+          "JNJ-10K-20260211-044"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Johnson & Johnson's Innovative Medicine segment focuses on therapeutic areas including Oncology, Immunology, Neuroscience, Pulmonary Hypertension, Infectious Diseases, and Cardiovascular and Metabolism.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-044"
+            ]
+          },
+          {
+            "text": "The MedTech segment includes a broad portfolio of products used in the Surgery, Orthopaedic, Cardiovascular and Vision fields.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-044"
+            ]
+          },
+          {
+            "text": "Products in the Innovative Medicine segment are distributed for prescription use to retailers, wholesalers, distributors, hospitals and healthcare professionals.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-044"
+            ]
+          },
+          {
+            "text": "The MedTech segment products are distributed to wholesalers, hospitals and retailers and used principally in the professional fields by physicians, nurses, hospitals, eye care professionals and clinics.",
+            "chunk_ids": [
+              "JNJ-10K-20260211-044"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "cat-power",
+        "answerable": true,
+        "question": "What is driving demand for Caterpillar's power generation products in 2026?",
+        "outcome": "answered",
+        "seconds": 16.78,
+        "expected": "Energy demand from building data centers for cloud computing and generative AI.",
+        "searches": [
+          "What is driving demand for Caterpillar's power generation products in 2026?"
+        ],
+        "evidence_retrieved": [
+          "CAT-10K-20260213-051",
+          "CAT-10Q-20260506-003",
+          "CAT-10Q-20260805-004",
+          "CAT-10Q-20261104-004"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Demand for Caterpillar's power generation products in 2026 is driven by increasing energy demand to support data center build-out related to cloud computing and generative Artificial Intelligence (AI).",
+            "chunk_ids": [
+              "CAT-10Q-20261104-004",
+              "CAT-10K-20260213-051",
+              "CAT-10Q-20260506-003",
+              "CAT-10Q-20260805-004"
+            ]
+          },
+          {
+            "text": "Prime power demand continues to trend higher for turbines and turbine-related services and for reciprocating engine products to support customers' need for power solutions.",
+            "chunk_ids": [
+              "CAT-10Q-20261104-004",
+              "CAT-10Q-20260805-004"
+            ]
+          },
+          {
+            "text": "Power Generation growth in 2026 is anticipated for both reciprocating engines and turbines and turbine-related services.",
+            "chunk_ids": [
+              "CAT-10Q-20261104-004",
+              "CAT-10K-20260213-051",
+              "CAT-10Q-20260506-003",
+              "CAT-10Q-20260805-004"
+            ]
+          },
+          {
+            "text": "Power Generation demand remains strong in 2026 as compared to 2025.",
+            "chunk_ids": [
+              "CAT-10Q-20261104-004",
+              "CAT-10Q-20260805-004"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "cat-rating",
+        "answerable": true,
+        "question": "What could a credit rating downgrade do to Caterpillar?",
+        "outcome": "answered",
+        "seconds": 15.34,
+        "expected": "Raise borrowing costs, hurt liquidity and competitive position, and limit access to capital markets, including commercial paper.",
+        "searches": [
+          "What could a credit rating downgrade do to Caterpillar?"
+        ],
+        "evidence_retrieved": [
+          "CAT-10K-20260213-035"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "A downgrade of Caterpillar's credit ratings could result in increased borrowing costs.",
+            "chunk_ids": [
+              "CAT-10Q-20260506-029",
+              "CAT-10K-20260213-077",
+              "CAT-10Q-20261104-042",
+              "CAT-10Q-20260805-041"
+            ]
+          },
+          {
+            "text": "A downgrade could make access to certain credit markets more difficult.",
+            "chunk_ids": [
+              "CAT-10Q-20260506-029",
+              "CAT-10K-20260213-077",
+              "CAT-10Q-20261104-042",
+              "CAT-10Q-20260805-041"
+            ]
+          },
+          {
+            "text": "A downgrade could adversely affect Caterpillar's liquidity, competitive position and access to capital markets.",
+            "chunk_ids": [
+              "CAT-10K-20260213-035"
+            ]
+          },
+          {
+            "text": "A downgrade could restrict, in whole or in part, access to the commercial paper market.",
+            "chunk_ids": [
+              "CAT-10K-20260213-035"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "xom-new-business",
+        "answerable": true,
+        "question": "Which lower-emission and new businesses is Exxon Mobil pursuing?",
+        "outcome": "answered",
+        "seconds": 16.37,
+        "expected": "Carbon capture and storage, hydrogen and ammonia, lower-emission fuels, Proxxima resin systems, carbon materials, low-carbon data centers and lithium.",
+        "searches": [
+          "Which lower-emission and new businesses is Exxon Mobil pursuing?"
+        ],
+        "evidence_retrieved": [
+          "XOM-10K-20260218-001",
+          "XOM-10K-20260218-028"
+        ],
+        "evidence_dropped_by_grader": [
+          "XOM-10K-20260218-028"
+        ],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Exxon Mobil is pursuing lower-emission and new business opportunities including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium.",
+            "chunk_ids": [
+              "XOM-10K-20260218-001",
+              "XOM-10K-20260218-015",
+              "XOM-10K-20260218-040"
+            ]
+          },
+          {
+            "text": "The company has established a Low Carbon Solutions business unit to advance the development and deployment of technologies such as carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, advanced energy-saving materials, low-carbon data centers, lithium, and other technologies.",
+            "chunk_ids": [
+              "XOM-10K-20260218-015"
+            ]
+          },
+          {
+            "text": "ExxonMobil's Low Carbon Solutions business is working with the Product Solutions and Upstream businesses to grow a pipeline of emission-reduction opportunities in carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, and low-carbon data centers, as well as lithium.",
+            "chunk_ids": [
+              "XOM-10K-20260218-040"
+            ]
+          },
+          {
+            "text": "The Corporation plans to continue to pursue advantaged growth opportunities and lower-emission investments targeted at reducing emissions in the Company's operations as well as reducing the emissions of other companies.",
+            "chunk_ids": [
+              "XOM-10K-20260218-040"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "xom-fcf",
+        "answerable": true,
+        "question": "What was Exxon Mobil's free cash flow in the second quarter of 2026?",
+        "outcome": "answered",
+        "seconds": 10.76,
+        "expected": "$17.2 billion ($17,236 million).",
+        "searches": [
+          "What was Exxon Mobil's free cash flow in the second quarter of 2026?"
+        ],
+        "evidence_retrieved": [
+          "XOM-8K-20260731-002"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "ExxonMobil's free cash flow in the second quarter of 2026 was $17.2 billion.",
+            "chunk_ids": [
+              "XOM-8K-20260731-002"
+            ]
+          },
+          {
+            "text": "Cash flow from operating activities for the second quarter of 2026 was $23.6 billion.",
+            "chunk_ids": [
+              "XOM-8K-20260731-002"
+            ]
+          },
+          {
+            "text": "Industry-leading shareholder distributions totaled $9.4 billion in the second quarter of 2026, including $4.3 billion of dividends and $5.1 billion of share repurchases.",
+            "chunk_ids": [
+              "XOM-8K-20260731-002"
+            ]
+          },
+          {
+            "text": "ExxonMobil invested $13.0 billion in cash capital expenditures year-to-date through the second quarter of 2026.",
+            "chunk_ids": [
+              "XOM-8K-20260731-002"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "none-iphone-units",
+        "answerable": false,
+        "question": "How many iPhones did Apple sell in fiscal 2026?",
+        "outcome": "declined",
+        "seconds": 5.68,
+        "expected": "Not stated. Apple reports iPhone revenue, not units.",
+        "searches": [
+          "How many iPhones did Apple sell in fiscal 2026?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-gpu-price",
+        "answerable": false,
+        "question": "What price does NVIDIA charge for one Blackwell GPU?",
+        "outcome": "declined",
+        "seconds": 3.56,
+        "expected": "Not stated. The filings discuss prices only in general.",
+        "searches": [
+          "What price does NVIDIA charge for one Blackwell GPU?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-prime-members",
+        "answerable": false,
+        "question": "How many paying Prime members does Amazon have?",
+        "outcome": "declined",
+        "seconds": 5.41,
+        "expected": "Not stated. Prime is discussed without a member count.",
+        "searches": [
+          "How many paying Prime members does Amazon have?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-komatsu-share",
+        "answerable": false,
+        "question": "What is Komatsu's share of the construction equipment market?",
+        "outcome": "declined",
+        "seconds": 3.42,
+        "expected": "Not stated. Komatsu is only named as a competitor.",
+        "searches": [
+          "What is Komatsu's share of the construction equipment market?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-oil-forecast",
+        "answerable": false,
+        "question": "What average Brent oil price does Exxon Mobil forecast for 2027?",
+        "outcome": "declined",
+        "seconds": 2.76,
+        "expected": "Not stated. The filings give past prices and an assumption used in long-term plans, not a 2027 forecast.",
+        "searches": [
+          "What average Brent oil price does Exxon Mobil forecast for 2027?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      }
+    ]
+  }
+}

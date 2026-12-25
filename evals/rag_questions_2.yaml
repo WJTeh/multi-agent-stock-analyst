@@ -1,0 +1,63 @@
+# Written by Claude after the first evaluation, from randomly chosen passages and without running
+# any search on them. They test the change from 5 to 10 passages on questions not seen before.
+# Not yet reviewed by the project owner. The fields are explained in rag_questions.yaml.
+as_of: 2026-12-25
+questions:
+  - id: aapl-iphone
+    ticker: AAPL
+    question: How much did iPhone sales grow in the quarter ended March 28, 2026, and what drove it?
+    answer: They grew 22%, from $46,841 million to $56,994 million, due to higher sales of Pro models.
+    sections: [MD&A, Earnings Release]
+    evidence: [AAPL-10Q-20260501-007, AAPL-8K-20260430-006]
+  - id: msft-capex
+    ticker: MSFT
+    question: How much did Microsoft spend on property and equipment in the quarter ended March 31, 2026, compared with a year earlier?
+    answer: $30,876 million, compared with $16,745 million.
+    sections: [Earnings Release]
+    evidence: [MSFT-8K-20260429-014]
+  - id: nvda-rivals
+    ticker: NVDA
+    question: What advantages do some of NVIDIA's competitors have over it?
+    answer: Their own fabrication facilities, longer histories, more customers, broader patents, more design wins and greater resources.
+    sections: [Risk Factors]
+    evidence: [NVDA-10K-20260225-030, NVDA-10Q-20260520-019]
+  - id: googl-backstop
+    ticker: GOOGL
+    question: How much financial support has Alphabet promised to back up data center deals as of September 30, 2026?
+    answer: $75.7 billion of backstop obligations relating to data centers.
+    sections: [MD&A]
+    evidence: [GOOGL-10Q-20261029-026]
+  - id: amzn-other-income
+    ticker: AMZN
+    question: Where did Amazon's large other income in the second quarter of 2026 come from?
+    answer: Mainly gains on its investments in Anthropic. Other income was $53.4 billion.
+    sections: [MD&A, Earnings Release]
+    evidence: [AMZN-10Q-20260731-021, AMZN-8K-20260730-001, AMZN-8K-20260730-002]
+  - id: wmt-court
+    ticker: WMT
+    question: In which court must Walmart shareholders bring certain lawsuits against the company?
+    answer: The Delaware Court of Chancery.
+    sections: [Risk Factors]
+    evidence: [WMT-10K-20260313-067]
+  - id: ko-alcohol
+    ticker: KO
+    question: How does Coca-Cola sell alcoholic drinks in the United States?
+    answer: Through a separate firewalled subsidiary that uses third-party manufacturers and distributors, and by licensing its trademarks.
+    sections: [Business, Risk Factors]
+    evidence: [KO-10K-20260220-007, KO-10K-20260220-016, KO-10K-20260220-049]
+  - id: jnj-medicare
+    ticker: JNJ
+    question: Which Johnson & Johnson medicines were picked for Medicare price setting?
+    answer: XARELTO, STELARA and IMBRUVICA on the first list, and ERLEADA on the list for 2028.
+    sections: [Business]
+    evidence: [JNJ-10K-20260211-014]
+
+  # The filings cannot answer these.
+  - id: none-orthopaedics-value
+    ticker: JNJ
+    question: How much does Johnson & Johnson expect its Orthopaedics business to be worth after the separation?
+    answer: Not stated. The filings give separation costs, not a value for the business.
+  - id: none-zero-sugar-cans
+    ticker: KO
+    question: How many cans of Coca-Cola Zero Sugar were sold in Mexico in 2025?
+    answer: Not stated. The filings give volume changes by country, not cans of one drink.

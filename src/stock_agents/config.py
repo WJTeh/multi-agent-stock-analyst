@@ -160,6 +160,7 @@ class RagConfig(StrictModel):
     filings: dict[Literal["10-K", "10-Q", "8-K"], int]
     candidates: int = Field(gt=0)
     results: int = Field(gt=0)
+    max_passage_tokens: int = Field(gt=0)
     max_rewrites: int = Field(ge=0, le=2)  # SPEC.md section 5: at most twice
 
     @model_validator(mode="after")

@@ -5,7 +5,13 @@ from langchain_core.embeddings import Embeddings
 from pydantic import ValidationError
 
 from stock_agents.config import Config
-from stock_agents.rag.retrieve import fuse_rankings, keyword_search, retrieve
+from stock_agents.rag.retrieve import (
+    PASSAGE_TAG_TOKENS,
+    estimate_llm_tokens,
+    fuse_rankings,
+    keyword_search,
+    retrieve,
+)
 from stock_agents.rag.store import open_store
 
 LATEST = date(2026, 12, 1)
@@ -133,3 +139,14 @@ def test_results_cannot_exceed_candidates(raw_config):
     raw_config["rag"]["results"] = 5
     with pytest.raises(ValidationError, match="results must not exceed candidates"):
         Config.model_validate(raw_config)
+
+
+def test_lowest_ranked_passage_is_dropped_when_the_prompt_is_full(store, config):
+    cost = estimate_llm_tokens("costs rose sharply") + PASSAGE_TAG_TOKENS
+    for limit, expected in [(cost, ["AAA-1"]), (cost - 1, []), (2 * cost, ["AAA-1", "AAA-2"])]:
+        rag = config.rag.model_copy(update={"max_passage_tokens": limit})
+        assert search(store, config.model_copy(update={"rag": rag}), "vector") == expected
+
+
+def test_digits_cost_more_than_letters():
+    assert estimate_llm_tokens("1234567890") > 3 * estimate_llm_tokens("abcdefghij")

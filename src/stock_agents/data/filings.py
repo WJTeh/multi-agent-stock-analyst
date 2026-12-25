@@ -28,6 +28,7 @@ class Filing(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     ticker: str
+    company: str
     form: Form
     accession: str  # the SEC's unique number for a filing
     filed_at: date
@@ -95,11 +96,12 @@ class SecFilingsProvider:
         """Reads the older pages of the list only if the caller still needs more."""
         first = f"CIK{cik:010d}.json"
         listing = json.loads(self._get_listing(SUBMISSIONS_URL.format(name=first), first, as_of))
-        yield from _to_filings(ticker, cik, listing["filings"]["recent"], as_of)
+        company = listing["name"]
+        yield from _to_filings(ticker, company, cik, listing["filings"]["recent"], as_of)
         for page in listing["filings"]["files"]:
             name = page["name"]
             older = json.loads(self._get_listing(SUBMISSIONS_URL.format(name=name), name, as_of))
-            yield from _to_filings(ticker, cik, older, as_of)
+            yield from _to_filings(ticker, company, cik, older, as_of)
 
     def _press_releases(self, filing: Filing) -> list[str]:
         """File names of the EX-99 exhibits, which hold the earnings release."""
@@ -134,7 +136,9 @@ class SecFilingsProvider:
         return text
 
 
-def _to_filings(ticker: str, cik: int, columns: dict, as_of: date) -> Iterator[Filing]:
+def _to_filings(
+    ticker: str, company: str, cik: int, columns: dict, as_of: date
+) -> Iterator[Filing]:
     """The SEC sends one list per column. Amended forms such as 10-K/A are left out."""
     names = ("form", "filingDate", "reportDate", "accessionNumber", "primaryDocument", "items")
     for form, filed, period, accession, document, items in zip(
@@ -146,6 +150,7 @@ def _to_filings(ticker: str, cik: int, columns: dict, as_of: date) -> Iterator[F
             continue
         yield Filing(
             ticker=ticker,
+            company=company,
             form=form,
             accession=accession,
             filed_at=date.fromisoformat(filed),

@@ -1,0 +1,63 @@
+# The final check, held back until the setup is chosen: do not use these to choose settings.
+# Written by Claude from randomly chosen passages, without running any search on them.
+# Not yet reviewed by the project owner. The fields are explained in rag_questions.yaml.
+as_of: 2026-12-25
+questions:
+  - id: xom-patents
+    ticker: XOM
+    question: How many active patents did ExxonMobil hold at the end of 2025?
+    answer: Over 8 thousand worldwide.
+    sections: [Business]
+    evidence: [XOM-10K-20260218-002]
+  - id: nvda-other-income
+    ticker: NVDA
+    question: Why did NVIDIA's other income jump in the quarter ended April 26, 2026?
+    answer: Mainly unrealized gains on investments, of $13.4 billion on publicly-held and $2.6 billion on non-marketable equity securities.
+    sections: [MD&A, Earnings Release]
+    evidence: [NVDA-10Q-20260520-012, NVDA-8K-20260520-020]
+  - id: jnj-earnings
+    ticker: JNJ
+    question: Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?
+    answer: The first quarter of 2025 included about $7.0 billion from reversing a talc reserve. Earnings before tax were $6.0 billion, compared with $13.6 billion.
+    sections: [MD&A]
+    evidence: [JNJ-10Q-20260422-010, JNJ-10Q-20260422-012, JNJ-10Q-20260422-013]
+  - id: msft-devices
+    ticker: MSFT
+    question: How did revenue in Microsoft's Devices and Consumer segment change in the quarter ended September 30, 2026?
+    answer: It fell 3%, or $517 million, from $16,001 million to $15,484 million.
+    sections: [MD&A, Earnings Release]
+    evidence: [MSFT-10Q-20261028-009, MSFT-10Q-20261028-010, MSFT-8K-20261028-002, MSFT-8K-20261028-005, MSFT-8K-20261028-013]
+  - id: amzn-key-person
+    ticker: AMZN
+    question: Is Amazon insured against the death of its top executives?
+    answer: No. It does not have "key person" life insurance policies.
+    sections: [Risk Factors]
+    evidence: [AMZN-10K-20260206-024, AMZN-10Q-20260430-036, AMZN-10Q-20260430-037, AMZN-10Q-20260731-040, AMZN-10Q-20260731-041, AMZN-10Q-20261030-040, AMZN-10Q-20261030-041]
+  - id: aapl-developers
+    ticker: AAPL
+    question: Which rival platforms could app developers choose over Apple's?
+    answer: Android, Windows, PlayStation, Nintendo and Xbox.
+    sections: [Risk Factors]
+    evidence: [AAPL-10K-20261103-025, AAPL-10Q-20260731-017]
+  - id: ko-currencies
+    ticker: KO
+    question: Which currencies helped and which hurt Coca-Cola's revenue in the quarter ended October 2, 2026?
+    answer: The Mexican peso, Brazilian real, South African rand and Chinese yuan helped. The Japanese yen, Indian rupee, euro and Turkish lira hurt.
+    sections: [MD&A]
+    evidence: [KO-10Q-20261028-015]
+  - id: cat-fcf
+    ticker: CAT
+    question: What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?
+    answer: $9,525 million, compared with $5,801 million.
+    sections: [MD&A]
+    evidence: [CAT-10Q-20261104-051]
+
+  # The filings cannot answer these.
+  - id: none-excavators-china
+    ticker: CAT
+    question: How many excavators did Caterpillar sell in China in 2025?
+    answer: Not stated. The filings describe the outlook for the excavator industry in China, not Caterpillar's sales in units.
+  - id: none-google-one
+    ticker: GOOGL
+    question: How many people pay for Google One?
+    answer: Not stated. The filings only give a total for all consumer services, 350 million paid subscriptions, not one for Google One.

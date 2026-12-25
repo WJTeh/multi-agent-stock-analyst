@@ -22,6 +22,8 @@ Rerank = Callable[[str, list[str]], list[float]]
 
 # From the original reciprocal rank fusion paper. It softens the lead of the very top ranks.
 RRF_K = 60
+# The ID, section and dates that are shown to the LLM with each passage.
+PASSAGE_TAG_TOKENS = 75
 
 
 class Passage(BaseModel):
@@ -62,7 +64,8 @@ def retrieve(
     if method == "hybrid_rerank":
         scores = dict(zip(ids, rerank(question, [texts[id_] for id_ in ids]), strict=True))
         ids = sorted(ids, key=scores.__getitem__, reverse=True)
-    return [_to_passage(texts[id_], metadata[id_]) for id_ in ids[: config.results]]
+    best = [_to_passage(texts[id_], metadata[id_]) for id_ in ids[: config.results]]
+    return fit_prompt(best, config.max_passage_tokens)
 
 
 def keyword_search(question: str, texts: dict[str, str], limit: int) -> list[str]:
@@ -89,6 +92,28 @@ def fuse_rankings(rankings: list[list[str]]) -> list[str]:
         for rank, id_ in enumerate(ranking, start=1):
             scores[id_] = scores.get(id_, 0) + 1 / (RRF_K + rank)
     return sorted(scores, key=scores.__getitem__, reverse=True)
+
+
+def fit_prompt(passages: list[Passage], max_tokens: int) -> list[Passage]:
+    """Drop the lowest-ranked passages that do not fit. Ollama cuts long prompts silently."""
+    total = 0
+    for count, passage in enumerate(passages):
+        total += estimate_llm_tokens(passage.text) + PASSAGE_TAG_TOKENS
+        if total > max_tokens:
+            return passages[:count]
+    return passages
+
+
+def estimate_llm_tokens(text: str) -> int:
+    """Within about 11% of the real count for qwen3.5 on 80 filing chunks.
+
+    The LLM spends at least one token per digit, so a table can cost far more than the embedding
+    model's count suggests.
+    """
+    digits = sum(char.isdigit() for char in text)
+    letters = sum(char.isalpha() for char in text)
+    symbols = sum(not char.isalnum() and not char.isspace() for char in text)
+    return round(1.25 * digits + symbols + 0.19 * letters)
 
 
 def _to_passage(text: str, metadata: dict) -> Passage:

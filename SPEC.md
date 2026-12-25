@@ -180,13 +180,14 @@ Exclude failed analysts and those with zero confidence. Always show both the bas
 1. Download filings, then parse the HTML into sections (Business, Risk Factors, MD&A).
 2. Split by section first, then into chunks of at most 450 tokens with a small overlap. The embedding model and reranker read at most 512 tokens.
 3. Keep tables whole where possible. Split a longer table by rows and repeat its header.
-4. Store metadata: `ticker`, `form`, `section`, `period_end`, `filed_at`, `url`, `chunk_id`.
-5. Skip filings that are already indexed.
+4. Start each chunk with a one-line label: company, document, section and period, or the publication date for an earnings release. A chunk on its own rarely says what period it covers.
+5. Store metadata: `ticker`, `form`, `section`, `period_end`, `filed_at`, `url`, `chunk_id`.
+6. Skip filings that are already indexed.
 
 ### Retrieval
 1. Filter by ticker and `filed_at <= as_of`.
 2. Run vector search and BM25, then merge with reciprocal rank fusion.
-3. Rerank the top 20 and keep the top 5.
+3. Rerank the top 20 and keep the top 5, or fewer if they would push the prompt over 6000 tokens.
 4. Grade relevance. If the results are weak, rewrite the query and retry, at most twice.
 5. Generate an answer with `chunk_id` citations.
 6. Check in code that every cited ID was actually retrieved. Reject any that were not.
@@ -196,7 +197,7 @@ Write 30 questions by hand from real filings, including 5 that the filings canno
 
 | Measure | Target |
 |---|---|
-| Correct section in top 5 | At least 80% |
+| Correct section in the passages kept | At least 80% |
 | Cited chunk supports the claim (manual check) | At least 90% |
 | Declines unanswerable questions | At least 4 of 5 |
 

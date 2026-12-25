@@ -38,6 +38,7 @@ def raw_config() -> dict:
             "filings": {"10-K": 1, "10-Q": 3, "8-K": 4},
             "candidates": 4,
             "results": 2,
+            "max_passage_tokens": 1000,
             "max_rewrites": 2,
         },
         "models": {

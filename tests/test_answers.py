@@ -5,7 +5,7 @@ import pytest
 from fake_model import fake
 
 from stock_agents.rag.cite import Claim, answer_question, check_citations
-from stock_agents.rag.grade import find_relevant
+from stock_agents.rag.grade import find_relevant, format_passages
 from stock_agents.rag.retrieve import Passage
 from stock_agents.structured import StructuredOutputError
 
@@ -108,3 +108,11 @@ def test_claim_without_a_citation_is_invalid():
     model = fake(drafted(("Costs rose", [])), drafted(("Costs rose", [])))
     with pytest.raises(StructuredOutputError):
         answer_question(QUESTION, "AAA", PASSAGES, model)
+
+
+def test_earnings_release_is_not_given_a_period_end():
+    report = passage("A-1")
+    release = report.model_copy(update={"form": "8-K"})
+    assert 'period_end="2026-03-31" filed="2026-05-02"' in format_passages([report])
+    assert "period_end" not in format_passages([release])
+    assert 'filed="2026-05-02"' in format_passages([release])

@@ -70,6 +70,36 @@ This also asks the local model which passages are relevant, rewrites the search 
 are, and writes a short cited answer. Code rejects any claim that cites a passage that was not
 retrieved. That proves the source exists, not that it supports the claim.
 
+## Filing search test
+
+30 questions on the 10 demo stocks, 5 of which the filings cannot answer, and 10 fresh questions
+(2 unanswerable) that were held back until every setting was chosen. Run them with
+`uv run python -m evals.rag` and `uv run python -m evals.rag --questions rag_questions_3`.
+
+| In the 5 passages kept | Vector | Hybrid | Hybrid + reranking |
+|---|---|---|---|
+| Correct section, original (target 80%) | 100% | 100% | 100% |
+| Passage that states the answer, original (25) | 76% | 80% | 88% |
+| Passage that states the answer, fresh (8) | 5 of 8 | 5 of 8 | 7 of 8 |
+| Median seconds per search | 0.07 | 0.13 | 1.1 |
+
+| Answers from `qwen3.5:9b`, hybrid + reranking | Original | Fresh |
+|---|---|---|
+| Answered | 24 of 25 | 7 of 8 |
+| Main point correct (first reading, not yet confirmed) | 21 of 25 | 5 of 8 |
+| Declined when unanswerable (target 4 of 5) | 5 of 5 | 2 of 2 |
+| Median seconds per answer | 12 | 14 |
+
+- The section target is easy: five random passages would include a correct section 83% of the time.
+- Every passage starts with a line naming the company, document, section and period. Without it,
+  the setup in use found a passage that states the answer for 72% of the original questions.
+- The original questions were used to choose the settings, so the fresh ones are the fairer test.
+  With only 8 of them, one question is 12 points.
+- Both wrongly declined questions lacked a passage stating the answer. The search missed it.
+- Answers can contain wrong details. One gave Alphabet's free cash flow of -$5,855 million as
+  positive. Figures in the final report therefore come from code, not from these answers.
+- Whether the cited passages support each claim still has to be checked by hand (target 90%).
+
 ## Model test
 
 20 fixed prompts per model on an RTX 4060 Ti (8 GB), with an 8192-token context. Run it with

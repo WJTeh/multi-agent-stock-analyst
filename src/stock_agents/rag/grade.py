@@ -85,7 +85,14 @@ def rewrite(question: str, ticker: str, tried: list[str], model: BaseChatModel) 
 
 def format_passages(passages: list[Passage]) -> str:
     return "\n\n".join(
-        f'<passage id="{p.chunk_id}" form="{p.form}" section="{p.section}" '
-        f'period_end="{p.period_end}" filed="{p.filed_at}">\n{p.text}\n</passage>'
+        f'<passage id="{p.chunk_id}" form="{p.form}" section="{p.section}" {_dates(p)}>\n'
+        f"{p.text}\n</passage>"
         for p in passages
     )
+
+
+def _dates(passage: Passage) -> str:
+    filed = f'filed="{passage.filed_at}"'
+    if passage.form == "8-K":  # its `period_end` is the day of the announcement
+        return filed
+    return f'period_end="{passage.period_end}" {filed}'

@@ -54,6 +54,14 @@ This indexes the latest 10-K, three 10-Qs and four earnings releases. Reports ar
 Business, Risk Factors and MD&A, then split into chunks of at most 450 tokens. The embedding model
 runs on the CPU and is downloaded on first use. Filings already indexed are skipped.
 
+```shell
+uv run python -m stock_agents.rag.retrieve AAPL "Why did gross margin change?" --as-of 2026-08-15
+```
+
+This runs a vector search and a BM25 keyword search over the filings public on that date, merges them
+with reciprocal rank fusion, reranks the top 20 and prints the best 5. `--method vector` or
+`--method hybrid` leaves out the later stages for comparison.
+
 ## Model test
 
 20 fixed prompts per model on an RTX 4060 Ti (8 GB), with an 8192-token context. Run it with

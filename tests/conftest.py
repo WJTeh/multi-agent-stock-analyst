@@ -32,9 +32,12 @@ def raw_config() -> dict:
         },
         "rag": {
             "embedding_model": "fake/embedding",
+            "reranker_model": "fake/reranker",
             "max_chunk_tokens": 40,
             "overlap_tokens": 10,
             "filings": {"10-K": 1, "10-Q": 3, "8-K": 4},
+            "candidates": 4,
+            "results": 2,
         },
         "models": {
             "profiles": {

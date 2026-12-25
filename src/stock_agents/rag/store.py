@@ -1,9 +1,10 @@
-"""The vector store and the embedding model, which runs on the CPU."""
+"""The vector store, and the embedding and reranking models, which run on the CPU."""
 
 from pathlib import Path
 
 from chromadb.config import Settings
 from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 from langchain_chroma import Chroma
 from langchain_core.embeddings import Embeddings
 
@@ -27,6 +28,18 @@ class CpuEmbeddings(Embeddings):
 
     def count_tokens(self, text: str) -> int:
         return self._model.token_count(text)
+
+
+class CpuReranker:
+    """Reads the question and a text together: slower than embeddings, but more accurate."""
+
+    def __init__(self, model: str, cache_path: Path) -> None:
+        self._model = TextCrossEncoder(
+            model, cache_dir=str(cache_path / "models"), cuda=False, lazy_load=True
+        )
+
+    def __call__(self, question: str, texts: list[str]) -> list[float]:
+        return [float(score) for score in self._model.rerank(question, texts)]
 
 
 def open_store(config: Config, embeddings: Embeddings) -> Chroma:

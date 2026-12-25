@@ -152,10 +152,24 @@ class ScoringConfig(StrictModel):
         return self
 
 
+class RagConfig(StrictModel):
+    embedding_model: str
+    max_chunk_tokens: int = Field(gt=0)
+    overlap_tokens: int = Field(ge=0)
+    filings: dict[Literal["10-K", "10-Q", "8-K"], int]
+
+    @model_validator(mode="after")
+    def overlap_is_small(self) -> Self:
+        if self.overlap_tokens > self.max_chunk_tokens / 2:
+            raise ValueError("overlap_tokens must be at most half of max_chunk_tokens")
+        return self
+
+
 class Config(StrictModel):
     demo_tickers: list[str]
     data: DataConfig
     scoring: ScoringConfig
+    rag: RagConfig
     models: ModelsConfig
 
 

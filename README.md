@@ -3,7 +3,7 @@
 A LangGraph system that analyses a US stock and returns a cited Buy, Hold or Sell
 recommendation. **Educational project, not financial advice.**
 
-Status: phases 1 (foundations) and 2 (scoring) built. See [SPEC.md](SPEC.md) for the design.
+Status: phases 1 (foundations) and 2 (scoring) built; phase 3 (RAG) in progress. See [SPEC.md](SPEC.md) for the design.
 
 ## Setup
 
@@ -26,9 +26,10 @@ Every provider takes an `as_of` date and returns only what was public by the end
 |---|---|---|
 | Prices | yfinance | Yahoo's split adjustment is undone; prices are adjusted only for events up to `as_of` |
 | Financials | SEC EDGAR | Only facts filed by `as_of`, so later restatements are invisible |
+| Filings | SEC EDGAR | Only filings submitted by `as_of` |
 | News | Alpaca | Only articles published, and last edited, by `as_of` |
 
-Prices and financials are cached in `.cache/`, which is safe to delete. News is kept in
+Prices, financials, filings and the search index are cached in `.cache/`, which is safe to delete. News is kept in
 `data/news/`. Do not delete it, because old articles may no longer be available.
 
 ## Scores
@@ -41,6 +42,17 @@ uv run python -m stock_agents.scores AAPL --as-of 2024-06-28  # one stock on a p
 Technical and financial scores run from -1 to 1 and are calculated entirely in Python. A metric
 that cannot be calculated lowers the confidence instead of being guessed. Thresholds are in
 `config.yaml`.
+
+## Filing search
+
+```shell
+uv run python -m stock_agents.rag.ingest        # index all 10 demo stocks
+uv run python -m stock_agents.rag.ingest AAPL   # index one stock
+```
+
+This indexes the latest 10-K, three 10-Qs and four earnings releases. Reports are cut down to
+Business, Risk Factors and MD&A, then split into chunks of at most 450 tokens. The embedding model
+runs on the CPU and is downloaded on first use. Filings already indexed are skipped.
 
 ## Model test
 

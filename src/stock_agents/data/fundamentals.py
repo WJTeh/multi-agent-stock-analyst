@@ -1,24 +1,18 @@
 """Quarterly financials from the SEC's free `companyfacts` API."""
 
 import json
-import os
-import time
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
 
-import httpx
 import pandas as pd
-from dotenv import load_dotenv
 
 from stock_agents.analysis.quarters import ALL_TAGS, Fact, build_quarters
-from stock_agents.config import PROJECT_ROOT
 from stock_agents.data.common import NEW_YORK, is_valid_ticker
+from stock_agents.data.sec import TICKERS_URL, SecClient, find_cik
 
-TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
-SECONDS_BETWEEN_REQUESTS = 0.15  # the SEC allows 10 requests per second
 REFRESH_AFTER = timedelta(hours=1)
 STAMP_FORMAT = "%Y%m%dT%H%M%S%z"
 
@@ -36,23 +30,6 @@ class FundamentalsProvider(Protocol):
         ...
 
 
-class SecClient:
-    """Sends requests to the SEC, which asks callers to identify themselves."""
-
-    def get_json(self, url: str) -> dict:
-        load_dotenv(PROJECT_ROOT / ".env")
-        user_agent = os.environ.get("SEC_USER_AGENT")
-        if not user_agent:
-            raise FundamentalsDataError("SEC_USER_AGENT is not set. Add it to .env.")
-        time.sleep(SECONDS_BETWEEN_REQUESTS)
-        try:
-            response = httpx.get(url, headers={"User-Agent": user_agent}, timeout=60)
-            response.raise_for_status()
-        except httpx.HTTPError as error:
-            raise FundamentalsDataError(f"SEC request failed: {error}") from error
-        return response.json()
-
-
 class SecFundamentalsProvider:
     def __init__(
         self,
@@ -63,7 +40,7 @@ class SecFundamentalsProvider:
     ) -> None:
         self._folder = cache_path / "fundamentals"
         self._predecessor_ciks = predecessor_ciks
-        self._get_json = get_json or SecClient().get_json
+        self._get_json = get_json or SecClient(FundamentalsDataError).get_json
         self._now = now
 
     def get_fundamentals(self, ticker: str, as_of: date) -> pd.DataFrame:
@@ -104,10 +81,10 @@ class SecFundamentalsProvider:
         return rows
 
     def _find_cik(self, ticker: str) -> int:
-        for company in self._get_json(TICKERS_URL).values():
-            if company["ticker"] == ticker:
-                return company["cik_str"]
-        raise FundamentalsDataError(f"the SEC does not list {ticker}")
+        cik = find_cik(self._get_json(TICKERS_URL), ticker)
+        if cik is None:
+            raise FundamentalsDataError(f"the SEC does not list {ticker}")
+        return cik
 
 
 def _extract_rows(document: dict) -> list[list]:

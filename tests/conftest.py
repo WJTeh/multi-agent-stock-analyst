@@ -30,6 +30,12 @@ def raw_config() -> dict:
             "pe_history_months": 60,
             "pe_min_months": 36,
         },
+        "rag": {
+            "embedding_model": "fake/embedding",
+            "max_chunk_tokens": 40,
+            "overlap_tokens": 10,
+            "filings": {"10-K": 1, "10-Q": 3, "8-K": 4},
+        },
         "models": {
             "profiles": {
                 "small": {

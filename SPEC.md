@@ -174,12 +174,12 @@ Exclude failed analysts and those with zero confidence. Always show both the bas
 
 **Purpose:** explain the numbers. For example, ratios show that margins fell, and filings explain why.
 
-**Documents:** latest 10-K, last three 10-Qs and recent 8-K earnings releases from SEC EDGAR, for all 10 demo stocks. A new ticker is ingested the first time it is analysed. If filings are missing, the report uses ratios only and says so.
+**Documents:** latest 10-K, last three 10-Qs and last four 8-K earnings releases from SEC EDGAR, for all 10 demo stocks. A new ticker is ingested the first time it is analysed. If filings are missing, the report uses ratios only and says so.
 
 ### Ingestion
 1. Download filings, then parse the HTML into sections (Business, Risk Factors, MD&A).
-2. Split by section first, then into chunks of about 500-800 tokens with a small overlap.
-3. Keep tables whole where possible.
+2. Split by section first, then into chunks of at most 450 tokens with a small overlap. The embedding model and reranker read at most 512 tokens.
+3. Keep tables whole where possible. Split a longer table by rows and repeat its header.
 4. Store metadata: `ticker`, `form`, `section`, `period_end`, `filed_at`, `url`, `chunk_id`.
 5. Skip filings that are already indexed.
 
@@ -353,7 +353,7 @@ stock-agents/
   tests/
 ```
 
-**Stack:** Python 3.11+, LangChain 1.x, LangGraph 1.x, Ollama, Chroma, pandas, Pydantic, Streamlit, Plotly, pytest, ruff. Pin exact versions in a lockfile. LangSmith tracing is optional.
+**Stack:** Python 3.11+, LangChain 1.x, LangGraph 1.x, Ollama, Chroma, FastEmbed (embeddings and reranker), bm25s, Beautiful Soup, pandas, Pydantic, Streamlit, Plotly, pytest, ruff. Pin exact versions in a lockfile. LangSmith tracing is optional.
 
 ## 12. Build plan
 
@@ -370,7 +370,7 @@ Finish and test each phase before starting the next.
 - **Done when:** a command prints technical and financial scores for all 10 stocks, and values match hand-checked examples.
 
 ### Phase 3: RAG
-- [ ] Filing ingestion and metadata
+- [x] Filing ingestion and metadata
 - [ ] Hybrid retrieval, then reranking
 - [ ] Relevance grading, query retry and citation checks
 - [ ] 30-question evaluation comparing the three retrieval setups
@@ -420,3 +420,9 @@ Finish and test each phase before starting the next.
 - The full graph runs with a fake LLM and no network
 - The bot refuses a non-paper endpoint, respects every limit, and never sends the same order twice
 - No order is sent without a valid approval
+
+## 14. Possible future extensions
+
+Not part of the build plan. Do not build these without a separate decision.
+
+- **Insider trades (SEC Form 4):** a possible extra signal from share purchases and sales by a company's directors, executives and large shareholders. They must normally report within two business days. Count a trade from the date it was filed, not the date it was made, so the `as_of` rule holds. Give purchases more weight than sales, and ignore share grants, option exercises and tax withholding. Test whether it adds anything before including it in a score.

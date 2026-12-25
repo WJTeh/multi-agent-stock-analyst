@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stock analyst: code walkthrough</title><style>
+:root{--bg:#fbfbf9;--panel:#f1f2ee;--ink:#1d2421;--mute:#5a645f;--line:#d8dcd5;--acc:#0b6b50;--k:#8a3b12;--s:#22663f;--c:#69736d;--n:#6b3fa0;--f:#0a5a94}
+@media(prefers-color-scheme:dark){:root{--bg:#151918;--panel:#1e2422;--ink:#e4e8e5;--mute:#a0aaa5;--line:#333b38;--acc:#63c7a3;--k:#efa678;--s:#93d1a4;--c:#8f9a94;--n:#c5a5ee;--f:#86c2ee}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line);font-size:14px}
+nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:5px 8px;color:var(--mute);text-decoration:none;border-radius:4px}
+nav a:hover,nav a.on{color:var(--ink);background:var(--panel)}nav a.on{font-weight:600}
+main{padding:40px 48px 100px;max-width:900px;min-width:0}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;text-wrap:balance}h2{font-size:25px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;margin:32px 0 8px}
+section{padding-top:44px;margin-top:44px;border-top:1px solid var(--line)}.lead{color:var(--mute);margin:0}
+code,figcaption{font-variant-ligatures:none}code{font-family:"Cascadia Code",Consolas,monospace;font-size:.88em}p code,li code,td code{background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+figure{margin:20px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}figcaption{padding:7px 14px;font:12.5px "Cascadia Code",Consolas,monospace;color:var(--mute);border-bottom:1px solid var(--line)}
+pre{margin:0;padding:14px;overflow:auto;background:var(--panel);line-height:1.55;font-size:14.5px}
+.k{color:var(--k)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}.f{color:var(--f);font-weight:600}.d{color:var(--k)}
+.scroll{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+details{border:1px solid var(--line);border-radius:6px;margin:12px 0;padding:10px 14px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:26px 0}.col{display:grid;gap:7px;align-self:start}.col h4{margin:0;font-size:13px;color:var(--mute);font-weight:600}
+.col span{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:7px 9px;font-size:13.5px;line-height:1.35}.arrow{color:var(--acc);font-size:22px}
+li{margin:5px 0}
+@media(max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px}main{padding:28px 18px 70px}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.wrap{display:block}pre{white-space:pre-wrap}}
+</style></head>
+<body><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#overview">The big picture</a></li><li><a href="#config">1. Settings: config.yaml and config.py</a></li><li><a href="#structured">2. Getting reliable answers from an LLM</a></li><li><a href="#prices">3. Prices</a></li><li><a href="#fundamentals">4. Company financials</a></li><li><a href="#news">5. News</a></li><li><a href="#indicators">6. Technical indicators</a></li><li><a href="#ratios">7. Financial ratios</a></li><li><a href="#scoring">8. From numbers to scores</a></li><li><a href="#filings">9. Downloading filings</a></li><li><a href="#parse">10. Splitting filings into chunks</a></li><li><a href="#index">11. Indexing the chunks</a></li><li><a href="#tests">12. How it is tested</a></li><li><a href="#next">13. What comes next</a></li></ul></nav><main><h1>How the stock analyst works, step by step</h1><p class="lead">The code up to phase 3, step 1 (filing ingestion), as of 24 December 2026. Educational project, not financial advice.</p><section id="overview"><h2>The big picture</h2>
+<p>The finished system will take a stock ticker and return Buy, Hold or Sell, with every claim traced to a calculated number or a cited document. So far it can fetch the data, score a stock on two of the three dimensions, and prepare company filings for search. No LLM takes part in any of that yet.</p>
+<div class="flow" role="img" aria-label="Data flows from sources through providers and pure calculations to the scores command and the search index">
+<div class="col"><h4>Outside sources</h4><span>Yahoo prices</span><span>SEC financial facts</span><span>Alpaca news</span><span>SEC filings</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>data/</h4><span>prices.py</span><span>fundamentals.py</span><span>news.py</span><span>filings.py</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>Processing</h4><span>indicators.py</span><span>ratios.py</span><span>scoring.py</span><span>rag/parse.py</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>Results today</h4><span>Technical and financial scores</span><span>Search index of filing chunks</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>What it adds</th><th>Status</th></tr></thead><tbody><tr><td>1. Foundations</td><td>Config, model factory, price, financials and news providers</td><td>Done</td></tr><tr><td>2. Scoring</td><td>Technical and financial scores</td><td>Done</td></tr><tr><td>3. Filing search (RAG)</td><td>Step 1 of 4: download, split and index filings</td><td>Step 1 built and checked: all 10 stocks are indexed</td></tr><tr><td>4 to 8</td><td>Agents, dashboard, backtest, paper trading, presentation</td><td>Not started</td></tr></tbody></table></div>
+<h3>Three rules explain most of the design</h3>
+<ul><li><strong>Code calculates, the LLM interprets.</strong> A language model can get arithmetic wrong, so it never does any.</li><li><strong>Everything takes an <code>as_of</code> date.</strong> Ask about 28 June 2024 and you get only what was public by the end of that day. Without this, a backtest would be cheating.</li><li><strong>Failures are visible.</strong> Missing data raises an error or lowers confidence. It is never filled with a guess.</li></ul>
+<p>Throughout this page, AAPL on 23 December 2026 is the worked example, using the real numbers from your cache.</p></section><section id="config"><h2>1. Settings: config.yaml and config.py</h2><p>Model names, thresholds and dates live in <code>config.yaml</code>. <code>config.py</code> loads that file and checks it before anything runs.</p>
+<figure><figcaption>src/stock_agents/config.py:29</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">StrictModel</span>(BaseModel):
+    <span class="s">&quot;&quot;&quot;Reject unknown keys, so a typo in the config fails at startup.&quot;&quot;&quot;</span>
+
+    model_config = ConfigDict(extra=<span class="s">&quot;forbid&quot;</span>, frozen=<span class="k">True</span>)
+
+
+<span class="k">def</span> <span class="f">load_config</span>(path: Path = DEFAULT_CONFIG_PATH) -&gt; Config:
+    <span class="k">return</span> Config.model_validate(yaml.safe_load(path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)))</code></pre></figure>
+<ul><li><code>extra="forbid"</code> rejects unknown keys. A typo such as <code>temprature</code> stops the program instead of being ignored.</li><li><code>frozen=True</code> means no code can change a setting while the program runs.</li></ul>
+<p>Some checks compare settings with each other. This one catches weights that don't add up:</p>
+<figure><figcaption>src/stock_agents/config.py:113</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">TechnicalWeights</span>(StrictModel):
+    trend: float = Field(ge=<span class="n">0</span>)
+    momentum: float = Field(ge=<span class="n">0</span>)
+    macd: float = Field(ge=<span class="n">0</span>)
+    rsi: float = Field(ge=<span class="n">0</span>)
+    obv: float = Field(ge=<span class="n">0</span>)
+
+    <span class="d">@</span>model_validator(mode=<span class="s">&quot;after&quot;</span>)
+    <span class="k">def</span> <span class="f">sum_to_one</span>(self) -&gt; Self:
+        <span class="k">if</span> <span class="k">not</span> math.isclose(sum(self.model_dump().values()), <span class="n">1</span>):
+            <span class="k">raise</span> ValueError(<span class="s">&quot;technical weights must sum to 1&quot;</span>)
+        <span class="k">return</span> self</code></pre></figure>
+<h3>One place creates models</h3>
+<figure><figcaption>src/stock_agents/llm.py:24</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_model</span>(role: Role, config: Config) -&gt; BaseChatModel:
+    <span class="s">&quot;&quot;&quot;Return the chat model configured for an agent role.&quot;&quot;&quot;</span>
+    <span class="k">return</span> build_model(config.models.for_role(role))
+
+
+<span class="k">def</span> <span class="f">build_model</span>(profile: ModelProfile) -&gt; BaseChatModel:
+    <span class="s">&quot;&quot;&quot;Create a chat model from a profile. This does not contact the provider.&quot;&quot;&quot;</span>
+    <span class="k">match</span> profile:
+        <span class="k">case</span> OllamaProfile():
+            <span class="k">return</span> _build_ollama(profile)
+        <span class="k">case</span> AnthropicProfile():
+            <span class="k">return</span> _build_anthropic(profile)</code></pre></figure>
+<ul><li>An agent asks for a model by <em>role</em>, such as <code>judge</code>, and never by name.</li><li>Moving the judge to a hosted model later takes one line in the config: <code>judge: hosted</code>.</li><li>A test searches the source code to confirm that no model name appears outside the config.</li></ul>
+<details><summary>Interview: why not write the model name where it is used?</summary><p>Models change often, and an 8 GB GPU limits the choice. With one factory, every agent can be switched or compared without touching its code.</p></details></section><section id="structured"><h2>2. Getting reliable answers from an LLM</h2><p>This is built but not used in the main flow until phase 4. It asks a model for an answer that fits a Pydantic class, and retries once if the answer is invalid.</p>
+<figure><figcaption>src/stock_agents/schemas.py:31</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">JudgeDecision</span>(BaseModel):
+    <span class="s">&quot;&quot;&quot;The judge&#x27;s bounded change to the score, backed by evidence.&quot;&quot;&quot;</span>
+
+    adjustment: float = Field(ge=-<span class="n">0.15</span>, le=<span class="n">0.15</span>, description=<span class="s">&quot;Between -0.15 and 0.15&quot;</span>)
+    reason: NonEmptyText
+    evidence_ids: list[str] = Field(min_length=<span class="n">1</span>, description=<span class="s">&quot;IDs of the evidence relied on&quot;</span>)</code></pre></figure>
+<figure><figcaption>src/stock_agents/structured.py:25</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">generate_structured</span>(model: BaseChatModel, schema: type[T], prompt: str) -&gt; StructuredResult[T]:
+    <span class="s">&quot;&quot;&quot;Ask for `schema`. If the answer is invalid, retry once with the error message.&quot;&quot;&quot;</span>
+    <span class="c"># json_schema makes the provider constrain its output, instead of forcing a tool call.</span>
+    structured = model.with_structured_output(schema, method=<span class="s">&quot;json_schema&quot;</span>, include_raw=<span class="k">True</span>)
+    messages: list[BaseMessage] = [HumanMessage(prompt)]
+    error = <span class="s">&quot;no answer&quot;</span>
+    <span class="k">for</span> attempt <span class="k">in</span> range(<span class="n">1</span>, MAX_ATTEMPTS + <span class="n">1</span>):
+        answer = structured.invoke(messages)
+        <span class="k">if</span> isinstance(answer[<span class="s">&quot;parsed&quot;</span>], schema):
+            <span class="k">return</span> StructuredResult(answer[<span class="s">&quot;parsed&quot;</span>], attempt)
+        error = str(answer[<span class="s">&quot;parsing_error&quot;</span>] <span class="k">or</span> <span class="s">&quot;The answer was empty.&quot;</span>)
+        messages += [
+            answer[<span class="s">&quot;raw&quot;</span>],
+            HumanMessage(<span class="s">f&quot;</span><span class="s">That answer was invalid:\n</span>{error}<span class="s">\nReply again with valid JSON only.</span><span class="s">&quot;</span>),
+        ]
+    <span class="k">raise</span> StructuredOutputError(<span class="s">f&quot;</span>{schema.__name__}<span class="s">: </span>{error}<span class="s">&quot;</span>)</code></pre></figure>
+<ul><li>The schema limits the judge to a change of 0.15 either way. An answer of 0.5 fails validation.</li><li>On failure, the model sees its own answer and the error message, then gets one more try.</li><li>After the second failure an error is raised, so the analyst can be marked as failed.</li></ul>
+<p>Four local models were tested on 20 fixed prompts. All reached 100% valid answers after a retry. <code>qwen3.5:9b</code> is the default, at a median of 1.9 seconds per call.</p></section><section id="prices"><h2>3. Prices</h2><p>Yahoo rewrites its history after every stock split. If you download Apple's 2019 prices today, they are already divided by the 4-for-1 split of 2020. That leaks the future, so the provider undoes it before saving.</p>
+<figure><figcaption>src/stock_agents/data/prices.py:55</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">undo_split_adjustment</span>(yahoo: pd.DataFrame) -&gt; pd.DataFrame:
+    <span class="s">&quot;&quot;&quot;Turn Yahoo&#x27;s split-adjusted history into prices, volumes and dividends as traded.&quot;&quot;&quot;</span>
+    prices = yahoo.rename(columns=YAHOO_COLUMNS)[COLUMNS].astype(float)
+    prices.index = pd.DatetimeIndex(prices.index).tz_localize(<span class="k">None</span>).normalize().rename(<span class="s">&quot;date&quot;</span>)
+    prices[<span class="s">&quot;split&quot;</span>] = prices[<span class="s">&quot;split&quot;</span>].replace(<span class="n">0.0</span>, <span class="n">1.0</span>)  <span class="c"># Yahoo writes 0 for &quot;no split&quot;</span>
+    <span class="c"># For each day, the product of all splits after it. On the ex-date itself the price</span>
+    <span class="c"># already trades on the new basis, so that day&#x27;s own split is divided out.</span>
+    later_splits = prices[<span class="s">&quot;split&quot;</span>][::-<span class="n">1</span>].cumprod()[::-<span class="n">1</span>] / prices[<span class="s">&quot;split&quot;</span>]
+    per_share = [*PRICE_COLUMNS, <span class="s">&quot;dividend&quot;</span>]
+    prices[per_share] = prices[per_share].mul(later_splits, axis=<span class="n">0</span>)
+    prices[<span class="s">&quot;volume&quot;</span>] = prices[<span class="s">&quot;volume&quot;</span>] / later_splits
+    <span class="k">return</span> prices</code></pre></figure>
+<ul><li><code>[::-1].cumprod()[::-1]</code> multiplies from the last day backwards. Each day gets the product of all splits from that day on.</li><li>Dividing by the day's own split leaves only the <em>later</em> ones, because the price on the split day already trades on the new basis.</li></ul>
+<p>The request itself then cuts the data at <code>as_of</code>:</p>
+<figure><figcaption>src/stock_agents/data/prices.py:94</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_prices</span>(self, ticker: str, as_of: date) -&gt; pd.DataFrame:
+    <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
+        <span class="k">raise</span> PriceDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
+    needed_through = min(as_of, self._last_complete_day())
+    prices = self._read_cache(ticker, needed_through)
+    <span class="k">if</span> prices <span class="k">is</span> <span class="k">None</span>:
+        prices = self._refresh_cache(ticker)
+    prices = prices.loc[: pd.Timestamp(needed_through)]
+    <span class="k">if</span> prices.empty:
+        <span class="k">raise</span> PriceDataError(<span class="s">f&quot;</span><span class="s">no prices for </span>{ticker}<span class="s"> on or before </span>{as_of}<span class="s">&quot;</span>)
+    <span class="k">return</span> prices</code></pre></figure>
+<ul><li><code>_last_complete_day</code> ignores today's prices until 18:00 New York time, when they are final.</li><li>The cache is used if it covers the date. Otherwise the file is downloaded again.</li><li><code>prices.loc[: ...]</code> is the line that enforces the <code>as_of</code> rule.</li></ul>
+<h3>Making prices comparable again</h3><p>Indicators need a smooth series, so prices are adjusted afterwards, using only the splits and dividends inside the rows given.</p>
+<figure><figcaption>src/stock_agents/analysis/prices.py:8</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">adjust_prices</span>(traded: pd.DataFrame) -&gt; pd.DataFrame:
+    <span class="s">&quot;&quot;&quot;Adjust traded prices for the splits and dividends inside the given rows.
+
+    The last row keeps its real price and earlier rows are scaled to match. If the rows
+    stop at `as_of`, so do the events, which keeps later information out of the result.
+    &quot;&quot;&quot;</span>
+    <span class="c"># Splits after each day. A split applies from its ex-date, so exclude the day&#x27;s own.</span>
+    later_splits = traded[<span class="s">&quot;split&quot;</span>][::-<span class="n">1</span>].cumprod()[::-<span class="n">1</span>] / traded[<span class="s">&quot;split&quot;</span>]
+    prices = traded[PRICE_COLUMNS].div(later_splits, axis=<span class="n">0</span>)
+    dividend = traded[<span class="s">&quot;dividend&quot;</span>] / later_splits
+
+    <span class="c"># A dividend lowers every price before its ex-date by its share of the previous close.</span>
+    kept = (<span class="n">1</span> - dividend / prices[<span class="s">&quot;close&quot;</span>].shift(<span class="n">1</span>)).fillna(<span class="n">1.0</span>)
+    later_dividends = kept[::-<span class="n">1</span>].cumprod()[::-<span class="n">1</span>] / kept
+
+    adjusted = prices.mul(later_dividends, axis=<span class="n">0</span>)
+    adjusted[<span class="s">&quot;volume&quot;</span>] = traded[<span class="s">&quot;volume&quot;</span>] * later_splits
+    <span class="k">return</span> adjusted</code></pre></figure>
+<div class="scroll"><table><thead><tr><th>AAPL</th><th>As traded</th><th>Split</th><th>Adjusted, seen from Dec 2026</th></tr></thead><tbody><tr><td>28 Aug 2020</td><td>$499.23</td><td></td><td>$120.86</td></tr><tr><td>31 Aug 2020</td><td>$129.04</td><td>4 for 1</td><td>$124.96</td></tr></tbody></table></div>
+<p>As traded, the stock appears to crash by 74%. Adjusted, it rose 3.4%.</p>
+<details><summary>Interview: why undo the adjustment only to redo it?</summary><p>Yahoo's adjustment uses every split up to today. Ours uses only events up to <code>as_of</code>. The recent values look the same, but only ours is safe for a backtest. The as-traded price is also what you need to calculate market value on a past date.</p></details></section><section id="fundamentals"><h2>4. Company financials</h2><p>The SEC publishes every number companies report, each with the date it was <em>filed</em>. That date is what makes <code>as_of</code> possible.</p>
+<figure><figcaption>src/stock_agents/data/fundamentals.py:46</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_fundamentals</span>(self, ticker: str, as_of: date) -&gt; pd.DataFrame:
+    <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
+        <span class="k">raise</span> FundamentalsDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
+    rows = self._read_cache(ticker, as_of)
+    <span class="k">if</span> rows <span class="k">is</span> <span class="k">None</span>:
+        rows = self._refresh_cache(ticker)
+    facts = [fact <span class="k">for</span> fact <span class="k">in</span> map(_to_fact, rows) <span class="k">if</span> fact.filed &lt;= as_of]
+    quarters = build_quarters(facts)
+    <span class="k">if</span> quarters.empty:
+        <span class="k">raise</span> FundamentalsDataError(<span class="s">f&quot;</span><span class="s">no financials for </span>{ticker}<span class="s"> filed by </span>{as_of}<span class="s">&quot;</span>)
+    <span class="k">return</span> quarters</code></pre></figure>
+<p>The key line is <code>if fact.filed &lt;= as_of</code>. A quarter that ended in September but was filed in November is invisible in October. Later corrections are hidden the same way.</p><p><code>build_quarters</code> then turns raw facts into one row per quarter. Two problems make this harder than it sounds.</p>
+<h3>Problem 1: companies use different names</h3>
+<figure><figcaption>src/stock_agents/analysis/quarters.py:11</figcaption><pre tabindex="0"><code>FLOW_TAGS = {
+    <span class="s">&quot;revenue&quot;</span>: [
+        <span class="s">&quot;Revenues&quot;</span>,
+        <span class="s">&quot;RevenueFromContractWithCustomerExcludingAssessedTax&quot;</span>,
+        <span class="s">&quot;SalesRevenueNet&quot;</span>,
+        <span class="s">&quot;SalesRevenueGoodsNet&quot;</span>,
+    ],
+    <span class="s">&quot;net_income&quot;</span>: [<span class="s">&quot;NetIncomeLoss&quot;</span>, <span class="s">&quot;ProfitLoss&quot;</span>],
+    <span class="s">&quot;operating_cash_flow&quot;</span>: [
+        <span class="s">&quot;NetCashProvidedByUsedInOperatingActivities&quot;</span>,
+        <span class="s">&quot;NetCashProvidedByUsedInOperatingActivitiesContinuingOperations&quot;</span>,
+    ],
+    <span class="s">&quot;capex&quot;</span>: [<span class="s">&quot;PaymentsToAcquirePropertyPlantAndEquipment&quot;</span>, <span class="s">&quot;PaymentsToAcquireProductiveAssets&quot;</span>],
+}</code></pre></figure>
+<p>For each quarter, the first name in the list that has a value is used.</p>
+<h3>Problem 2: the fourth quarter is usually not reported</h3>
+<figure><figcaption>src/stock_agents/analysis/quarters.py:126</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_quarterly_flow</span>(facts: list[Fact]) -&gt; dict[date, float]:
+    <span class="s">&quot;&quot;&quot;Quarterly values of one tag, from quarters and year-to-date totals.
+
+    Q4 is rarely reported, and 10-Qs give cash flow only as a year-to-date total. Those
+    quarters are the difference between two totals that start on the same day.
+    &quot;&quot;&quot;</span>
+    reported: dict[date, float] = {}
+    totals: dict[tuple[date, date], list[Fact]] = {}
+    <span class="k">for</span> fact <span class="k">in</span> facts:
+        <span class="k">if</span> fact.start <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">continue</span>
+        <span class="k">if</span> (fact.end - fact.start).days <span class="k">in</span> QUARTER_DAYS:
+            reported[fact.end] = fact.value
+        totals.setdefault((fact.start, fact.end), []).append(fact)
+
+    derived: dict[date, float] = {}
+    <span class="k">for</span> (start, end), versions <span class="k">in</span> totals.items():
+        longer = versions[-<span class="n">1</span>]
+        <span class="k">for</span> (other_start, other_end), other_versions <span class="k">in</span> totals.items():
+            <span class="k">if</span> other_start != start <span class="k">or</span> (end - other_end).days <span class="k">not</span> <span class="k">in</span> QUARTER_DAYS:
+                <span class="k">continue</span>
+            <span class="c"># Compare totals known at the same time, so a restatement of only one of them</span>
+            <span class="c"># does not end up in this quarter.</span>
+            known = [fact <span class="k">for</span> fact <span class="k">in</span> other_versions <span class="k">if</span> fact.filed &lt;= longer.filed]
+            <span class="k">if</span> known:
+                derived[end] = longer.value - known[-<span class="n">1</span>].value
+    <span class="k">return</span> derived | reported</code></pre></figure>
+<ul><li>Values that already cover about 13 weeks are taken directly.</li><li>Otherwise, two totals that start on the same day are subtracted.</li><li><code>known</code> compares only figures available at the same time, so a later correction to one total doesn't distort the quarter.</li></ul>
+<div class="scroll"><table><thead><tr><th>AAPL fiscal 2026</th><th>Revenue</th><th>Filed</th></tr></thead><tbody><tr><td>Full year</td><td>$478.834 bn</td><td>3 Nov 2026</td></tr><tr><td>First nine months</td><td>$364.357 bn</td><td>31 Jul 2026</td></tr><tr><td><strong>Fourth quarter (calculated)</strong></td><td><strong>$114.477 bn</strong></td><td></td></tr></tbody></table></div>
+<details><summary>Interview: why not use Yahoo's financials?</summary><p>Yahoo shows today's view, including later corrections, and doesn't say when each number became public. That is fine as a cross-check, which is how it was used here, but not for a backtest.</p></details></section><section id="news"><h2>5. News</h2><p>News is stored but not scored yet. That happens in phase 4, when the LLM labels each article.</p>
+<figure><figcaption>src/stock_agents/data/news.py:91</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_news</span>(self, ticker: str, as_of: date) -&gt; list[Article]:
+    <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
+        <span class="k">raise</span> NewsDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
+    first_day = as_of - self._lookback + timedelta(days=<span class="n">1</span>)
+    <span class="k">if</span> first_day &lt; self._start:
+        <span class="k">raise</span> NewsDataError(<span class="s">f&quot;</span><span class="s">news for </span>{as_of}<span class="s"> is incomplete: history starts </span>{self._start}<span class="s">&quot;</span>)
+    window_start = _start_of_day(first_day)
+    window_end = _start_of_day(as_of + timedelta(days=<span class="n">1</span>))
+    articles = self._load(ticker, min(window_end, self._now()))
+    <span class="k">return</span> remove_duplicates(a <span class="k">for</span> a <span class="k">in</span> articles <span class="k">if</span> window_start &lt;= a.public_at &lt; window_end)</code></pre></figure>
+<ul><li>The window is the 14 days ending on <code>as_of</code>.</li><li>If the history doesn't reach back far enough, an error is raised. An empty list therefore always means that nothing was published.</li></ul>
+<p>An edited article counts from its last edit, because the edit may contain newer information:</p>
+<figure><figcaption>src/stock_agents/analysis/news.py:21</figcaption><pre tabindex="0"><code><span class="d">@</span>property
+<span class="k">def</span> <span class="f">public_at</span>(self) -&gt; datetime:
+    <span class="s">&quot;&quot;&quot;When this text became public. An edited article counts from its last edit,
+    because the edit may contain later information.&quot;&quot;&quot;</span>
+    <span class="k">return</span> max(self.created_at, self.updated_at)</code></pre></figure>
+<p>Alpaca returned nothing from before 29 April 2026, and that start date might move. So articles are kept permanently in <code>data/news/</code>, unlike the other data, which can be downloaded again.</p></section><section id="indicators"><h2>6. Technical indicators</h2><p>Files in <code>analysis/</code> contain pure functions: data in, number out, with no network and no LLM. That makes them easy to test by hand.</p>
+<div class="scroll"><table><thead><tr><th>Indicator</th><th>Question it answers</th><th>AAPL</th></tr></thead><tbody><tr><td>Trend</td><td>Is the price above its 50-day average, and that above its 200-day average?</td><td>342.43 / 345.52 / 311.51</td></tr><tr><td>Momentum</td><td>How much did it move from six months ago to one month ago?</td><td>+27.1%</td></tr><tr><td>MACD</td><td>Is the short-term trend speeding up or slowing down?</td><td>-0.141</td></tr><tr><td>RSI</td><td>Did it rise or fall unusually fast lately (0 to 100)?</td><td>49.9</td></tr><tr><td>OBV slope</td><td>Is more volume traded on up days or down days?</td><td>Negative</td></tr></tbody></table></div>
+<figure><figcaption>src/stock_agents/analysis/indicators.py:20</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">momentum</span>(close: pd.Series) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Return from six months ago to one month ago. The last month is skipped because
+    very recent moves tend to reverse.&quot;&quot;&quot;</span>
+    <span class="k">if</span> len(close) &lt;= <span class="n">6</span> * MONTH:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> float(close.iloc[-<span class="n">1</span> - MONTH] / close.iloc[-<span class="n">1</span> - <span class="n">6</span> * MONTH] - <span class="n">1</span>)
+
+
+<span class="k">def</span> <span class="f">rsi</span>(close: pd.Series) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Wilder&#x27;s RSI: the first average is a simple mean, later ones are smoothed.&quot;&quot;&quot;</span>
+    changes = close.diff().iloc[<span class="n">1</span>:].to_numpy()
+    <span class="k">if</span> len(changes) &lt; RSI_DAYS:
+        <span class="k">return</span> <span class="k">None</span>
+    gains, losses = np.maximum(changes, <span class="n">0</span>), np.maximum(-changes, <span class="n">0</span>)
+    gain, loss = gains[:RSI_DAYS].mean(), losses[:RSI_DAYS].mean()
+    <span class="k">for</span> up, down <span class="k">in</span> zip(gains[RSI_DAYS:], losses[RSI_DAYS:], strict=<span class="k">True</span>):
+        gain += (up - gain) / RSI_DAYS
+        loss += (down - loss) / RSI_DAYS
+    <span class="k">if</span> gain + loss == <span class="n">0</span>:
+        <span class="k">return</span> <span class="k">None</span>  <span class="c"># the price never moved</span>
+    <span class="k">return</span> float(<span class="n">100</span> * gain / (gain + loss))</code></pre></figure>
+<ul><li>Both return <code>None</code> when there is too little history. They never return 0, which would look like a real result.</li><li>RSI follows Wilder's original method: a plain average of the first 14 changes, then each new day moves the average by 1/14.</li></ul>
+<p>A hand check from the tests: ten changes of +1 and four of -1 give an RSI of 100 × 10 / 14 = 71.4.</p></section><section id="ratios"><h2>7. Financial ratios</h2><p>Ratios use the last four quarters added together, known as trailing twelve months. This removes seasonal effects such as Apple's holiday quarter.</p>
+<figure><figcaption>src/stock_agents/analysis/ratios.py:14</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">trailing_sum</span>(quarters: pd.DataFrame, column: str, years_ago: int = <span class="n">0</span>) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Sum of four quarters in a row, or None if one of them is missing.&quot;&quot;&quot;</span>
+    end = len(quarters) - YEAR * years_ago
+    <span class="k">if</span> end &lt; YEAR:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="c"># When looking back, the quarters in between must be complete too, or it is not a year.</span>
+    ends = quarters.index[end - YEAR :]
+    gaps = (ends[<span class="n">1</span>:] - ends[:-<span class="n">1</span>]).days
+    values = quarters[column].iloc[end - YEAR : end]
+    <span class="k">if</span> values.isna().any() <span class="k">or</span> <span class="k">not</span> all(gap <span class="k">in</span> QUARTER_DAYS <span class="k">for</span> gap <span class="k">in</span> gaps):
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> float(values.sum())</code></pre></figure>
+<p>If any quarter is missing, the answer is <code>None</code>. Adding three quarters and calling it a year would be wrong without any warning.</p>
+<figure><figcaption>src/stock_agents/analysis/ratios.py:64</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">market_cap</span>(quarters: pd.DataFrame, traded: pd.DataFrame) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Last traded price times shares, counting splits since the share count was filed.&quot;&quot;&quot;</span>
+    shares = _latest(quarters, <span class="s">&quot;shares&quot;</span>)
+    <span class="k">if</span> shares <span class="k">is</span> <span class="k">None</span>:
+        <span class="k">return</span> <span class="k">None</span>
+    filed = pd.Timestamp(quarters[<span class="s">&quot;shares_filed&quot;</span>].iloc[-<span class="n">1</span>])
+    splits = traded.loc[traded.index &gt; filed, <span class="s">&quot;split&quot;</span>].prod()
+    <span class="k">return</span> float(traded[<span class="s">&quot;close&quot;</span>].iloc[-<span class="n">1</span>] * shares * splits)
+
+
+<span class="k">def</span> <span class="f">price_to_earnings</span>(quarters: pd.DataFrame, traded: pd.DataFrame) -&gt; float | <span class="k">None</span>:
+    income, value = trailing_sum(quarters, <span class="s">&quot;net_income&quot;</span>), market_cap(quarters, traded)
+    <span class="k">if</span> income <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> income &lt;= <span class="n">0</span> <span class="k">or</span> value <span class="k">is</span> <span class="k">None</span>:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> value / income</code></pre></figure>
+<p>If a company splits its stock after reporting its share count, the old count no longer matches the new price. The <code>splits</code> line corrects it.</p>
+<div class="scroll"><table><thead><tr><th>AAPL</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Revenue growth</td><td>478.834 / 416.161 - 1</td><td>+15.1%</td></tr><tr><td>Margin change</td><td>27.60% - 26.92%</td><td>+0.69 points</td></tr><tr><td>Return on equity</td><td>132.175 / 112.093</td><td>118%</td></tr><tr><td>Debt / equity</td><td>80.111 / 112.093</td><td>0.71</td></tr><tr><td>Free cash flow yield</td><td>(145.097 - 9.041) / 4,976.3</td><td>2.7%</td></tr><tr><td>P/E against 5-year median</td><td>37.65 / 31.57</td><td>1.19x</td></tr></tbody></table></div>
+<p>Amounts are in billions of dollars. For all 10 stocks, market value matched Yahoo's figure.</p>
+<h3>A P/E history without hindsight</h3>
+<figure><figcaption>src/stock_agents/scores.py:40</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">pe_history</span>(
+    ticker: str,
+    traded: pd.DataFrame,
+    as_of: date,
+    fundamentals: FundamentalsProvider,
+    months: int,
+) -&gt; list[float]:
+    <span class="s">&quot;&quot;&quot;P/E on the last trading day of each finished month, using only earnings filed by then.
+
+    Months without a usable P/E, for example after a loss, are left out.
+    &quot;&quot;&quot;</span>
+    days = traded.index.to_series()
+    month_ends = days.groupby(days.dt.to_period(<span class="s">&quot;M&quot;</span>)).max()
+    this_month = pd.Timestamp(as_of).to_period(<span class="s">&quot;M&quot;</span>)
+    wanted = month_ends[(month_ends.index &lt; this_month) &amp; (month_ends.index &gt;= this_month - months)]
+    history = []
+    <span class="k">for</span> day <span class="k">in</span> wanted:
+        <span class="k">try</span>:
+            quarters = fundamentals.get_fundamentals(ticker, day.date())
+        <span class="k">except</span> FundamentalsDataError:
+            <span class="k">continue</span>  <span class="c"># nothing had been filed yet</span>
+        pe = price_to_earnings(quarters, traded.loc[:day])
+        <span class="k">if</span> pe <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+            history.append(pe)
+    <span class="k">return</span> history</code></pre></figure>
+<p>For each past month, this asks the provider what was known <em>that day</em>. It then compares today's P/E with the median of up to 60 such values.</p></section><section id="scoring"><h2>8. From numbers to scores</h2><p>Each metric becomes +1, 0 or -1. One small function handles both "higher is better" and "lower is better".</p>
+<figure><figcaption>src/stock_agents/analysis/scoring.py:29</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">band_points</span>(value: float | <span class="k">None</span>, band: Band) -&gt; int | <span class="k">None</span>:
+    <span class="k">if</span> value <span class="k">is</span> <span class="k">None</span>:
+        <span class="k">return</span> <span class="k">None</span>
+    direction = <span class="n">1</span> <span class="k">if</span> band.good &gt; band.bad <span class="k">else</span> -<span class="n">1</span>
+    <span class="k">if</span> (value - band.good) * direction &gt; <span class="n">0</span>:
+        <span class="k">return</span> <span class="n">1</span>
+    <span class="k">return</span> -<span class="n">1</span> <span class="k">if</span> (value - band.bad) * direction &lt; <span class="n">0</span> <span class="k">else</span> <span class="n">0</span>
+
+
+<span class="k">def</span> <span class="f">combine_signals</span>(signals: list[Signal]) -&gt; Score:
+    <span class="s">&quot;&quot;&quot;Weighted average of the available signals. Missing ones lower the confidence.&quot;&quot;&quot;</span>
+    available = [(s.points, s.weight) <span class="k">for</span> s <span class="k">in</span> signals <span class="k">if</span> s.points <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>]
+    weight = sum(w <span class="k">for</span> _, w <span class="k">in</span> available)
+    <span class="k">return</span> Score(
+        score=sum(p * w <span class="k">for</span> p, w <span class="k">in</span> available) / weight <span class="k">if</span> weight <span class="k">else</span> <span class="k">None</span>,
+        confidence=weight / sum(s.weight <span class="k">for</span> s <span class="k">in</span> signals),
+        signals=signals,
+    )</code></pre></figure>
+<ul><li>If <code>good</code> is above <code>bad</code>, higher is better. If it is below, as with debt, the direction flips.</li><li>The score is a weighted average of the metrics that are available.</li><li>Confidence is the share of the total weight that was available.</li></ul>
+<div class="scroll"><table><thead><tr><th>AAPL technical</th><th>Points</th><th>Weight</th><th>Contribution</th></tr></thead><tbody><tr><td>Trend</td><td>0</td><td>0.35</td><td>0</td></tr><tr><td>Momentum</td><td>+1</td><td>0.25</td><td>+0.25</td></tr><tr><td>MACD</td><td>-1</td><td>0.15</td><td>-0.15</td></tr><tr><td>RSI</td><td>0</td><td>0.15</td><td>0</td></tr><tr><td>OBV</td><td>-1</td><td>0.10</td><td>-0.10</td></tr><tr><td><strong>Score</strong></td><td></td><td>1.00</td><td><strong>0.00</strong></td></tr></tbody></table></div>
+<p>Its financial score is +0.33: revenue growth and return on equity earn +1 each, the other four are 0, and 2 / 6 = 0.33.</p>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.scores AAPL --as-of 2024-06-28</code></pre></figure>
+<details><summary>Interview: what happens when a metric is missing?</summary><p>It is left out of the average and confidence drops. Caterpillar has no debt figure this quarter, so its financial confidence is 5/6. In phase 4, confidence reduces how much that score counts in the final recommendation.</p></details>
+<details><summary>Interview: do these scores predict returns?</summary><p>Not known yet. The thresholds are reasonable starting points, not proven values. The phase 6 backtest will test them, with the last two years kept untouched until the end.</p></details></section><section id="filings"><h2>9. Downloading filings</h2><p>The scores say <em>what</em> changed. Filings explain <em>why</em>. For each stock this step takes the latest annual report (10-K), three quarterly reports (10-Q) and four earnings releases (8-K).</p>
+<figure><figcaption>src/stock_agents/data/filings.py:67</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">list_filings</span>(self, ticker: str, as_of: date, counts: dict[Form, int]) -&gt; list[Filing]:
+    <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
+        <span class="k">raise</span> FilingsDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
+    cik = find_cik(json.loads(self._get_listing(TICKERS_URL, <span class="s">&quot;tickers.json&quot;</span>, as_of)), ticker)
+    <span class="k">if</span> cik <span class="k">is</span> <span class="k">None</span>:
+        <span class="k">raise</span> FilingsDataError(<span class="s">f&quot;</span><span class="s">the SEC does not list </span>{ticker}<span class="s">&quot;</span>)
+    found: dict[Form, list[Filing]] = {form: [] <span class="k">for</span> form <span class="k">in</span> counts}
+    <span class="k">for</span> company <span class="k">in</span> [cik, *self._predecessor_ciks.get(ticker, [])]:
+        <span class="k">for</span> filing <span class="k">in</span> self._newest_first(ticker, company, as_of):
+            same_form = found.get(filing.form)
+            <span class="c"># A merged company can file one report under both its old and new number.</span>
+            is_new = same_form <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">and</span> all(
+                filing.accession != other.accession <span class="k">for</span> other <span class="k">in</span> same_form
+            )
+            <span class="k">if</span> is_new <span class="k">and</span> len(same_form) &lt; counts[filing.form]:
+                same_form.append(filing)
+            <span class="k">if</span> all(len(found[form]) &gt;= count <span class="k">for</span> form, count <span class="k">in</span> counts.items()):
+                <span class="k">break</span>
+    <span class="k">return</span> [filing <span class="k">for</span> filings <span class="k">in</span> found.values() <span class="k">for</span> filing <span class="k">in</span> filings]</code></pre></figure>
+<ul><li>Filings submitted after <code>as_of</code> have already been removed by <code>_to_filings</code>.</li><li>The loop stops as soon as it has enough of each form.</li><li>It also checks a company's earlier registration. Exxon moved to a new holding company in July 2026, so its last 10-K sits under the old number. A report filed under both numbers is counted once.</li></ul></section><section id="parse"><h2>10. Splitting filings into chunks</h2><p>A filing can be 8 MB of HTML. An LLM can't read all of it, and shouldn't. <code>parse.py</code> does three things: HTML to blocks, blocks to sections, sections to chunks.</p>
+<figure><figcaption>src/stock_agents/rag/parse.py:55</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">parse_filing</span>(
+    html: str, form: str, count: CountTokens, max_tokens: int, overlap: int
+) -&gt; list[Chunk]:
+    <span class="s">&quot;&quot;&quot;All chunks of the wanted sections. An 8-K exhibit is a single section.&quot;&quot;&quot;</span>
+    blocks = extract_blocks(html)
+    <span class="k">if</span> form == <span class="s">&quot;8-K&quot;</span>:
+        sections: list[tuple[Section, list[Block]]] = [(<span class="s">&quot;Earnings Release&quot;</span>, blocks)]
+    <span class="k">else</span>:
+        sections = split_sections(blocks, count)
+    <span class="k">return</span> [
+        Chunk(section, text)
+        <span class="k">for</span> section, content <span class="k">in</span> sections
+        <span class="k">for</span> text <span class="k">in</span> split_chunks(content, count, max_tokens, overlap)
+    ]</code></pre></figure>
+<h3>Finding the sections</h3><p>Only Business, Risk Factors and MD&amp;A (management's own explanation of the results) are kept.</p>
+<figure><figcaption>src/stock_agents/rag/parse.py:167</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_read_heading</span>(block: Block, current: Section | <span class="k">None</span>) -&gt; tuple[bool, Section | <span class="k">None</span>]:
+    <span class="s">&quot;&quot;&quot;Whether this is a heading, and the section after it (None if it is not one we keep).&quot;&quot;&quot;</span>
+    <span class="k">if</span> len(block.rows) &gt; <span class="n">1</span> <span class="k">or</span> len(block.text) &gt; MAX_HEADING_LENGTH:
+        <span class="k">return</span> <span class="k">False</span>, current
+    <span class="k">if</span> <span class="k">match</span> := ITEM_HEADING.fullmatch(block.text):
+        title = <span class="k">match</span>.group(<span class="n">1</span>)
+        <span class="k">if</span> <span class="k">not</span> title:
+            <span class="k">return</span> <span class="k">True</span>, current  <span class="c"># Microsoft repeats &quot;Item 1A&quot; at the top of every page</span>
+        <span class="k">if</span> title[<span class="n">0</span>].islower():
+            <span class="k">return</span> <span class="k">False</span>, current  <span class="c"># a sentence, such as &quot;Item 7 of this report ...&quot;</span>
+        <span class="k">for</span> start, section <span class="k">in</span> SECTION_TITLES.items():
+            <span class="k">if</span> title.lower().startswith(start):
+                <span class="k">return</span> <span class="k">True</span>, section
+        <span class="k">return</span> <span class="k">True</span>, <span class="k">None</span>
+    <span class="k">if</span> MDA_TITLE.fullmatch(block.text):
+        <span class="k">return</span> <span class="k">True</span>, <span class="s">&quot;MD&amp;A&quot;</span>
+    <span class="k">if</span> current == <span class="s">&quot;MD&amp;A&quot;</span> <span class="k">and</span> AFTER_MDA.<span class="k">match</span>(block.text):
+        <span class="k">return</span> <span class="k">True</span>, <span class="k">None</span>
+    <span class="k">return</span> <span class="k">False</span>, current</code></pre></figure>
+<div class="scroll"><table><thead><tr><th>Real quirk</th><th>How it is handled</th></tr></thead><tbody><tr><td>The table of contents repeats every heading</td><td>Sections with fewer than 60 tokens are dropped</td></tr><tr><td>Microsoft prints "Item 1A" at the top of every page</td><td>A heading without a title doesn't end the section</td></tr><tr><td>Exxon's Item 7 only says "see the Financial Section"</td><td>The MD&amp;A title is also recognised without an item number</td></tr></tbody></table></div>
+<h3>Building the chunks</h3>
+<figure><figcaption>src/stock_agents/rag/parse.py:191</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">split_chunks</span>(
+    blocks: list[Block], count: CountTokens, max_tokens: int, overlap: int
+) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Fill chunks with whole blocks. Only a block over the limit is split.
+
+    Each chunk starts with the end of the one before, up to `overlap` tokens, so a table
+    usually keeps the sentence that introduces it.
+    &quot;&quot;&quot;</span>
+    chunks: list[str] = []
+    current: list[str] = []
+    is_new = <span class="k">False</span>  <span class="c"># whether `current` holds more than overlap</span>
+    <span class="k">for</span> piece <span class="k">in</span> (p <span class="k">for</span> block <span class="k">in</span> blocks <span class="k">for</span> p <span class="k">in</span> _split_block(block, count, max_tokens)):
+        <span class="k">if</span> is_new <span class="k">and</span> count(<span class="s">&quot;\n&quot;</span>.join([*current, piece])) &gt; max_tokens:
+            chunks.append(<span class="s">&quot;\n&quot;</span>.join(current))
+            current = _tail(current, count, overlap)
+        <span class="k">while</span> current <span class="k">and</span> count(<span class="s">&quot;\n&quot;</span>.join([*current, piece])) &gt; max_tokens:
+            current = current[<span class="n">1</span>:]
+        current.append(piece)
+        is_new = <span class="k">True</span>
+    <span class="k">if</span> is_new:
+        chunks.append(<span class="s">&quot;\n&quot;</span>.join(current))
+    <span class="k">return</span> chunks</code></pre></figure>
+<ul><li>Whole paragraphs and tables are added until the next one would pass 450 tokens.</li><li>Each chunk starts with up to 60 tokens from the end of the one before, so an explanation is less likely to be cut from its context.</li><li>A table over the limit is split by rows, and its header is repeated in each part.</li></ul>
+<details><summary>Interview: why 450 tokens?</summary><p>The embedding model reads at most 512 tokens and silently ignores the rest. The planned reranker needs room for the question as well. The original plan of 500 to 800 tokens would have lost text without any error.</p></details></section><section id="index"><h2>11. Indexing the chunks</h2><p>An embedding model turns each chunk into a list of 384 numbers. Texts with similar meaning get similar numbers, so a question can find a passage that uses different words. The model runs on the CPU, which leaves the GPU for the LLM.</p>
+<figure><figcaption>src/stock_agents/rag/store.py:16</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">CpuEmbeddings</span>(Embeddings):
+    <span class="s">&quot;&quot;&quot;Keeps the GPU free for the LLM.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(self, model: str, cache_path: Path) -&gt; <span class="k">None</span>:
+        self._model = TextEmbedding(model, cache_dir=str(cache_path / <span class="s">&quot;models&quot;</span>), cuda=<span class="k">False</span>)
+
+    <span class="k">def</span> <span class="f">embed_documents</span>(self, texts: list[str]) -&gt; list[list[float]]:
+        <span class="k">return</span> [vector.tolist() <span class="k">for</span> vector <span class="k">in</span> self._model.passage_embed(texts)]
+
+    <span class="k">def</span> <span class="f">embed_query</span>(self, text: str) -&gt; list[float]:
+        <span class="k">return</span> next(iter(self._model.query_embed(text))).tolist()
+
+    <span class="k">def</span> <span class="f">count_tokens</span>(self, text: str) -&gt; int:
+        <span class="k">return</span> self._model.token_count(text)</code></pre></figure>
+<p>Chroma stores the numbers, text and metadata together:</p>
+<figure><figcaption>src/stock_agents/rag/ingest.py:52</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_ingest_filing</span>(
+    filing: Filing,
+    provider: FilingsProvider,
+    store: Chroma,
+    count_tokens: CountTokens,
+    config: RagConfig,
+) -&gt; IngestResult:
+    chunks = [
+        (document.url, chunk)
+        <span class="k">for</span> document <span class="k">in</span> provider.get_documents(filing)
+        <span class="k">for</span> chunk <span class="k">in</span> parse_filing(
+            document.html, filing.form, count_tokens, config.max_chunk_tokens, config.overlap_tokens
+        )
+    ]
+    sections = Counter(chunk.section <span class="k">for</span> _, chunk <span class="k">in</span> chunks)
+    main_section = <span class="s">&quot;Earnings Release&quot;</span> <span class="k">if</span> filing.form == <span class="s">&quot;8-K&quot;</span> <span class="k">else</span> <span class="s">&quot;MD&amp;A&quot;</span>
+    problem = <span class="k">None</span> <span class="k">if</span> sections[main_section] <span class="k">else</span> <span class="s">f&quot;</span><span class="s">no </span>{main_section}<span class="s"> section found</span><span class="s">&quot;</span>
+    <span class="k">if</span> <span class="k">not</span> chunks:
+        <span class="k">return</span> IngestResult(filing=filing, problem=problem)
+
+    ids = [chunk_id(filing, number) <span class="k">for</span> number <span class="k">in</span> range(<span class="n">1</span>, len(chunks) + <span class="n">1</span>)]
+    <span class="k">if</span> store.get(ids=ids, include=[])[<span class="s">&quot;ids&quot;</span>]:
+        <span class="k">raise</span> RuntimeError(<span class="s">f&quot;</span><span class="s">chunk IDs of </span>{filing.accession}<span class="s"> are already used by another filing</span><span class="s">&quot;</span>)
+    <span class="c"># One call, so an interrupted run cannot leave a filing half indexed.</span>
+    store.add_texts(
+        texts=[chunk.text <span class="k">for</span> _, chunk <span class="k">in</span> chunks],
+        metadatas=[
+            {
+                <span class="s">&quot;chunk_id&quot;</span>: id_,
+                <span class="s">&quot;ticker&quot;</span>: filing.ticker,
+                <span class="s">&quot;form&quot;</span>: filing.form,
+                <span class="s">&quot;section&quot;</span>: chunk.section,
+                <span class="s">&quot;period_end&quot;</span>: filing.period_end.isoformat(),
+                <span class="s">&quot;filed_at&quot;</span>: date_number(filing.filed_at),
+                <span class="s">&quot;url&quot;</span>: url,
+                <span class="s">&quot;accession&quot;</span>: filing.accession,
+            }
+            <span class="k">for</span> id_, (url, chunk) <span class="k">in</span> zip(ids, chunks, strict=<span class="k">True</span>)
+        ],
+        ids=ids,
+    )
+    <span class="k">return</span> IngestResult(filing=filing, chunks=dict(sections), problem=problem)</code></pre></figure>
+<ul><li><code>filed_at</code> is saved as a number such as 20261103, because Chroma compares numbers rather than dates. The next step uses it for the <code>as_of</code> filter.</li><li>All chunks of a filing are stored in one call. A filing that is already stored is skipped on the next run.</li><li>IDs such as <code>AAPL-10K-20261103-012</code> are short because the LLM will have to copy them when citing.</li><li>If the main section is missing, the result carries a warning.</li></ul>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.rag.ingest AAPL</code></pre></figure></section><section id="tests"><h2>12. How it is tested</h2><p>There are 120 tests. None of them uses the network or a real LLM. Each provider accepts its download function as a parameter, so a test can pass in a fake one.</p>
+<figure><figcaption>src/stock_agents/data/prices.py:80</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">__init__</span>(
+    self,
+    cache_path: Path,
+    start: date,
+    download: Callable[[str, date], pd.DataFrame] = download_from_yahoo,
+    now: Callable[[], datetime] = <span class="k">lambda</span>: datetime.now(NEW_YORK),
+    sleep: Callable[[float], <span class="k">None</span>] = clock.sleep,
+) -&gt; <span class="k">None</span>:
+    self._folder = cache_path / <span class="s">&quot;prices&quot;</span>
+    self._start = start
+    self._download = download
+    self._now = now
+    self._sleep = sleep</code></pre></figure>
+<div class="scroll"><table><thead><tr><th>What must hold</th><th>Test file</th></tr></thead><tbody><tr><td>Nothing dated after <code>as_of</code> appears</td><td>test_prices, test_fundamentals, test_news, test_filings</td></tr><tr><td>Q4 is calculated correctly and fallback names work</td><td>test_fundamentals</td></tr><tr><td>Indicators and ratios match hand calculations</td><td>test_indicators, test_ratios</td></tr><tr><td>Missing data lowers confidence</td><td>test_scoring</td></tr><tr><td>Chunks stay within the limit and lose no words</td><td>test_parse</td></tr><tr><td>Filings are not indexed twice</td><td>test_ingest</td></tr></tbody></table></div>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run pytest</code></pre></figure></section><section id="next"><h2>13. What comes next</h2><p>The rest of phase 3 makes the index useful:</p>
+<ol><li><strong>Retrieval:</strong> search by meaning and by keyword, merge the results, and rerank the top 20 down to 5.</li><li><strong>Checks:</strong> grade the results, rewrite a weak question, and reject citations to chunks that were not retrieved.</li><li><strong>Evaluation:</strong> 30 questions that compare three ways of searching.</li></ol><p>Phase 4 then connects everything with LangGraph: three analysts, a bull and a bear, a judge, and the final report.</p>
+<h3>Known limits so far</h3>
+<ul><li>News starts on 29 April 2026, so sentiment can't be tested on earlier dates.</li><li>Caterpillar's missing debt figure may flatter its score.</li><li>Debt leaves out most leases, so debt/equity can be lower than on Yahoo.</li><li>The 10 demo stocks were picked today, so they are already known survivors.</li></ul></section></main></div><script>const links=new Map([...document.querySelectorAll('nav a')].map(a=>[a.hash.slice(1),a]));
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));links.get(e.target.id).classList.add('on')}}),{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('section').forEach(s=>seen.observe(s));</script></body></html>

@@ -5,15 +5,14 @@ import pandas as pd
 import pytest
 
 from stock_agents.analysis.quarters import Fact, build_quarters
-from stock_agents.data import fundamentals
+from stock_agents.data import sec
 from stock_agents.data.common import NEW_YORK
 from stock_agents.data.fundamentals import (
     FACTS_URL,
-    TICKERS_URL,
     FundamentalsDataError,
-    SecClient,
     SecFundamentalsProvider,
 )
+from stock_agents.data.sec import TICKERS_URL, SecClient
 
 NOW = datetime(2025, 6, 2, 12, 0, tzinfo=NEW_YORK)
 Q1, Q2, Q3, Q4 = "2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31"
@@ -181,10 +180,10 @@ def test_missing_financials_raise(tmp_path):
 
 
 def test_request_without_user_agent_is_refused(monkeypatch):
-    monkeypatch.setattr(fundamentals, "load_dotenv", lambda *args: None)
+    monkeypatch.setattr(sec, "load_dotenv", lambda *args: None)
     monkeypatch.delenv("SEC_USER_AGENT", raising=False)
     with pytest.raises(FundamentalsDataError, match="SEC_USER_AGENT"):
-        SecClient().get_json("https://data.sec.gov/never-called")
+        SecClient(FundamentalsDataError).get_json("https://data.sec.gov/never-called")
 
 
 def test_cache_does_not_contain_the_contact_details(tmp_path, monkeypatch):

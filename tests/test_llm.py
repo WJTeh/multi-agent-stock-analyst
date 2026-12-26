@@ -1,9 +1,10 @@
 import pytest
 from langchain_anthropic import ChatAnthropic
 from langchain_ollama import ChatOllama
+from pydantic import ValidationError
 
 from stock_agents import llm
-from stock_agents.config import Config
+from stock_agents.config import ClaudeCodeProfile, Config
 
 
 @pytest.fixture
@@ -40,3 +41,20 @@ def test_hosted_model_without_key_fails_clearly(config):
 
 def test_local_model_needs_no_key(config):
     assert llm.get_model("sentiment_analyst", config)
+
+
+CLAUDE_CODE = {"provider": "claude_code", "model": "fake-hosted", "max_tokens": 1000}
+
+
+def test_claude_code_uses_the_local_endpoint_and_never_the_real_key(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    model = llm.build_model(ClaudeCodeProfile.model_validate(CLAUDE_CODE))
+    assert isinstance(model, ChatAnthropic)
+    assert model.anthropic_api_url == "http://127.0.0.1:8765"
+    assert model.anthropic_api_key.get_secret_value() == "local"
+
+
+@pytest.mark.parametrize("url", ["http://192.168.1.5:8765", "http://127.0.0.1.example.com:80"])
+def test_claude_code_must_be_on_this_computer(url):
+    with pytest.raises(ValidationError):
+        ClaudeCodeProfile.model_validate({**CLAUDE_CODE, "base_url": url})

@@ -18,6 +18,29 @@ uv run pytest
 Models are chosen in `config.yaml`. To move one role to another model, add it under
 `models.roles`, for example `judge: hosted`.
 
+| Profile | Runs on | Needs |
+|---|---|---|
+| `local` (default) | Your GPU, through Ollama | Nothing else; free |
+| `claude_code` | Claude, through your own Claude Code login | The endpoint below; uses your plan's allowance |
+| `hosted` | Claude API | `ANTHROPIC_API_KEY`, billed per use |
+
+To let Claude write the filing answers, start the endpoint and leave it running:
+
+```shell
+uv run python -m stock_agents.claude_code_api
+```
+
+Then, in another terminal, choose it for one question, or set `qa_agent: claude_code` under
+`models.roles` to make it permanent:
+
+```shell
+uv run python -m stock_agents.rag.cite NVDA "Why did gross margin fall?" --answer-profile claude_code
+```
+
+The endpoint accepts requests from this computer only, and does not support tool calls. It is for
+your own use: Anthropic does not allow a personal plan to serve other people's requests, so a shared
+dashboard must use `local` or `hosted`.
+
 ## Data
 
 Every provider takes an `as_of` date and returns only what was public by the end of that day.
@@ -111,8 +134,24 @@ Main points and mistakes are a first reading by Claude, not yet confirmed by han
   the model had calculated, one of them wrong. It cannot catch a real number used wrongly.
 - Answers can contain wrong details. One gave Alphabet's free cash flow of -$5,855 million as
   positive, and one turned a $37 million gain into a loss. Figures in the final report therefore come from code, not from these answers.
-- The cited passages support 66 of 75 claims (88%; target 90%). Claude marked these; the project
-  owner has not confirmed them yet.
+- The cited passages support 66 of 75 claims (88%), which misses the 90% target. Claude marked the
+  claims; the project owner agreed with the 9 marked unsupported.
+
+### Would a stronger model fix the answers?
+
+The same 50 questions, prompt and local search, with only the answer step changed:
+
+| Answer model | `qwen3.5:9b` (used by the app) | Claude Opus 5.6 |
+|---|---|---|
+| Claims supported by their passages (target 90%) | 66 of 75 (88%) | 66 of 66 (100%) |
+| Main point correct | 33 of 41 | 36 of 41 |
+| Declined when unanswerable | 9 of 9 | 9 of 9 |
+
+- The remaining 5 wrong main points come from search or grading: the answer step never saw the
+  passage. It declined three and gave a correct but less direct figure for two.
+- Claude marked both sets of claims, including its own answers, so 100% needs an independent check.
+- Claude ran through the local Claude Code endpoint described under Setup. The app still uses the
+  local model by default, and missing the target by 2 points is accepted as a known limitation.
 
 ## Model test
 
@@ -128,6 +167,8 @@ Main points and mistakes are a first reading by Claude, not yet confirmed by han
 
 ## Known limitations
 
+- With the local model, 88% of the claims in filing answers are supported by their passages, below
+  the 90% target. It sometimes mixes up periods or misreads a gain as a loss.
 - News history starts on 29 April 2026, so sentiment cannot be tested on earlier dates.
 - NVDA has no free cash flow yield before November 2024: the SEC data lacks some of its
   capital spending figures.

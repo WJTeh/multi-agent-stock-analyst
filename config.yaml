@@ -88,9 +88,14 @@ models:
       model: claude-opus-5-6
       max_tokens: 16000 # includes thinking tokens
       effort: medium
+    claude_code: # your own Claude Code login, on this computer only; see README
+      provider: claude_code
+      model: claude-opus-5-6
+      max_tokens: 16000
+      effort: medium
 
   # Every role uses this profile unless it is listed under `roles`.
   default: local
 
-  # Per-role overrides, for example `judge: hosted`.
+  # Per-role overrides, for example `judge: hosted` or `qa_agent: claude_code`.
   roles: {}

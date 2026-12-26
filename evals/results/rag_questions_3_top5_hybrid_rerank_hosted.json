@@ -1,0 +1,654 @@
+{
+  "as_of": "2026-12-25",
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "max_chunk_tokens": 450,
+    "overlap_tokens": 60,
+    "filings": {
+      "10-K": 1,
+      "10-Q": 3,
+      "8-K": 4
+    },
+    "candidates": 20,
+    "results": 5,
+    "max_passage_tokens": 5600,
+    "max_rewrites": 2
+  },
+  "retrieval": {
+    "vector": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.625,
+        "median_seconds": 0.09,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "xom-patents",
+          "seconds": 0.17,
+          "retrieved": [
+            "XOM-10K-20260218-002",
+            "XOM-8K-20260731-008",
+            "XOM-10Q-20260803-003",
+            "XOM-8K-20261030-007",
+            "XOM-10Q-20261102-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-other-income",
+          "seconds": 0.09,
+          "retrieved": [
+            "NVDA-8K-20260826-001",
+            "NVDA-8K-20261117-001",
+            "NVDA-8K-20260520-001",
+            "NVDA-8K-20260520-002",
+            "NVDA-8K-20260826-002"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "jnj-earnings",
+          "seconds": 0.1,
+          "retrieved": [
+            "JNJ-8K-20260414-016",
+            "JNJ-8K-20260121-023",
+            "JNJ-10Q-20260723-021",
+            "JNJ-8K-20260121-019",
+            "JNJ-8K-20261013-020"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "msft-devices",
+          "seconds": 0.09,
+          "retrieved": [
+            "MSFT-10Q-20261028-009",
+            "MSFT-8K-20261028-014",
+            "MSFT-10Q-20261028-010",
+            "MSFT-10Q-20261028-008",
+            "MSFT-10Q-20260429-013"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-key-person",
+          "seconds": 0.09,
+          "retrieved": [
+            "AMZN-10K-20260206-005",
+            "AMZN-10K-20260206-024",
+            "AMZN-10Q-20261030-052",
+            "AMZN-10K-20260206-034",
+            "AMZN-10Q-20260731-052"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "aapl-developers",
+          "seconds": 0.06,
+          "retrieved": [
+            "AAPL-10K-20261103-025",
+            "AAPL-10Q-20260731-017",
+            "AAPL-10K-20261103-004",
+            "AAPL-10K-20261103-017",
+            "AAPL-8K-20260430-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-currencies",
+          "seconds": 0.08,
+          "retrieved": [
+            "KO-10Q-20261028-029",
+            "KO-10Q-20261028-018",
+            "KO-10Q-20261028-025",
+            "KO-10Q-20260430-031",
+            "KO-10Q-20261028-027"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "cat-fcf",
+          "seconds": 0.08,
+          "retrieved": [
+            "CAT-10Q-20261104-044",
+            "CAT-10Q-20261104-039",
+            "CAT-10Q-20260506-031",
+            "CAT-10Q-20261104-051",
+            "CAT-10Q-20261104-046"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.625,
+        "median_seconds": 0.13,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "xom-patents",
+          "seconds": 0.12,
+          "retrieved": [
+            "XOM-10K-20260218-002",
+            "XOM-8K-20260731-008",
+            "XOM-10K-20260218-039",
+            "XOM-10Q-20260803-003",
+            "XOM-10K-20260218-073"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-other-income",
+          "seconds": 0.14,
+          "retrieved": [
+            "NVDA-8K-20260826-001",
+            "NVDA-8K-20260520-015",
+            "NVDA-8K-20261117-001",
+            "NVDA-8K-20260520-026",
+            "NVDA-8K-20260520-001"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "jnj-earnings",
+          "seconds": 0.12,
+          "retrieved": [
+            "JNJ-10Q-20260422-013",
+            "JNJ-10Q-20260422-012",
+            "JNJ-10Q-20260723-021",
+            "JNJ-10Q-20261021-024",
+            "JNJ-10Q-20260723-024"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-devices",
+          "seconds": 0.13,
+          "retrieved": [
+            "MSFT-10Q-20261028-009",
+            "MSFT-10Q-20261028-008",
+            "MSFT-10Q-20261028-005",
+            "MSFT-10Q-20261028-002",
+            "MSFT-8K-20261028-013"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-key-person",
+          "seconds": 0.13,
+          "retrieved": [
+            "AMZN-10Q-20261030-052",
+            "AMZN-10Q-20260731-052",
+            "AMZN-10Q-20260430-048",
+            "AMZN-10K-20260206-005",
+            "AMZN-8K-20260205-004"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "aapl-developers",
+          "seconds": 0.09,
+          "retrieved": [
+            "AAPL-10K-20261103-025",
+            "AAPL-10Q-20260731-017",
+            "AAPL-10K-20261103-024",
+            "AAPL-8K-20260430-004",
+            "AAPL-10Q-20260731-018"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-currencies",
+          "seconds": 0.15,
+          "retrieved": [
+            "KO-10Q-20261028-025",
+            "KO-10Q-20261028-023",
+            "KO-10Q-20260430-031",
+            "KO-10Q-20261028-045",
+            "KO-10K-20260220-136"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        },
+        {
+          "id": "cat-fcf",
+          "seconds": 0.19,
+          "retrieved": [
+            "CAT-10Q-20261104-044",
+            "CAT-10Q-20261104-039",
+            "CAT-10Q-20260506-031",
+            "CAT-10Q-20261104-051",
+            "CAT-10Q-20260805-044"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 0.875,
+        "median_seconds": 1.045,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "xom-patents",
+          "seconds": 1.03,
+          "retrieved": [
+            "XOM-10K-20260218-002",
+            "XOM-10Q-20260803-003",
+            "XOM-10Q-20261102-003",
+            "XOM-10K-20260218-067",
+            "XOM-10K-20260218-039"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-other-income",
+          "seconds": 1.06,
+          "retrieved": [
+            "NVDA-10Q-20260520-012",
+            "NVDA-10Q-20260520-013",
+            "NVDA-10Q-20260520-014",
+            "NVDA-8K-20260520-014",
+            "NVDA-8K-20260520-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-earnings",
+          "seconds": 0.96,
+          "retrieved": [
+            "JNJ-10Q-20260422-014",
+            "JNJ-10Q-20260723-026",
+            "JNJ-10Q-20260422-013",
+            "JNJ-10Q-20260422-012",
+            "JNJ-10K-20260211-063"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "msft-devices",
+          "seconds": 1.06,
+          "retrieved": [
+            "MSFT-10Q-20261028-008",
+            "MSFT-10Q-20261028-009",
+            "MSFT-10Q-20261028-007",
+            "MSFT-10Q-20261028-005",
+            "MSFT-10Q-20261028-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-key-person",
+          "seconds": 1.0,
+          "retrieved": [
+            "AMZN-10K-20260206-036",
+            "AMZN-10K-20260206-024",
+            "AMZN-10K-20260206-005",
+            "AMZN-10Q-20260731-041",
+            "AMZN-10Q-20260430-037"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "aapl-developers",
+          "seconds": 0.88,
+          "retrieved": [
+            "AAPL-10K-20261103-025",
+            "AAPL-10Q-20260731-017",
+            "AAPL-8K-20261102-004",
+            "AAPL-8K-20260129-004",
+            "AAPL-8K-20260730-004"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-currencies",
+          "seconds": 1.1,
+          "retrieved": [
+            "KO-10Q-20261028-023",
+            "KO-10Q-20261028-025",
+            "KO-10Q-20261028-017",
+            "KO-10Q-20261028-018",
+            "KO-10Q-20261028-015"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-fcf",
+          "seconds": 1.13,
+          "retrieved": [
+            "CAT-10Q-20261104-039",
+            "CAT-10Q-20261104-044",
+            "CAT-10Q-20260506-026",
+            "CAT-10Q-20260805-039",
+            "CAT-10Q-20261104-043"
+          ],
+          "section_found": true,
+          "evidence_found": false
+        }
+      ]
+    }
+  },
+  "answers": {
+    "summary": {
+      "method": "hybrid_rerank",
+      "grader": "qwen3.5:9b",
+      "answerer": "claude-opus-5-6",
+      "tokens": {
+        "qwen3.5:9b": {
+          "output_tokens": 523,
+          "total_tokens": 27254,
+          "input_tokens": 26731
+        },
+        "claude-opus-5-6": {
+          "output_tokens": 2003,
+          "total_tokens": 35512,
+          "input_token_details": {},
+          "input_tokens": 33509
+        }
+      },
+      "answered": 7,
+      "wrongly_declined": 1,
+      "failed": 0,
+      "answerable_questions": 8,
+      "correctly_declined": 2,
+      "unanswerable_questions": 2,
+      "evidence_cited": 7,
+      "evidence_retrieved": 7,
+      "all_evidence_dropped_by_grader": 0,
+      "claims": 11,
+      "rejected_claims": 0,
+      "median_seconds": 7.15,
+      "passed_declining": true
+    },
+    "cases": [
+      {
+        "id": "xom-patents",
+        "answerable": true,
+        "question": "How many active patents did ExxonMobil hold at the end of 2025?",
+        "outcome": "answered",
+        "seconds": 6.0,
+        "expected": "Over 8 thousand worldwide.",
+        "searches": [
+          "How many active patents did ExxonMobil hold at the end of 2025?"
+        ],
+        "evidence_retrieved": [
+          "XOM-10K-20260218-002"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025.",
+            "chunk_ids": [
+              "XOM-10K-20260218-002"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "nvda-other-income",
+        "answerable": true,
+        "question": "Why did NVIDIA's other income jump in the quarter ended April 26, 2026?",
+        "outcome": "answered",
+        "seconds": 8.16,
+        "expected": "Mainly unrealized gains on investments, of $13.4 billion on publicly-held and $2.6 billion on non-marketable equity securities.",
+        "searches": [
+          "Why did NVIDIA's other income jump in the quarter ended April 26, 2026?"
+        ],
+        "evidence_retrieved": [
+          "NVDA-10Q-20260520-012"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "The change in NVIDIA's other income (expense), net in the quarter ended April 26, 2026, compared with the first quarter of fiscal year 2026, was primarily driven by unrealized gains on investments: $13.4 billion on publicly-held equity securities and $2.6 billion on non-marketable equity securities.",
+            "chunk_ids": [
+              "NVDA-10Q-20260520-012"
+            ]
+          },
+          {
+            "text": "Other income (expense), net was $15,929 million in the three months ended April 26, 2026, compared with an expense of $(180) million in the three months ended April 27, 2025.",
+            "chunk_ids": [
+              "NVDA-10Q-20260520-012"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "jnj-earnings",
+        "answerable": true,
+        "question": "Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?",
+        "outcome": "answered",
+        "seconds": 9.11,
+        "expected": "The first quarter of 2025 included about $7.0 billion from reversing a talc reserve. Earnings before tax were $6.0 billion, compared with $13.6 billion.",
+        "searches": [
+          "Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?"
+        ],
+        "evidence_retrieved": [
+          "JNJ-10Q-20260422-012",
+          "JNJ-10Q-20260422-013"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Earnings before provision for taxes were $5,990 million in the fiscal first quarter of 2026 versus $13,631 million in the fiscal first quarter of 2025, mainly because the year-earlier quarter included approximately $7.0 billion related to the talc reserve reversal, while the 2026 quarter included charges of $0.3 billion for talc matters.",
+            "chunk_ids": [
+              "JNJ-10Q-20260422-013",
+              "JNJ-10Q-20260422-012"
+            ]
+          },
+          {
+            "text": "Segment income before tax was only slightly lower, at $6,556 million in the fiscal first quarter of 2026 versus $6,631 million in the fiscal first quarter of 2025.",
+            "chunk_ids": [
+              "JNJ-10Q-20260422-013"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "msft-devices",
+        "answerable": true,
+        "question": "How did revenue in Microsoft's Devices and Consumer segment change in the quarter ended September 30, 2026?",
+        "outcome": "answered",
+        "seconds": 7.02,
+        "expected": "It fell 3%, or $517 million, from $16,001 million to $15,484 million.",
+        "searches": [
+          "How did revenue in Microsoft's Devices and Consumer segment change in the quarter ended September 30, 2026?"
+        ],
+        "evidence_retrieved": [
+          "MSFT-10Q-20261028-009"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Devices and Consumer revenue decreased 3% to $15,484 million in the three months ended September 30, 2026, compared with $16,001 million in the three months ended September 30, 2025.",
+            "chunk_ids": [
+              "MSFT-10Q-20261028-009"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "amzn-key-person",
+        "answerable": true,
+        "question": "Is Amazon insured against the death of its top executives?",
+        "outcome": "answered",
+        "seconds": 7.96,
+        "expected": "No. It does not have \"key person\" life insurance policies.",
+        "searches": [
+          "Is Amazon insured against the death of its top executives?"
+        ],
+        "evidence_retrieved": [
+          "AMZN-10K-20260206-024",
+          "AMZN-10Q-20260430-037",
+          "AMZN-10Q-20260731-041"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "No. Amazon says it does not have \"key person\" life insurance policies, even though it depends on its senior management and other key personnel, including its President and CEO.",
+            "chunk_ids": [
+              "AMZN-10Q-20260731-041",
+              "AMZN-10Q-20260430-037",
+              "AMZN-10K-20260206-024"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "aapl-developers",
+        "answerable": true,
+        "question": "Which rival platforms could app developers choose over Apple's?",
+        "outcome": "answered",
+        "seconds": 7.28,
+        "expected": "Android, Windows, PlayStation, Nintendo and Xbox.",
+        "searches": [
+          "Which rival platforms could app developers choose over Apple's?"
+        ],
+        "evidence_retrieved": [
+          "AAPL-10K-20261103-025",
+          "AAPL-10Q-20260731-017"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Apple's annual report for the period ended September 26, 2026 names these competing platforms for developers: Android for smartphones, tablets and wearables; Windows for personal computers and tablets; and PlayStation, Nintendo and Xbox for gaming.",
+            "chunk_ids": [
+              "AAPL-10K-20261103-025"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-currencies",
+        "answerable": true,
+        "question": "Which currencies helped and which hurt Coca-Cola's revenue in the quarter ended October 2, 2026?",
+        "outcome": "answered",
+        "seconds": 9.12,
+        "expected": "The Mexican peso, Brazilian real, South African rand and Chinese yuan helped. The Japanese yen, Indian rupee, euro and Turkish lira hurt.",
+        "searches": [
+          "Which currencies helped and which hurt Coca-Cola's revenue in the quarter ended October 2, 2026?"
+        ],
+        "evidence_retrieved": [
+          "KO-10Q-20261028-015"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "In the three months ended October 2, 2026, compared with the three months ended September 26, 2025, currencies that helped Coca-Cola's net operating revenues included the Mexican peso, Brazilian real, South African rand and Chinese yuan, against which the U.S. dollar was weaker.",
+            "chunk_ids": [
+              "KO-10Q-20261028-015"
+            ]
+          },
+          {
+            "text": "Currencies that hurt net operating revenues in the quarter included the Japanese yen, Indian rupee, euro and Turkish lira, against which the U.S. dollar was stronger.",
+            "chunk_ids": [
+              "KO-10Q-20261028-015"
+            ]
+          },
+          {
+            "text": "Overall, foreign currency exchange rate fluctuations, including the effects of hedging activities, favorably impacted consolidated net operating revenues by 1% in the quarter versus the year-earlier quarter.",
+            "chunk_ids": [
+              "KO-10Q-20261028-015"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "cat-fcf",
+        "answerable": true,
+        "question": "What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?",
+        "outcome": "declined",
+        "seconds": 6.63,
+        "expected": "$9,525 million, compared with $5,801 million.",
+        "searches": [
+          "What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-excavators-china",
+        "answerable": false,
+        "question": "How many excavators did Caterpillar sell in China in 2025?",
+        "outcome": "declined",
+        "seconds": 6.3,
+        "expected": "Not stated. The filings describe the outlook for the excavator industry in China, not Caterpillar's sales in units.",
+        "searches": [
+          "How many excavators did Caterpillar sell in China in 2025?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-google-one",
+        "answerable": false,
+        "question": "How many people pay for Google One?",
+        "outcome": "declined",
+        "seconds": 6.29,
+        "expected": "Not stated. The filings only give a total for all consumer services, 350 million paid subscriptions, not one for Google One.",
+        "searches": [
+          "How many people pay for Google One?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      }
+    ]
+  }
+}

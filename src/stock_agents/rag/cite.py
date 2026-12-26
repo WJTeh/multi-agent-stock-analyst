@@ -6,12 +6,13 @@ import sys
 from datetime import date, datetime
 from decimal import Decimal
 
+from anthropic import APIConnectionError
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
 from stock_agents.config import load_config
 from stock_agents.data.common import NEW_YORK
-from stock_agents.llm import get_model
+from stock_agents.llm import build_model, get_model
 from stock_agents.rag.grade import find_relevant, format_passages
 from stock_agents.rag.retrieve import Passage, retrieve
 from stock_agents.rag.store import CpuEmbeddings, CpuReranker, open_store
@@ -120,7 +121,14 @@ def main() -> None:
     parser.add_argument(
         "--as-of", type=date.fromisoformat, default=datetime.now(NEW_YORK).date(), metavar="DATE"
     )
+    parser.add_argument(
+        "--answer-profile", choices=config.models.profiles, help="model that writes the answer"
+    )
     args = parser.parse_args()
+    if args.answer_profile:
+        answerer = build_model(config.models.profiles[args.answer_profile])
+    else:
+        answerer = get_model("qa_agent", config)
     sys.stdout.reconfigure(errors="replace")  # some consoles cannot print every symbol
     cache_path = config.data.cache_path
     store = open_store(config, CpuEmbeddings(config.rag.embedding_model, cache_path))
@@ -133,9 +141,13 @@ def main() -> None:
         get_model("retrieval_grader", config),
         config.rag.max_rewrites,
     )
-    answer = answer_question(
-        args.question, args.ticker, found.passages, get_model("qa_agent", config)
-    )
+    try:
+        answer = answer_question(args.question, args.ticker, found.passages, answerer)
+    except APIConnectionError as error:
+        sys.exit(
+            f"{error}\n"
+            "For the claude_code profile, first run: python -m stock_agents.claude_code_api"
+        )
     for search in found.searches[1:]:
         print(f"Searched again for: {search}")
     if not answer.claims:

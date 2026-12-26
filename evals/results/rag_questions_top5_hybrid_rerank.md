@@ -2,7 +2,7 @@
 
 Put `y` or `n` in the brackets. The target is at least 90% `y`.
 
-**Marked by Claude on 2026-12-26, not yet confirmed by the project owner.** A reason follows each `n`.
+**Marked by Claude on 2026-12-26. The project owner agreed with every `n`; the `y` marks were not checked one by one.** A reason follows each `n`.
 
 ## aapl-tax: Why was Apple's effective tax rate higher in the third quarter of 2026 than a year earlier?
 

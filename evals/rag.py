@@ -16,11 +16,12 @@ from pathlib import Path
 from typing import get_args
 
 import yaml
+from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, ConfigDict, model_validator
 
 from stock_agents.config import load_config
-from stock_agents.llm import get_model
+from stock_agents.llm import build_model, get_model
 from stock_agents.rag.cite import answer_question
 from stock_agents.rag.grade import find_relevant
 from stock_agents.rag.retrieve import Method, Passage, retrieve
@@ -179,11 +180,21 @@ def main() -> None:
     parser.add_argument("--answers-with", choices=get_args(Method), default="hybrid_rerank")
     parser.add_argument("--questions", default="rag_questions", help="file name without .yaml")
     parser.add_argument("--keep", type=int, default=config.rag.results, help="most passages kept")
+    parser.add_argument(
+        "--answer-profile", choices=config.models.profiles, help="model for the answer step only"
+    )
+    parser.add_argument("--first", type=int, help="run only the first questions, to test the cost")
     args = parser.parse_args()
+    answerer = config.models.for_role("qa_agent")
+    if args.answer_profile:
+        answerer = config.models.profiles[args.answer_profile]
+    # Built before the searches, so that a missing API key is reported at once.
+    models = (get_model("retrieval_grader", config), build_model(answerer))
     answer_method = args.answers_with
     settings = config.rag.model_copy(update={"results": args.keep})
 
     as_of, questions = load_questions(args.questions)
+    questions = questions[: args.first]
     store = open_store(config, CpuEmbeddings(config.rag.embedding_model, config.data.cache_path))
     rerank = CpuReranker(config.rag.reranker_model, config.data.cache_path)
     rerank("warm up", ["so that loading time is not measured"])
@@ -197,16 +208,17 @@ def main() -> None:
         report["retrieval"][method] = {"summary": summarise_search(cases), "cases": cases}
         print(method, json.dumps(report["retrieval"][method]["summary"]), flush=True)
 
-    models = (get_model("retrieval_grader", config), get_model("qa_agent", config))
     answers = []
-    for question in questions:
-        search = searcher(question.ticker, answer_method)
-        answers.append(check_answer(question, search, models, config.rag.max_rewrites))
-        print(f"  {question.id}: {answers[-1]['outcome']}", flush=True)
+    with get_usage_metadata_callback() as usage:
+        for question in questions:
+            search = searcher(question.ticker, answer_method)
+            answers.append(check_answer(question, search, models, config.rag.max_rewrites))
+            print(f"  {question.id}: {answers[-1]['outcome']}", flush=True)
     summary = {
         "method": answer_method,
         "grader": config.models.for_role("retrieval_grader").model,
-        "answerer": config.models.for_role("qa_agent").model,
+        "answerer": answerer.model,
+        "tokens": usage.usage_metadata,  # per model
         **summarise_answers(answers),
     }
     print(json.dumps(summary))
@@ -218,6 +230,10 @@ def main() -> None:
     results = EVALS_DIR / "results"
     results.mkdir(exist_ok=True)
     name = f"{args.questions}_top{args.keep}_{answer_method}"
+    if args.answer_profile:
+        name += f"_{args.answer_profile}"
+    if args.first:
+        name += f"_first{args.first}"
     (results / f"{name}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (results / f"{name}.md").write_text(review, encoding="utf-8")
 

@@ -60,7 +60,16 @@ class AnthropicProfile(StrictModel):
     timeout_seconds: float = Field(default=300, gt=0)
 
 
-ModelProfile = Annotated[OllamaProfile | AnthropicProfile, Field(discriminator="provider")]
+class ClaudeCodeProfile(AnthropicProfile):
+    """Claude through `claude_code_api.py`, which uses the personal login on this computer."""
+
+    provider: Literal["claude_code"]
+    base_url: str = Field(default="http://127.0.0.1:8765", pattern=r"^http://127\.0\.0\.1:\d+$")
+
+
+ModelProfile = Annotated[
+    OllamaProfile | AnthropicProfile | ClaudeCodeProfile, Field(discriminator="provider")
+]
 
 
 class ModelsConfig(StrictModel):

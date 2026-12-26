@@ -238,10 +238,11 @@ The hardware is an RTX 4060 Ti with 8 GB of VRAM.
 | Comparison | `deepseek-r1:8b` |
 | Embeddings and reranker | Small models on CPU, so the GPU stays free for the LLM |
 | Optional upgrade | A hosted model for `judge` and `report_writer` only |
+| Optional, chosen by the user | Claude through the user's own Claude Code login (`claude_code` profile), for roles without tool calls. This computer only; never for a shared dashboard |
 
 - Use one local LLM for every agent. Swapping local models on 8 GB means constant reloading.
 - Allow a model override per role in config, so a weak role can move to a hosted model without code changes.
-- Load models through one factory function that reads config. Support Ollama and one hosted API.
+- Load models through one factory function that reads config. Support Ollama and one hosted API, which can also be reached through the local Claude Code endpoint.
 - Set the Ollama context length explicitly. Start at 8192 tokens and keep each prompt under about 6000.
 - Run `ollama ps` during a real call. If the model is not 100% on GPU, use the fallback or reduce the context length.
 - Accepted exception: `qwen3.5:9b` runs 87% on GPU at 8192 tokens. It reaches 100% at 4096, but then 6000-token prompts do not fit. It took 4.7 s on a 5,500-token prompt, against 2.8 s for `qwen3.5:4b`, and gave more balanced judge answers in the phase 1 test. Recheck after the phase 4 model tests.
@@ -374,7 +375,7 @@ Finish and test each phase before starting the next.
 - [x] Filing ingestion and metadata
 - [x] Hybrid retrieval, then reranking
 - [x] Relevance grading, query retry and citation checks
-- [ ] 30-question evaluation comparing the three retrieval setups
+- [x] 30-question evaluation comparing the three retrieval setups. The claim check reached 88% against a target of 90%; accepted, and explained in the README.
 - **Done when:** the evaluation table exists and meets the targets, or the misses are explained.
 
 ### Phase 4: multi-agent graph

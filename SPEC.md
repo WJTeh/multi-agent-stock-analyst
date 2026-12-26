@@ -190,7 +190,7 @@ Exclude failed analysts and those with zero confidence. Always show both the bas
 3. Rerank the top 20 and keep the top 5, or fewer if they would push the prompt over 6000 tokens.
 4. Grade relevance. If the results are weak, rewrite the query and retry, at most twice.
 5. Generate an answer with `chunk_id` citations.
-6. Check in code that every cited ID was actually retrieved. Reject any that were not.
+6. Check in code that every cited ID was actually retrieved, and that every number in a claim appears in a passage it cites. Reject any claim that fails.
 
 ### Evaluation
 Write 30 questions by hand from real filings, including 5 that the filings cannot answer. Record the expected source section for each.

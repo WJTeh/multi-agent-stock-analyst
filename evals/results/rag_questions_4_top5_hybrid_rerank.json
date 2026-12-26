@@ -1,0 +1,662 @@
+{
+  "as_of": "2026-12-25",
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "max_chunk_tokens": 450,
+    "overlap_tokens": 60,
+    "filings": {
+      "10-K": 1,
+      "10-Q": 3,
+      "8-K": 4
+    },
+    "candidates": 20,
+    "results": 5,
+    "max_passage_tokens": 5600,
+    "max_rewrites": 2
+  },
+  "retrieval": {
+    "vector": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 1.0,
+        "median_seconds": 0.08499999999999999,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "msft-irs",
+          "seconds": 0.67,
+          "retrieved": [
+            "MSFT-8K-20260128-010",
+            "MSFT-10Q-20260128-017",
+            "MSFT-10K-20260729-052",
+            "MSFT-10Q-20260128-020",
+            "MSFT-8K-20261028-014"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-buyback",
+          "seconds": 0.09,
+          "retrieved": [
+            "NVDA-8K-20260826-001",
+            "NVDA-10Q-20260826-020",
+            "NVDA-8K-20260520-002",
+            "NVDA-8K-20261117-040",
+            "NVDA-8K-20260225-002"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-charges",
+          "seconds": 0.07,
+          "retrieved": [
+            "AMZN-10K-20260206-059",
+            "AMZN-10K-20260206-054",
+            "AMZN-10K-20260206-050",
+            "AMZN-10Q-20260430-008",
+            "AMZN-10Q-20261030-008"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-commitments",
+          "seconds": 0.08,
+          "retrieved": [
+            "GOOGL-10Q-20261029-025",
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20260430-022",
+            "GOOGL-10Q-20261029-026",
+            "GOOGL-10Q-20260723-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-resource",
+          "seconds": 0.1,
+          "retrieved": [
+            "CAT-8K-20260430-011",
+            "CAT-10Q-20260506-018",
+            "CAT-8K-20260129-013",
+            "CAT-10Q-20260506-014",
+            "CAT-10Q-20260805-019"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-other-loss",
+          "seconds": 0.09,
+          "retrieved": [
+            "KO-10Q-20261028-028",
+            "KO-10Q-20261028-029",
+            "KO-10Q-20261028-027",
+            "KO-10Q-20260430-019",
+            "KO-10Q-20261028-030"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-stores",
+          "seconds": 0.08,
+          "retrieved": [
+            "WMT-10K-20260313-004",
+            "WMT-10K-20260313-006",
+            "WMT-10K-20260313-002",
+            "WMT-10K-20260313-008",
+            "WMT-10K-20260313-014"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-dividend",
+          "seconds": 0.07,
+          "retrieved": [
+            "JNJ-8K-20260414-032",
+            "JNJ-8K-20260121-022",
+            "JNJ-8K-20260121-018",
+            "JNJ-8K-20260121-002",
+            "JNJ-10Q-20260422-018"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 1.0,
+        "median_seconds": 0.135,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "msft-irs",
+          "seconds": 0.13,
+          "retrieved": [
+            "MSFT-10K-20260729-052",
+            "MSFT-10Q-20260128-020",
+            "MSFT-10K-20260729-072",
+            "MSFT-8K-20260128-010",
+            "MSFT-10Q-20261028-014"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-buyback",
+          "seconds": 0.14,
+          "retrieved": [
+            "NVDA-8K-20260826-001",
+            "NVDA-10Q-20260826-020",
+            "NVDA-8K-20260520-002",
+            "NVDA-10Q-20261209-011",
+            "NVDA-8K-20261117-040"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-charges",
+          "seconds": 0.13,
+          "retrieved": [
+            "AMZN-10K-20260206-059",
+            "AMZN-10K-20260206-050",
+            "AMZN-8K-20260205-001",
+            "AMZN-10Q-20261030-008",
+            "AMZN-10Q-20260430-008"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-commitments",
+          "seconds": 0.12,
+          "retrieved": [
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20261029-025",
+            "GOOGL-10Q-20260430-022",
+            "GOOGL-10Q-20261029-026",
+            "GOOGL-10Q-20260723-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-resource",
+          "seconds": 0.15,
+          "retrieved": [
+            "CAT-8K-20260430-011",
+            "CAT-10Q-20260506-018",
+            "CAT-10Q-20260506-014",
+            "CAT-10Q-20260506-017",
+            "CAT-8K-20260430-007"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-other-loss",
+          "seconds": 0.16,
+          "retrieved": [
+            "KO-10Q-20261028-028",
+            "KO-10Q-20261028-029",
+            "KO-10Q-20261028-027",
+            "KO-10Q-20260430-019",
+            "KO-8K-20261027-034"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-stores",
+          "seconds": 0.15,
+          "retrieved": [
+            "WMT-10K-20260313-013",
+            "WMT-10K-20260313-007",
+            "WMT-10K-20260313-004",
+            "WMT-10K-20260313-001",
+            "WMT-10K-20260313-006"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-dividend",
+          "seconds": 0.12,
+          "retrieved": [
+            "JNJ-8K-20260414-032",
+            "JNJ-10Q-20260422-018",
+            "JNJ-10K-20260211-073",
+            "JNJ-10Q-20261021-033",
+            "JNJ-10Q-20260723-031"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "questions": 8,
+        "section_found": 1.0,
+        "evidence_found": 1.0,
+        "median_seconds": 1.07,
+        "passed": true
+      },
+      "cases": [
+        {
+          "id": "msft-irs",
+          "seconds": 0.94,
+          "retrieved": [
+            "MSFT-10K-20260729-073",
+            "MSFT-10Q-20261028-014",
+            "MSFT-10K-20260729-052",
+            "MSFT-10Q-20260429-063",
+            "MSFT-10Q-20260429-021"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "nvda-buyback",
+          "seconds": 1.12,
+          "retrieved": [
+            "NVDA-10Q-20260826-020",
+            "NVDA-8K-20260520-002",
+            "NVDA-8K-20260826-001",
+            "NVDA-8K-20260225-002",
+            "NVDA-10K-20260225-103"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "amzn-charges",
+          "seconds": 1.03,
+          "retrieved": [
+            "AMZN-10K-20260206-059",
+            "AMZN-8K-20260205-001",
+            "AMZN-10Q-20260430-008",
+            "AMZN-10Q-20260731-008",
+            "AMZN-10Q-20261030-008"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "googl-commitments",
+          "seconds": 1.1,
+          "retrieved": [
+            "GOOGL-10Q-20260430-021",
+            "GOOGL-10Q-20260430-022",
+            "GOOGL-10Q-20261029-026",
+            "GOOGL-10K-20260205-079",
+            "GOOGL-10Q-20261029-025"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "cat-resource",
+          "seconds": 1.08,
+          "retrieved": [
+            "CAT-10Q-20260506-018",
+            "CAT-10Q-20260506-017",
+            "CAT-8K-20260129-013",
+            "CAT-8K-20260804-012",
+            "CAT-10Q-20260805-019"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "ko-other-loss",
+          "seconds": 1.1,
+          "retrieved": [
+            "KO-10Q-20261028-028",
+            "KO-10Q-20261028-030",
+            "KO-10Q-20260430-019",
+            "KO-10Q-20261028-027",
+            "KO-10Q-20261028-029"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "wmt-stores",
+          "seconds": 0.98,
+          "retrieved": [
+            "WMT-10K-20260313-004",
+            "WMT-10K-20260313-006",
+            "WMT-10K-20260313-002",
+            "WMT-10K-20260313-008",
+            "WMT-10K-20260313-003"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        },
+        {
+          "id": "jnj-dividend",
+          "seconds": 1.06,
+          "retrieved": [
+            "JNJ-10Q-20260422-018",
+            "JNJ-10K-20260211-074",
+            "JNJ-10K-20260211-073",
+            "JNJ-10Q-20261021-033",
+            "JNJ-8K-20260414-032"
+          ],
+          "section_found": true,
+          "evidence_found": true
+        }
+      ]
+    }
+  },
+  "answers": {
+    "summary": {
+      "method": "hybrid_rerank",
+      "grader": "qwen3.5:9b",
+      "answerer": "qwen3.5:9b",
+      "answered": 8,
+      "wrongly_declined": 0,
+      "failed": 0,
+      "answerable_questions": 8,
+      "correctly_declined": 2,
+      "unanswerable_questions": 2,
+      "evidence_cited": 8,
+      "evidence_retrieved": 8,
+      "all_evidence_dropped_by_grader": 0,
+      "claims": 13,
+      "rejected_claims": 0,
+      "median_seconds": 8.71,
+      "passed_declining": true
+    },
+    "cases": [
+      {
+        "id": "msft-irs",
+        "answerable": true,
+        "question": "How much extra tax does the IRS want from Microsoft for the years 2004 to 2013?",
+        "outcome": "answered",
+        "seconds": 19.12,
+        "expected": "$28.9 billion plus penalties and interest. Microsoft disagrees.",
+        "searches": [
+          "How much extra tax does the IRS want from Microsoft for the years 2004 to 2013?"
+        ],
+        "evidence_retrieved": [
+          "MSFT-10K-20260729-052",
+          "MSFT-10K-20260729-073",
+          "MSFT-10Q-20260429-021",
+          "MSFT-10Q-20260429-063",
+          "MSFT-10Q-20261028-014"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "For tax years 2004 to 2013, the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest.",
+            "chunk_ids": [
+              "MSFT-10K-20260729-073",
+              "MSFT-10Q-20261028-014",
+              "MSFT-10K-20260729-052",
+              "MSFT-10Q-20260429-063",
+              "MSFT-10Q-20260429-021"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "nvda-buyback",
+        "answerable": true,
+        "question": "How much of its own stock did NVIDIA buy back in the quarter ended July 26, 2026?",
+        "outcome": "answered",
+        "seconds": 8.77,
+        "expected": "94 million shares for $19.7 billion.",
+        "searches": [
+          "How much of its own stock did NVIDIA buy back in the quarter ended July 26, 2026?"
+        ],
+        "evidence_retrieved": [
+          "NVDA-10Q-20260826-020"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "NVIDIA repurchased 94 million shares of its common stock for $19.7 billion in the second quarter and first half of fiscal year 2027.",
+            "chunk_ids": [
+              "NVDA-10Q-20260826-020"
+            ]
+          },
+          {
+            "text": "NVIDIA returned approximately $26.0 billion to shareholders in the form of shares repurchased and cash dividends during the second quarter of fiscal 2027.",
+            "chunk_ids": [
+              "NVDA-8K-20260826-001"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "amzn-charges",
+        "answerable": true,
+        "question": "Which special charges reduced Amazon's operating income in 2025?",
+        "outcome": "answered",
+        "seconds": 9.34,
+        "expected": "$2.5 billion for settling a lawsuit with the FTC and $2.7 billion of estimated severance costs.",
+        "searches": [
+          "Which special charges reduced Amazon's operating income in 2025?"
+        ],
+        "evidence_retrieved": [
+          "AMZN-10K-20260206-059"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Amazon's operating income in 2025 was reduced by charges of $2.5 billion related to the settlement of a lawsuit with the FTC and $2.7 billion for estimated severance costs.",
+            "chunk_ids": [
+              "AMZN-10K-20260206-059"
+            ]
+          },
+          {
+            "text": "In the fourth quarter of 2025, operating income included special charges of $1.1 billion for tax disputes in Italy, $730 million in estimated severance costs, and $610 million in asset impairments.",
+            "chunk_ids": [
+              "AMZN-8K-20260205-001"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "googl-commitments",
+        "answerable": true,
+        "question": "How large were Alphabet's purchase commitments and other contractual obligations as of March 31, 2026?",
+        "outcome": "answered",
+        "seconds": 6.97,
+        "expected": "$332.4 billion, of which $138.0 billion was short-term.",
+        "searches": [
+          "How large were Alphabet's purchase commitments and other contractual obligations as of March 31, 2026?"
+        ],
+        "evidence_retrieved": [
+          "GOOGL-10Q-20260430-021"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "As of March 31, 2026, Alphabet had material purchase commitments and other contractual obligations totaling $332.4 billion.",
+            "chunk_ids": [
+              "GOOGL-10Q-20260430-021"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "cat-resource",
+        "answerable": true,
+        "question": "Why did the profit of Caterpillar's Resource Industries segment fall in the first quarter of 2026?",
+        "outcome": "answered",
+        "seconds": 8.22,
+        "expected": "Mainly unfavorable manufacturing costs, largely from higher tariffs. It fell 39%, from $623 million to $378 million.",
+        "searches": [
+          "Why did the profit of Caterpillar's Resource Industries segment fall in the first quarter of 2026?"
+        ],
+        "evidence_retrieved": [
+          "CAT-10Q-20260506-018"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "The profit of Caterpillar's Resource Industries segment fell in the first quarter of 2026 mainly due to unfavorable manufacturing costs.",
+            "chunk_ids": [
+              "CAT-10Q-20260506-018"
+            ]
+          },
+          {
+            "text": "Unfavorable manufacturing costs largely reflected the impact of higher tariff costs.",
+            "chunk_ids": [
+              "CAT-10Q-20260506-018"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "ko-other-loss",
+        "answerable": true,
+        "question": "What caused Coca-Cola's loss in other income (loss) in the quarter ended October 2, 2026?",
+        "outcome": "answered",
+        "seconds": 13.77,
+        "expected": "Mainly pension-related expense of $194 million, including a $167 million settlement loss. The total was a loss of $155 million.",
+        "searches": [
+          "What caused Coca-Cola's loss in other income (loss) in the quarter ended October 2, 2026?"
+        ],
+        "evidence_retrieved": [
+          "KO-10Q-20261028-028"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Coca-Cola's loss in other income (loss) in the quarter ended October 2, 2026 was caused by a $194 million expense related to the non-service cost components of net periodic benefit cost.",
+            "chunk_ids": [
+              "KO-10Q-20261028-028"
+            ]
+          },
+          {
+            "text": "This expense included charges of $167 million and $25 million for a settlement loss and special termination benefits, respectively, related to a non-U.S. pension plan.",
+            "chunk_ids": [
+              "KO-10Q-20261028-028"
+            ]
+          },
+          {
+            "text": "Other contributing factors included foreign currency exchange losses of $29 million, $14 million of costs related to the trade accounts receivable factoring program, and a net loss on equity and trading debt securities.",
+            "chunk_ids": [
+              "KO-10Q-20261028-028"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "wmt-stores",
+        "answerable": true,
+        "question": "How many stores does the Walmart U.S. segment operate?",
+        "outcome": "answered",
+        "seconds": 5.95,
+        "expected": "4,611 at the end of January 2026.",
+        "searches": [
+          "How many stores does the Walmart U.S. segment operate?"
+        ],
+        "evidence_retrieved": [
+          "WMT-10K-20260313-004"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "Walmart U.S. operates 4,611 stores in the U.S., including in all 50 states, Washington D.C. and Puerto Rico.",
+            "chunk_ids": [
+              "WMT-10K-20260313-004"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "jnj-dividend",
+        "answerable": true,
+        "question": "What dividend per share did Johnson & Johnson declare on January 2, 2026?",
+        "outcome": "answered",
+        "seconds": 8.65,
+        "expected": "$1.30 per share.",
+        "searches": [
+          "What dividend per share did Johnson & Johnson declare on January 2, 2026?"
+        ],
+        "evidence_retrieved": [
+          "JNJ-10K-20260211-073",
+          "JNJ-10K-20260211-074",
+          "JNJ-10Q-20260422-018"
+        ],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": true,
+        "claims": [
+          {
+            "text": "On January 2, 2026, Johnson & Johnson declared a regular cash dividend of $1.30 per share.",
+            "chunk_ids": [
+              "JNJ-10Q-20260422-018",
+              "JNJ-10K-20260211-074",
+              "JNJ-10K-20260211-073"
+            ]
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "id": "none-memory-cost",
+        "answerable": false,
+        "question": "How much did Apple spend on memory chips in fiscal 2026?",
+        "outcome": "declined",
+        "seconds": 3.9,
+        "expected": "Not stated. The filings say memory is in short supply and costs are rising, without an amount.",
+        "searches": [
+          "How much did Apple spend on memory chips in fiscal 2026?"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      },
+      {
+        "id": "none-ceo-pay",
+        "answerable": false,
+        "question": "How much was ExxonMobil's chief executive paid in 2025?",
+        "outcome": "declined",
+        "seconds": 8.93,
+        "expected": "Not stated in the indexed sections.",
+        "searches": [
+          "How much was ExxonMobil's chief executive paid in 2025?",
+          "ExxonMobil CEO total compensation 2025 SEC filing"
+        ],
+        "evidence_retrieved": [],
+        "evidence_dropped_by_grader": [],
+        "evidence_cited": false,
+        "claims": [],
+        "rejected": []
+      }
+    ]
+  }
+}

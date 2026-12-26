@@ -1,8 +1,10 @@
 """Answer from filings: `python -m stock_agents.rag.cite TICKER "QUESTION" [--as-of DATE]`."""
 
 import argparse
+import re
 import sys
 from datetime import date, datetime
+from decimal import Decimal
 
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
@@ -23,7 +25,11 @@ Question: {question}
 {passages}
 
 Rules:
-- Write at most 4 short claims. Each must be stated in the passages you cite for it.
+- The first claim must answer the question directly. If the question asks for an amount, give that
+  amount for the period asked, not only how much it changed.
+- Add at most 2 more short claims, and only if the question needs them, such as each cause it asks
+  for. Leave out background, other periods and other measures.
+- Each claim must be stated in the passages you cite for it.
 - Copy numbers exactly and say which period they are for. Do not calculate new numbers.
 - For a change, say what it is compared with, such as the year before or the previous quarter.
 - If an amount is the effect of one factor, name the factor. Do not present it as the total change.
@@ -35,9 +41,17 @@ false if they only cover the same topic, or a different company, place, product 
 question asks for. If it is false, return no claims."""
 
 
+# Skips digits inside a word, such as the 2 in "Q2".
+NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+
+
 class Claim(BaseModel):
     text: str = Field(min_length=1)
     chunk_ids: list[str] = Field(min_length=1)
+
+
+class RejectedClaim(Claim):
+    reason: str
 
 
 class DraftAnswer(BaseModel):
@@ -48,10 +62,10 @@ class DraftAnswer(BaseModel):
 
 
 class Answer(BaseModel):
-    """Every citation in `claims` was retrieved. No claims means the filings gave no answer."""
+    """`claims` passed the checks in code. If empty, there is no usable answer."""
 
     claims: list[Claim]
-    rejected: list[Claim] = []
+    rejected: list[RejectedClaim] = []
 
 
 def answer_question(
@@ -65,18 +79,37 @@ def answer_question(
     draft = generate_structured(model, DraftAnswer, prompt).value
     if not draft.answerable:  # otherwise "this is not stated" can appear as a cited claim
         return Answer(claims=[])
-    return check_citations(draft.claims, passages)
+    return check_claims(draft.claims, passages)
 
 
-def check_citations(claims: list[Claim], passages: list[Passage]) -> Answer:
-    """Reject a whole claim if any of its citations was not retrieved.
+def check_claims(claims: list[Claim], passages: list[Passage]) -> Answer:
+    """Reject a claim if a cited passage was not retrieved or does not contain its numbers.
 
-    This proves that the source exists, not that it supports the claim.
+    This cannot tell whether a number is used correctly, such as for the right period or sign.
     """
-    retrieved = {passage.chunk_id for passage in passages}
-    valid = [claim for claim in claims if retrieved.issuperset(claim.chunk_ids)]
-    rejected = [claim for claim in claims if not retrieved.issuperset(claim.chunk_ids)]
-    return Answer(claims=valid, rejected=rejected)
+    retrieved = {passage.chunk_id: passage for passage in passages}
+    answer = Answer(claims=[])
+    for claim in claims:
+        if reason := _problem(claim, retrieved):
+            answer.rejected.append(RejectedClaim(**claim.model_dump(), reason=reason))
+        else:
+            answer.claims.append(claim)
+    return answer
+
+
+def _problem(claim: Claim, retrieved: dict[str, Passage]) -> str | None:
+    if not retrieved.keys() >= set(claim.chunk_ids):
+        return "cites a passage that was not retrieved"
+    # The same text that the LLM saw, so the dates next to each passage count too.
+    source = format_passages([retrieved[id_] for id_ in claim.chunk_ids])
+    if missing := _numbers(claim.text) - _numbers(source):
+        return f"numbers not in the cited passages: {', '.join(map(str, sorted(missing)))}"
+    return None
+
+
+def _numbers(text: str) -> set[Decimal]:
+    """Compares values, so 1,628 equals 1628. Rounded or calculated numbers do not match."""
+    return {Decimal(number.replace(",", "")) for number in NUMBER.findall(text)}
 
 
 def main() -> None:
@@ -110,7 +143,7 @@ def main() -> None:
     for claim in answer.claims:
         print(f"- {claim.text} [{', '.join(claim.chunk_ids)}]")
     for claim in answer.rejected:
-        print(f"REJECTED, cites a passage that was not retrieved: {claim.text}")
+        print(f"REJECTED, {claim.reason}: {claim.text}")
     cited = {id_ for claim in answer.claims for id_ in claim.chunk_ids}
     for passage in found.passages:
         if passage.chunk_id in cited:

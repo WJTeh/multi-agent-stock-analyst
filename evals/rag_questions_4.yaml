@@ -1,0 +1,63 @@
+# The check of the shorter answers and the number check, written before those changes were made.
+# Written by Claude from randomly chosen passages, without running any search on them.
+# Not yet reviewed by the project owner. The fields are explained in rag_questions.yaml.
+as_of: 2026-12-25
+questions:
+  - id: msft-irs
+    ticker: MSFT
+    question: How much extra tax does the IRS want from Microsoft for the years 2004 to 2013?
+    answer: $28.9 billion plus penalties and interest. Microsoft disagrees.
+    sections: [MD&A, Risk Factors]
+    evidence: [MSFT-10K-20260729-052, MSFT-10K-20260729-073, MSFT-10Q-20261028-014, MSFT-10Q-20261028-060, MSFT-10Q-20260429-021, MSFT-10Q-20260429-063, MSFT-10Q-20260128-020, MSFT-10Q-20260128-063]
+  - id: nvda-buyback
+    ticker: NVDA
+    question: How much of its own stock did NVIDIA buy back in the quarter ended July 26, 2026?
+    answer: 94 million shares for $19.7 billion.
+    sections: [MD&A, Earnings Release]
+    evidence: [NVDA-10Q-20260826-020, NVDA-8K-20260826-015]
+  - id: amzn-charges
+    ticker: AMZN
+    question: Which special charges reduced Amazon's operating income in 2025?
+    answer: $2.5 billion for settling a lawsuit with the FTC and $2.7 billion of estimated severance costs.
+    sections: [MD&A]
+    evidence: [AMZN-10K-20260206-059]
+  - id: googl-commitments
+    ticker: GOOGL
+    question: How large were Alphabet's purchase commitments and other contractual obligations as of March 31, 2026?
+    answer: $332.4 billion, of which $138.0 billion was short-term.
+    sections: [MD&A]
+    evidence: [GOOGL-10Q-20260430-021]
+  - id: cat-resource
+    ticker: CAT
+    question: Why did the profit of Caterpillar's Resource Industries segment fall in the first quarter of 2026?
+    answer: Mainly unfavorable manufacturing costs, largely from higher tariffs. It fell 39%, from $623 million to $378 million.
+    sections: [MD&A, Earnings Release]
+    evidence: [CAT-10Q-20260506-018]
+  - id: ko-other-loss
+    ticker: KO
+    question: What caused Coca-Cola's loss in other income (loss) in the quarter ended October 2, 2026?
+    answer: Mainly pension-related expense of $194 million, including a $167 million settlement loss. The total was a loss of $155 million.
+    sections: [MD&A]
+    evidence: [KO-10Q-20261028-028]
+  - id: wmt-stores
+    ticker: WMT
+    question: How many stores does the Walmart U.S. segment operate?
+    answer: 4,611 at the end of January 2026.
+    sections: [Business, MD&A]
+    evidence: [WMT-10K-20260313-004, WMT-10K-20260313-084]
+  - id: jnj-dividend
+    ticker: JNJ
+    question: What dividend per share did Johnson & Johnson declare on January 2, 2026?
+    answer: $1.30 per share.
+    sections: [MD&A]
+    evidence: [JNJ-10K-20260211-073, JNJ-10K-20260211-074, JNJ-10Q-20260422-018]
+
+  # The filings cannot answer these.
+  - id: none-memory-cost
+    ticker: AAPL
+    question: How much did Apple spend on memory chips in fiscal 2026?
+    answer: Not stated. The filings say memory is in short supply and costs are rising, without an amount.
+  - id: none-ceo-pay
+    ticker: XOM
+    question: How much was ExxonMobil's chief executive paid in 2025?
+    answer: Not stated in the indexed sections.

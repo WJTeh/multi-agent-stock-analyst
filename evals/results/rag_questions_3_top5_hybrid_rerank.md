@@ -2,12 +2,14 @@
 
 Put `y` or `n` in the brackets. The target is at least 90% `y`.
 
+**Marked by Claude on 2026-12-26, not yet confirmed by the project owner.** A reason follows each `n`.
+
 ## xom-patents: How many active patents did ExxonMobil hold at the end of 2025?
 
 Expected: Over 8 thousand worldwide.  
 Outcome: answered
 
-- [ ] ExxonMobil held over 8 thousand active patents worldwide at the end of 2025. (XOM-10K-20260218-002)
+- [y] ExxonMobil held over 8 thousand active patents worldwide at the end of 2025. (XOM-10K-20260218-002)
 
 **XOM-10K-20260218-002**
 
@@ -25,10 +27,8 @@ The number of regular employees was 58 thousand, 61 thousand, and 62 thousand at
 Expected: Mainly unrealized gains on investments, of $13.4 billion on publicly-held and $2.6 billion on non-marketable equity securities.  
 Outcome: answered
 
-- [ ] Total other income, net increased by $16,095 million in the three months ended April 26, 2026 compared to the same period in the previous year. (NVDA-10Q-20260520-012)
-- [ ] The change was primarily driven by unrealized gains on investments in publicly-held equity securities of $13.4 billion and non-marketable equity securities of $2.6 billion. (NVDA-10Q-20260520-012)
-- [ ] GAAP total other income, net was $16,367 million for the three months ended April 26, 2026. (NVDA-8K-20260520-014, NVDA-8K-20260520-025)
-- [ ] Total other income, net primarily consists of realized or unrealized gains and losses from investments in non-marketable securities and publicly-held equity securities. (NVDA-10Q-20260520-012)
+- [y] NVIDIA's other income jumped to $16,367 million in the quarter ended April 26, 2026. (NVDA-10Q-20260520-012, NVDA-8K-20260520-014)
+- [y] The increase was primarily driven by unrealized gains on investments in publicly-held equity securities of $13.4 billion and non-marketable equity securities of $2.6 billion. (NVDA-10Q-20260520-012)
 
 **NVDA-10Q-20260520-012**
 
@@ -85,48 +85,14 @@ Non-GAAP total other income, net | $457 | $620 | $448
 GAAP net income | $58,321 | $42,960 | $18,775
 ```
 
-**NVDA-8K-20260520-025**
-
-```text
-NVIDIA CORP earnings release, published May 20, 2026
-NVIDIA CORPORATION
-RECONCILIATION OF GAAP TO NON-GAAP FINANCIAL MEASURES
-($ In millions, except per share data)
-(Unaudited)
-Three Months Ended
-April 26, | January 25, | April 27,
-2026 | 2026 | 2025
-GAAP cost of revenue | $20,458 | $17,034 | $17,394
-GAAP gross profit | $61,157 | $51,093 | $26,668
-GAAP gross margin | 74.9% | 75.0% | 60.5%
-Acquisition-related and other costs (A) | 47 | 48 | 123
-Other | 28 | (1) | 3
-Non-GAAP cost of revenue | $20,383 | $16,987 | $17,268
-Non-GAAP gross profit | $61,232 | $51,140 | $26,794
-Non-GAAP gross margin* | 75.0% | 75.1% | 60.8%
-GAAP operating expenses | $7,621 | $6,794 | $5,030
-Acquisition-related and other costs (A) | (172) | (90) | (37)
-Other | — | (38) | —
-Non-GAAP operating expenses | $7,449 | $6,666 | $4,993
-GAAP operating income | $53,536 | $44,299 | $21,638
-Total impact of non-GAAP adjustments to operating income | 247 | 175 | 163
-Non-GAAP operating income* | $53,783 | $44,474 | $21,801
-GAAP total other income, net | $16,367 | $6,098 | $272
-(Gains) losses from equity securities, net | (15,936) | (5,491) | 175
-Other (B) | 26 | 13 | 1
-Non-GAAP total other income, net | $457 | $620 | $448
-GAAP net income | $58,321 | $42,960 | $18,775
-```
-
 ## jnj-earnings: Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?
 
 Expected: The first quarter of 2025 included about $7.0 billion from reversing a talc reserve. Earnings before tax were $6.0 billion, compared with $13.6 billion.  
 Outcome: answered
 
-- [ ] The decrease in MedTech segment income before tax as a percent of sales in the fiscal first quarter of 2026 was primarily driven by tariffs included in Cost of products sold. (JNJ-10Q-20260422-014)
-- [ ] The decrease in Innovative Medicine segment income before tax as a percent of sales in the fiscal first quarter of 2026 was primarily driven by unfavorable product mix in Cost of products sold, primarily driven by the decline of STELARA sales. (JNJ-10Q-20260422-013)
-- [ ] The fiscal first quarter of 2026 includes charges of $0.3 billion related to talc matters, which contributed to the decrease in Other (income) expense, net compared to the prior year. (JNJ-10Q-20260422-012)
-- [ ] The fiscal first quarter of 2026 includes $55 million in pre-tax restructuring expense related to the Surgery franchise within the MedTech segment. (JNJ-10Q-20260422-014)
+- [y] Johnson & Johnson's earnings before tax were significantly lower in the first quarter of 2026 compared to a year earlier primarily due to charges related to talc matters and the reversal of a talc reserve in the prior year. (JNJ-10Q-20260422-013, JNJ-10Q-20260422-012)
+- [y] The fiscal first quarter of 2026 included charges of $0.3 billion related to talc matters, while the fiscal first quarter of 2025 included approximately $7.0 billion related to the talc reserve reversal. (JNJ-10Q-20260422-013, JNJ-10Q-20260422-012)
+- [y] Other factors contributing to the decrease in income before tax as a percent of sales for the MedTech segment included tariffs, gains on certain divestitures recorded in 2025, and orthopaedics separation related costs. (JNJ-10Q-20260422-014)
 
 **JNJ-10Q-20260422-012**
 
@@ -193,10 +159,7 @@ In fiscal 2025, the company initiated a restructuring program of its Surgery fra
 Expected: It fell 3%, or $517 million, from $16,001 million to $15,484 million.  
 Outcome: answered
 
-- [ ] Microsoft's Devices and Consumer segment revenue was $15,484 million in the three months ended September 30, 2026. (MSFT-10Q-20261028-009)
-- [ ] This revenue represents a decrease of 3% compared to the three months ended September 30, 2025. (MSFT-10Q-20261028-009)
-- [ ] The revenue for the same segment in the prior year period (three months ended September 30, 2025) was $16,001 million. (MSFT-10Q-20261028-009)
-- [ ] The reported change is a decline of 3% relative to the previous year's quarter. (MSFT-10Q-20261028-009)
+- [y] Revenue in Microsoft's Devices and Consumer segment decreased by 3% to $15,484 million in the quarter ended September 30, 2026 compared to the same period in 2025. (MSFT-10Q-20261028-009)
 
 **MSFT-10Q-20261028-009**
 
@@ -237,10 +200,7 @@ Microsoft 365 cloud revenue increased $4.1 billion or 17% driven by Microsoft 36
 Expected: No. It does not have "key person" life insurance policies.  
 Outcome: answered
 
-- [ ] Amazon does not have 'key person' life insurance policies. (AMZN-10K-20260206-024, AMZN-10Q-20260731-041, AMZN-10Q-20260430-037)
-- [ ] The company depends on its senior management and other key personnel, including its President and CEO. (AMZN-10K-20260206-024, AMZN-10Q-20260731-041, AMZN-10Q-20260430-037)
-- [ ] The loss of any executive officers or other key employees could harm the business. (AMZN-10K-20260206-024, AMZN-10Q-20260731-041, AMZN-10Q-20260430-037)
-- [ ] This statement appears in the Risk Factors section of filings covering periods ended December 31, 2025, March 31, 2026, and June 30, 2026. (AMZN-10K-20260206-024, AMZN-10Q-20260731-041, AMZN-10Q-20260430-037)
+- [y] Amazon does not have 'key person' life insurance policies. (AMZN-10K-20260206-024, AMZN-10Q-20260731-041, AMZN-10Q-20260430-037)
 
 **AMZN-10K-20260206-024**
 
@@ -280,10 +240,7 @@ Our Supplier Relationships Subject Us to a Number of Risks
 Expected: Android, Windows, PlayStation, Nintendo and Xbox.  
 Outcome: answered
 
-- [ ] Developers could choose Android for smartphones, tablets and wearables as a rival platform. (AAPL-10K-20261103-025, AAPL-10Q-20260731-017)
-- [ ] Developers could choose Windows for personal computers and tablets as a rival platform. (AAPL-10K-20261103-025, AAPL-10Q-20260731-017)
-- [ ] Developers could choose PlayStation, Nintendo and Xbox for gaming platforms as rival platforms. (AAPL-10K-20261103-025, AAPL-10Q-20260731-017)
-- [ ] Developers might choose competitors' products with larger market share over Apple's due to minority market share in global smartphone, personal computer, tablet and wearables markets. (AAPL-10K-20261103-025, AAPL-10Q-20260731-017)
+- [y] App developers could choose over Apple's platforms include Android for smartphones, tablets and wearables, Windows for personal computers and tablets, and PlayStation, Nintendo and Xbox for gaming platforms. (AAPL-10K-20261103-025, AAPL-10Q-20260731-017)
 
 **AAPL-10K-20261103-025**
 
@@ -311,10 +268,8 @@ The Company relies on the continued availability and development of compelling a
 Expected: The Mexican peso, Brazilian real, South African rand and Chinese yuan helped. The Japanese yen, Indian rupee, euro and Turkish lira hurt.  
 Outcome: answered
 
-- [ ] A weaker U.S. dollar compared to the Mexican peso and Brazilian real had a favorable impact on Coca-Cola's revenue for the quarter ended October 2, 2026. (KO-10Q-20261028-023)
-- [ ] A stronger U.S. dollar compared to the Japanese yen and euro had an unfavorable impact on Coca-Cola's revenue for the quarter ended October 2, 2026. (KO-10Q-20261028-023)
-- [ ] A weaker U.S. dollar compared to the Argentine peso, Indian rupee, Turkish lira, and Japanese yen had an unfavorable impact on Coca-Cola's revenue for the nine months ended October 2, 2026. (KO-10Q-20261028-025)
-- [ ] A weaker U.S. dollar compared to the Mexican peso, Brazilian real, South African rand, and Chinese yuan had a favorable impact on Coca-Cola's revenue for the nine months ended October 2, 2026. (KO-10Q-20261028-015)
+- [y] Coca-Cola's revenue was helped by a weaker U.S. dollar compared to the Mexican peso, Brazilian real, South African rand, and Chinese yuan. (KO-10Q-20261028-017, KO-10Q-20261028-015)
+- [n] Coca-Cola's revenue was hurt by a stronger U.S. dollar compared to the Indian rupee, Japanese yen, Turkish lira, Argentine peso, and euro. (KO-10Q-20261028-017, KO-10Q-20261028-015) **Why not:** the Argentine peso is from the nine-month passage, not the quarter asked about.
 
 **KO-10Q-20261028-015**
 
@@ -328,25 +283,19 @@ Fluctuations in foreign currency exchange rates, including the effects of our he
 Nine Months Ended October 2, 2026 versus Nine Months Ended September 26, 2025
 ```
 
-**KO-10Q-20261028-023**
+**KO-10Q-20261028-017**
 
 ```text
 COCA COLA CO quarterly report, MD&A, period ended October 2, 2026
-Fluctuations in foreign currency exchange rates, including the effects of our hedging activities, favorably impacted consolidated operating income by 3% due to a weaker U.S. dollar compared to certain foreign currencies, including the Mexican peso and Brazilian real, which had a favorable impact on our Latin America operating segment. The favorable impact of a weaker U.S. dollar compared to the currencies listed above was partially offset by the impact of a stronger U.S. dollar compared to certain
-other foreign currencies, including the Japanese yen and euro, which had an unfavorable impact on our Asia Pacific and EMEA operating segments. Refer to the heading “Liquidity, Capital Resources and Financial Position — Foreign Exchange” below.
-The EMEA operating segment reported operating income of $1,171 million and $1,097 million for the three months ended October 2, 2026 and September 26, 2025, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 6%, favorable price/mix and lower commodity costs, partially offset by increased marketing spending and higher operating expenses.
-Latin America reported operating income of $1,152 million and $897 million for the three months ended October 2, 2026 and September 26, 2025, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 8%, favorable price/mix, lower commodity costs, lower operating expenses and a favorable foreign currency exchange rate impact of 14%, partially offset by increased marketing spending.
-Operating income for North America for the three months ended October 2, 2026 and September 26, 2025 was $1,766 million and $1,681 million, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 2%, favorable price/mix and decreased marketing spending partly due to timing, partially offset by higher commodity costs, higher operating expenses and higher other operating charges.
-```
-
-**KO-10Q-20261028-025**
-
-```text
-COCA COLA CO quarterly report, MD&A, period ended October 2, 2026
-Fluctuations in foreign currency exchange rates, including the effects of our hedging activities, favorably impacted consolidated operating income by 4% due to a weaker U.S. dollar compared to certain foreign currencies, including the Mexican peso, Brazilian real and euro, which had a favorable impact on our Latin America and EMEA operating segments. The favorable impact of a weaker U.S. dollar compared to the currencies listed above was partially offset by the impact of a stronger U.S. dollar compared to certain other foreign currencies, including the Argentine peso, Japanese yen, Indian rupee and Turkish lira, which had an unfavorable impact on our Latin America, Asia Pacific, EMEA and Bottling Investments operating segments. Refer to the heading “Liquidity, Capital Resources and Financial Position — Foreign Exchange” below.
-The EMEA operating segment reported operating income of $3,739 million and $3,487 million for the nine months ended October 2, 2026 and September 26, 2025, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 4%, favorable price/mix, lower commodity costs and a favorable foreign currency exchange rate impact of 3%, partially offset by increased marketing spending and higher operating expenses.
-Latin America reported operating income of $3,367 million and $2,758 million for the nine months ended October 2, 2026 and September 26, 2025, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 6%, favorable price/mix, lower commodity costs, lower operating expenses, lower other operating charges and a favorable foreign currency exchange rate impact of 12%, partially offset by increased marketing spending.
-Operating income for North America for the nine months ended October 2, 2026 and September 26, 2025 was $5,067 million and $4,643 million, respectively. The increase in operating income was primarily driven by an increase in concentrate sales volume of 5%, favorable price/mix and lower operating expenses, partially offset by higher commodity costs, increased marketing spending and higher other operating charges.
+2Includes structural changes, if any. Refer to the heading “Structural Changes, Acquired Brands and Newly Licensed Brands” above.
+Refer to the heading “Beverage Volume” above for additional information related to changes in our unit case and concentrate sales volumes.
+Price/mix had a 1% favorable impact on our consolidated net operating revenues. Price/mix was impacted by a variety of factors and events, including, but not limited to, the following:
+•EMEA — favorable pricing initiatives, including inflationary pricing, partially offset by unfavorable mix;
+•Latin America — favorable pricing initiatives, including inflationary pricing, and favorable mix;
+•North America — favorable pricing initiatives, partially offset by unfavorable mix;
+•Asia Pacific — unfavorable mix, including affordability initiatives; and
+•Bottling Investments — favorable pricing initiatives, partially offset by unfavorable mix.
+Fluctuations in foreign currency exchange rates, including the effects of our hedging activities, favorably impacted our consolidated net operating revenues by 2%. Net operating revenues were favorably impacted by a weaker U.S. dollar compared to certain foreign currencies, including the Mexican peso, Brazilian real, South African rand and euro, which had a favorable impact on our Latin America, EMEA and Bottling Investments operating segments. The favorable impact of a weaker U.S. dollar compared to the currencies listed above was partially offset by the impact of a stronger U.S. dollar compared to certain other foreign currencies, including the Indian rupee, Japanese yen, Turkish lira and Argentine peso, which had an unfavorable impact on our Asia Pacific, EMEA, Latin America and Bottling Investments operating segments. Refer to the heading “Liquidity, Capital Resources and Financial Position — Foreign Exchange” below.
 ```
 
 ## cat-fcf: What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?

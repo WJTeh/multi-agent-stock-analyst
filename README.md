@@ -73,7 +73,7 @@ retrieved. That proves the source exists, not that it supports the claim.
 ## Filing search test
 
 30 questions on the 10 demo stocks, 5 of which the filings cannot answer, and 10 fresh questions
-(2 unanswerable) that were held back until every setting was chosen. Run them with
+(2 unanswerable) that were held back until every search setting was chosen. Run them with
 `uv run python -m evals.rag` and `uv run python -m evals.rag --questions rag_questions_3`.
 
 | In the 5 passages kept | Vector | Hybrid | Hybrid + reranking |
@@ -83,22 +83,36 @@ retrieved. That proves the source exists, not that it supports the claim.
 | Passage that states the answer, fresh (8) | 5 of 8 | 5 of 8 | 7 of 8 |
 | Median seconds per search | 0.07 | 0.13 | 1.1 |
 
-| Answers from `qwen3.5:9b`, hybrid + reranking | Original | Fresh |
+The answers were then made shorter: at most 3 claims, with the direct answer first. A claim is also
+rejected if a number in it is not in a passage it cites. A third set of 10 questions
+(`rag_questions_4`), written before that change, compares both versions.
+
+| Answers from `qwen3.5:9b`, hybrid + reranking | Up to 4 claims | Up to 3, direct answer first |
 |---|---|---|
-| Answered | 24 of 25 | 7 of 8 |
-| Main point correct (first reading, not yet confirmed) | 21 of 25 | 5 of 8 |
-| Declined when unanswerable (target 4 of 5) | 5 of 5 | 2 of 2 |
-| Median seconds per answer | 12 | 14 |
+| Main point correct, original (25) | 21 | 20 |
+| Main point correct, first fresh set (8) | 5 | 6 |
+| Main point correct, new fresh set (8) | 7 | 7 |
+| Declined when unanswerable (9; target 80%) | 9 | 9 |
+| Claims written | 153 | 75 |
+| Claims with a clear mistake | about 8 (5%) | 9 (12%) |
+| Median seconds per answer, by set | 12 to 14 | 7 to 9 |
+
+Main points and mistakes are a first reading by Claude, not yet confirmed by hand.
 
 - The section target is easy: five random passages would include a correct section 83% of the time.
 - Every passage starts with a line naming the company, document, section and period. Without it,
   the setup in use found a passage that states the answer for 72% of the original questions.
 - The original questions were used to choose the settings, so the fresh ones are the fairer test.
   With only 8 of them, one question is 12 points.
-- Both wrongly declined questions lacked a passage stating the answer. The search missed it.
+- The two wrongly declined questions lacked a passage stating the answer. The search missed it.
+- Shorter answers are faster and quicker to check, but not more accurate. What went were mostly
+  correct extra claims, so the mistakes are a larger share of what is left.
+- The number check rejected nothing in the last run. On the earlier claims it caught two numbers
+  the model had calculated, one of them wrong. It cannot catch a real number used wrongly.
 - Answers can contain wrong details. One gave Alphabet's free cash flow of -$5,855 million as
-  positive. Figures in the final report therefore come from code, not from these answers.
-- Whether the cited passages support each claim still has to be checked by hand (target 90%).
+  positive, and one turned a $37 million gain into a loss. Figures in the final report therefore come from code, not from these answers.
+- The cited passages support 66 of 75 claims (88%; target 90%). Claude marked these; the project
+  owner has not confirmed them yet.
 
 ## Model test
 

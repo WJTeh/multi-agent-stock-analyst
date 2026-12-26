@@ -21,13 +21,13 @@
         "questions": 8,
         "section_found": 1.0,
         "evidence_found": 0.625,
-        "median_seconds": 0.08499999999999999,
+        "median_seconds": 0.09,
         "passed": true
       },
       "cases": [
         {
           "id": "xom-patents",
-          "seconds": 0.14,
+          "seconds": 0.18,
           "retrieved": [
             "XOM-10K-20260218-002",
             "XOM-8K-20260731-008",
@@ -53,7 +53,7 @@
         },
         {
           "id": "jnj-earnings",
-          "seconds": 0.08,
+          "seconds": 0.1,
           "retrieved": [
             "JNJ-8K-20260414-016",
             "JNJ-8K-20260121-023",
@@ -79,7 +79,7 @@
         },
         {
           "id": "amzn-key-person",
-          "seconds": 0.11,
+          "seconds": 0.09,
           "retrieved": [
             "AMZN-10K-20260206-005",
             "AMZN-10K-20260206-024",
@@ -105,7 +105,7 @@
         },
         {
           "id": "ko-currencies",
-          "seconds": 0.07,
+          "seconds": 0.08,
           "retrieved": [
             "KO-10Q-20261028-029",
             "KO-10Q-20261028-018",
@@ -155,7 +155,7 @@
         },
         {
           "id": "nvda-other-income",
-          "seconds": 0.15,
+          "seconds": 0.14,
           "retrieved": [
             "NVDA-8K-20260826-001",
             "NVDA-8K-20260520-015",
@@ -233,7 +233,7 @@
         },
         {
           "id": "cat-fcf",
-          "seconds": 0.15,
+          "seconds": 0.16,
           "retrieved": [
             "CAT-10Q-20261104-044",
             "CAT-10Q-20261104-039",
@@ -251,13 +251,13 @@
         "questions": 8,
         "section_found": 1.0,
         "evidence_found": 0.875,
-        "median_seconds": 1.0550000000000002,
+        "median_seconds": 1.08,
         "passed": true
       },
       "cases": [
         {
           "id": "xom-patents",
-          "seconds": 1.04,
+          "seconds": 1.07,
           "retrieved": [
             "XOM-10K-20260218-002",
             "XOM-10Q-20260803-003",
@@ -270,7 +270,7 @@
         },
         {
           "id": "nvda-other-income",
-          "seconds": 1.08,
+          "seconds": 1.09,
           "retrieved": [
             "NVDA-10Q-20260520-012",
             "NVDA-10Q-20260520-013",
@@ -296,7 +296,7 @@
         },
         {
           "id": "msft-devices",
-          "seconds": 1.07,
+          "seconds": 1.15,
           "retrieved": [
             "MSFT-10Q-20261028-008",
             "MSFT-10Q-20261028-009",
@@ -322,7 +322,7 @@
         },
         {
           "id": "aapl-developers",
-          "seconds": 0.88,
+          "seconds": 0.92,
           "retrieved": [
             "AAPL-10K-20261103-025",
             "AAPL-10Q-20260731-017",
@@ -335,7 +335,7 @@
         },
         {
           "id": "ko-currencies",
-          "seconds": 1.1,
+          "seconds": 1.14,
           "retrieved": [
             "KO-10Q-20261028-023",
             "KO-10Q-20261028-025",
@@ -348,7 +348,7 @@
         },
         {
           "id": "cat-fcf",
-          "seconds": 1.16,
+          "seconds": 1.17,
           "retrieved": [
             "CAT-10Q-20261104-039",
             "CAT-10Q-20261104-044",
@@ -376,9 +376,9 @@
       "evidence_cited": 7,
       "evidence_retrieved": 7,
       "all_evidence_dropped_by_grader": 0,
-      "claims": 25,
+      "claims": 11,
       "rejected_claims": 0,
-      "median_seconds": 13.71,
+      "median_seconds": 6.67,
       "passed_declining": true
     },
     "cases": [
@@ -387,7 +387,7 @@
         "answerable": true,
         "question": "How many active patents did ExxonMobil hold at the end of 2025?",
         "outcome": "answered",
-        "seconds": 15.95,
+        "seconds": 6.03,
         "expected": "Over 8 thousand worldwide.",
         "searches": [
           "How many active patents did ExxonMobil hold at the end of 2025?"
@@ -412,7 +412,7 @@
         "answerable": true,
         "question": "Why did NVIDIA's other income jump in the quarter ended April 26, 2026?",
         "outcome": "answered",
-        "seconds": 15.81,
+        "seconds": 10.15,
         "expected": "Mainly unrealized gains on investments, of $13.4 billion on publicly-held and $2.6 billion on non-marketable equity securities.",
         "searches": [
           "Why did NVIDIA's other income jump in the quarter ended April 26, 2026?"
@@ -424,26 +424,14 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Total other income, net increased by $16,095 million in the three months ended April 26, 2026 compared to the same period in the previous year.",
+            "text": "NVIDIA's other income jumped to $16,367 million in the quarter ended April 26, 2026.",
             "chunk_ids": [
-              "NVDA-10Q-20260520-012"
+              "NVDA-10Q-20260520-012",
+              "NVDA-8K-20260520-014"
             ]
           },
           {
-            "text": "The change was primarily driven by unrealized gains on investments in publicly-held equity securities of $13.4 billion and non-marketable equity securities of $2.6 billion.",
-            "chunk_ids": [
-              "NVDA-10Q-20260520-012"
-            ]
-          },
-          {
-            "text": "GAAP total other income, net was $16,367 million for the three months ended April 26, 2026.",
-            "chunk_ids": [
-              "NVDA-8K-20260520-014",
-              "NVDA-8K-20260520-025"
-            ]
-          },
-          {
-            "text": "Total other income, net primarily consists of realized or unrealized gains and losses from investments in non-marketable securities and publicly-held equity securities.",
+            "text": "The increase was primarily driven by unrealized gains on investments in publicly-held equity securities of $13.4 billion and non-marketable equity securities of $2.6 billion.",
             "chunk_ids": [
               "NVDA-10Q-20260520-012"
             ]
@@ -456,7 +444,7 @@
         "answerable": true,
         "question": "Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?",
         "outcome": "answered",
-        "seconds": 14.77,
+        "seconds": 14.82,
         "expected": "The first quarter of 2025 included about $7.0 billion from reversing a talc reserve. Earnings before tax were $6.0 billion, compared with $13.6 billion.",
         "searches": [
           "Why were Johnson & Johnson's earnings before tax so much lower in the first quarter of 2026 than a year earlier?"
@@ -469,25 +457,21 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "The decrease in MedTech segment income before tax as a percent of sales in the fiscal first quarter of 2026 was primarily driven by tariffs included in Cost of products sold.",
+            "text": "Johnson & Johnson's earnings before tax were significantly lower in the first quarter of 2026 compared to a year earlier primarily due to charges related to talc matters and the reversal of a talc reserve in the prior year.",
             "chunk_ids": [
-              "JNJ-10Q-20260422-014"
-            ]
-          },
-          {
-            "text": "The decrease in Innovative Medicine segment income before tax as a percent of sales in the fiscal first quarter of 2026 was primarily driven by unfavorable product mix in Cost of products sold, primarily driven by the decline of STELARA sales.",
-            "chunk_ids": [
-              "JNJ-10Q-20260422-013"
-            ]
-          },
-          {
-            "text": "The fiscal first quarter of 2026 includes charges of $0.3 billion related to talc matters, which contributed to the decrease in Other (income) expense, net compared to the prior year.",
-            "chunk_ids": [
+              "JNJ-10Q-20260422-013",
               "JNJ-10Q-20260422-012"
             ]
           },
           {
-            "text": "The fiscal first quarter of 2026 includes $55 million in pre-tax restructuring expense related to the Surgery franchise within the MedTech segment.",
+            "text": "The fiscal first quarter of 2026 included charges of $0.3 billion related to talc matters, while the fiscal first quarter of 2025 included approximately $7.0 billion related to the talc reserve reversal.",
+            "chunk_ids": [
+              "JNJ-10Q-20260422-013",
+              "JNJ-10Q-20260422-012"
+            ]
+          },
+          {
+            "text": "Other factors contributing to the decrease in income before tax as a percent of sales for the MedTech segment included tariffs, gains on certain divestitures recorded in 2025, and orthopaedics separation related costs.",
             "chunk_ids": [
               "JNJ-10Q-20260422-014"
             ]
@@ -500,7 +484,7 @@
         "answerable": true,
         "question": "How did revenue in Microsoft's Devices and Consumer segment change in the quarter ended September 30, 2026?",
         "outcome": "answered",
-        "seconds": 11.27,
+        "seconds": 6.52,
         "expected": "It fell 3%, or $517 million, from $16,001 million to $15,484 million.",
         "searches": [
           "How did revenue in Microsoft's Devices and Consumer segment change in the quarter ended September 30, 2026?"
@@ -512,25 +496,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Microsoft's Devices and Consumer segment revenue was $15,484 million in the three months ended September 30, 2026.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "This revenue represents a decrease of 3% compared to the three months ended September 30, 2025.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "The revenue for the same segment in the prior year period (three months ended September 30, 2025) was $16,001 million.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "The reported change is a decline of 3% relative to the previous year's quarter.",
+            "text": "Revenue in Microsoft's Devices and Consumer segment decreased by 3% to $15,484 million in the quarter ended September 30, 2026 compared to the same period in 2025.",
             "chunk_ids": [
               "MSFT-10Q-20261028-009"
             ]
@@ -543,7 +509,7 @@
         "answerable": true,
         "question": "Is Amazon insured against the death of its top executives?",
         "outcome": "answered",
-        "seconds": 16.15,
+        "seconds": 7.9,
         "expected": "No. It does not have \"key person\" life insurance policies.",
         "searches": [
           "Is Amazon insured against the death of its top executives?"
@@ -563,30 +529,6 @@
               "AMZN-10Q-20260731-041",
               "AMZN-10Q-20260430-037"
             ]
-          },
-          {
-            "text": "The company depends on its senior management and other key personnel, including its President and CEO.",
-            "chunk_ids": [
-              "AMZN-10K-20260206-024",
-              "AMZN-10Q-20260731-041",
-              "AMZN-10Q-20260430-037"
-            ]
-          },
-          {
-            "text": "The loss of any executive officers or other key employees could harm the business.",
-            "chunk_ids": [
-              "AMZN-10K-20260206-024",
-              "AMZN-10Q-20260731-041",
-              "AMZN-10Q-20260430-037"
-            ]
-          },
-          {
-            "text": "This statement appears in the Risk Factors section of filings covering periods ended December 31, 2025, March 31, 2026, and June 30, 2026.",
-            "chunk_ids": [
-              "AMZN-10K-20260206-024",
-              "AMZN-10Q-20260731-041",
-              "AMZN-10Q-20260430-037"
-            ]
           }
         ],
         "rejected": []
@@ -596,7 +538,7 @@
         "answerable": true,
         "question": "Which rival platforms could app developers choose over Apple's?",
         "outcome": "answered",
-        "seconds": 12.84,
+        "seconds": 6.82,
         "expected": "Android, Windows, PlayStation, Nintendo and Xbox.",
         "searches": [
           "Which rival platforms could app developers choose over Apple's?"
@@ -609,28 +551,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Developers could choose Android for smartphones, tablets and wearables as a rival platform.",
-            "chunk_ids": [
-              "AAPL-10K-20261103-025",
-              "AAPL-10Q-20260731-017"
-            ]
-          },
-          {
-            "text": "Developers could choose Windows for personal computers and tablets as a rival platform.",
-            "chunk_ids": [
-              "AAPL-10K-20261103-025",
-              "AAPL-10Q-20260731-017"
-            ]
-          },
-          {
-            "text": "Developers could choose PlayStation, Nintendo and Xbox for gaming platforms as rival platforms.",
-            "chunk_ids": [
-              "AAPL-10K-20261103-025",
-              "AAPL-10Q-20260731-017"
-            ]
-          },
-          {
-            "text": "Developers might choose competitors' products with larger market share over Apple's due to minority market share in global smartphone, personal computer, tablet and wearables markets.",
+            "text": "App developers could choose over Apple's platforms include Android for smartphones, tablets and wearables, Windows for personal computers and tablets, and PlayStation, Nintendo and Xbox for gaming platforms.",
             "chunk_ids": [
               "AAPL-10K-20261103-025",
               "AAPL-10Q-20260731-017"
@@ -644,7 +565,7 @@
         "answerable": true,
         "question": "Which currencies helped and which hurt Coca-Cola's revenue in the quarter ended October 2, 2026?",
         "outcome": "answered",
-        "seconds": 14.58,
+        "seconds": 10.95,
         "expected": "The Mexican peso, Brazilian real, South African rand and Chinese yuan helped. The Japanese yen, Indian rupee, euro and Turkish lira hurt.",
         "searches": [
           "Which currencies helped and which hurt Coca-Cola's revenue in the quarter ended October 2, 2026?"
@@ -656,26 +577,16 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "A weaker U.S. dollar compared to the Mexican peso and Brazilian real had a favorable impact on Coca-Cola's revenue for the quarter ended October 2, 2026.",
+            "text": "Coca-Cola's revenue was helped by a weaker U.S. dollar compared to the Mexican peso, Brazilian real, South African rand, and Chinese yuan.",
             "chunk_ids": [
-              "KO-10Q-20261028-023"
+              "KO-10Q-20261028-017",
+              "KO-10Q-20261028-015"
             ]
           },
           {
-            "text": "A stronger U.S. dollar compared to the Japanese yen and euro had an unfavorable impact on Coca-Cola's revenue for the quarter ended October 2, 2026.",
+            "text": "Coca-Cola's revenue was hurt by a stronger U.S. dollar compared to the Indian rupee, Japanese yen, Turkish lira, Argentine peso, and euro.",
             "chunk_ids": [
-              "KO-10Q-20261028-023"
-            ]
-          },
-          {
-            "text": "A weaker U.S. dollar compared to the Argentine peso, Indian rupee, Turkish lira, and Japanese yen had an unfavorable impact on Coca-Cola's revenue for the nine months ended October 2, 2026.",
-            "chunk_ids": [
-              "KO-10Q-20261028-025"
-            ]
-          },
-          {
-            "text": "A weaker U.S. dollar compared to the Mexican peso, Brazilian real, South African rand, and Chinese yuan had a favorable impact on Coca-Cola's revenue for the nine months ended October 2, 2026.",
-            "chunk_ids": [
+              "KO-10Q-20261028-017",
               "KO-10Q-20261028-015"
             ]
           }
@@ -687,7 +598,7 @@
         "answerable": true,
         "question": "What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?",
         "outcome": "declined",
-        "seconds": 4.53,
+        "seconds": 4.51,
         "expected": "$9,525 million, compared with $5,801 million.",
         "searches": [
           "What was Caterpillar's MP&E free cash flow in the first nine months of 2026, compared with a year earlier?"
@@ -703,7 +614,7 @@
         "answerable": false,
         "question": "How many excavators did Caterpillar sell in China in 2025?",
         "outcome": "declined",
-        "seconds": 4.04,
+        "seconds": 4.07,
         "expected": "Not stated. The filings describe the outlook for the excavator industry in China, not Caterpillar's sales in units.",
         "searches": [
           "How many excavators did Caterpillar sell in China in 2025?"
@@ -719,7 +630,7 @@
         "answerable": false,
         "question": "How many people pay for Google One?",
         "outcome": "declined",
-        "seconds": 3.7,
+        "seconds": 3.72,
         "expected": "Not stated. The filings only give a total for all consumer services, 350 million paid subscriptions, not one for Google One.",
         "searches": [
           "How many people pay for Google One?"

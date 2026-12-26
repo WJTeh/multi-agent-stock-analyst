@@ -27,7 +27,7 @@
       "cases": [
         {
           "id": "aapl-tax",
-          "seconds": 0.25,
+          "seconds": 0.18,
           "retrieved": [
             "AAPL-10Q-20260731-010",
             "AAPL-10Q-20260731-011",
@@ -40,7 +40,7 @@
         },
         {
           "id": "aapl-rnd",
-          "seconds": 0.07,
+          "seconds": 0.08,
           "retrieved": [
             "AAPL-10Q-20260731-010",
             "AAPL-10K-20261103-061",
@@ -53,7 +53,7 @@
         },
         {
           "id": "aapl-compute",
-          "seconds": 0.07,
+          "seconds": 0.08,
           "retrieved": [
             "AAPL-10K-20261103-021",
             "AAPL-10K-20261103-006",
@@ -66,7 +66,7 @@
         },
         {
           "id": "msft-cloud",
-          "seconds": 0.09,
+          "seconds": 0.08,
           "retrieved": [
             "MSFT-8K-20260729-003",
             "MSFT-10Q-20260429-008",
@@ -79,7 +79,7 @@
         },
         {
           "id": "msft-openai",
-          "seconds": 0.08,
+          "seconds": 0.09,
           "retrieved": [
             "MSFT-8K-20261028-002",
             "MSFT-8K-20260729-002",
@@ -105,7 +105,7 @@
         },
         {
           "id": "nvda-foundry",
-          "seconds": 0.08,
+          "seconds": 0.07,
           "retrieved": [
             "NVDA-10K-20260225-015",
             "NVDA-8K-20261117-005",
@@ -118,7 +118,7 @@
         },
         {
           "id": "nvda-supply",
-          "seconds": 0.08,
+          "seconds": 0.07,
           "retrieved": [
             "NVDA-8K-20261117-024",
             "NVDA-8K-20260826-023",
@@ -209,7 +209,7 @@
         },
         {
           "id": "wmt-health",
-          "seconds": 0.08,
+          "seconds": 0.07,
           "retrieved": [
             "WMT-10Q-20261130-004",
             "WMT-10Q-20261130-024",
@@ -222,7 +222,7 @@
         },
         {
           "id": "wmt-international",
-          "seconds": 0.07,
+          "seconds": 0.08,
           "retrieved": [
             "WMT-10Q-20261130-020",
             "WMT-10Q-20261130-013",
@@ -235,7 +235,7 @@
         },
         {
           "id": "ko-irs",
-          "seconds": 0.07,
+          "seconds": 0.08,
           "retrieved": [
             "KO-10Q-20261028-039",
             "KO-10K-20260220-124",
@@ -248,7 +248,7 @@
         },
         {
           "id": "ko-juice",
-          "seconds": 0.08,
+          "seconds": 0.09,
           "retrieved": [
             "KO-10K-20260220-019",
             "KO-10K-20260220-009",
@@ -313,7 +313,7 @@
         },
         {
           "id": "cat-rating",
-          "seconds": 0.08,
+          "seconds": 0.07,
           "retrieved": [
             "CAT-10Q-20260506-029",
             "CAT-10Q-20261104-042",
@@ -363,7 +363,7 @@
       "cases": [
         {
           "id": "aapl-tax",
-          "seconds": 0.1,
+          "seconds": 0.09,
           "retrieved": [
             "AAPL-10Q-20260731-010",
             "AAPL-10Q-20260501-010",
@@ -402,7 +402,7 @@
         },
         {
           "id": "msft-cloud",
-          "seconds": 0.14,
+          "seconds": 0.13,
           "retrieved": [
             "MSFT-8K-20260729-003",
             "MSFT-8K-20260128-003",
@@ -415,7 +415,7 @@
         },
         {
           "id": "msft-openai",
-          "seconds": 0.13,
+          "seconds": 0.14,
           "retrieved": [
             "MSFT-8K-20260729-005",
             "MSFT-10K-20260729-071",
@@ -428,7 +428,7 @@
         },
         {
           "id": "msft-azure",
-          "seconds": 0.14,
+          "seconds": 0.13,
           "retrieved": [
             "MSFT-10Q-20261028-008",
             "MSFT-8K-20260729-001",
@@ -441,7 +441,7 @@
         },
         {
           "id": "nvda-foundry",
-          "seconds": 0.14,
+          "seconds": 0.15,
           "retrieved": [
             "NVDA-10K-20260225-015",
             "NVDA-10K-20260225-007",
@@ -454,7 +454,7 @@
         },
         {
           "id": "nvda-supply",
-          "seconds": 0.13,
+          "seconds": 0.14,
           "retrieved": [
             "NVDA-8K-20261117-024",
             "NVDA-8K-20260826-023",
@@ -493,7 +493,7 @@
         },
         {
           "id": "googl-fcf",
-          "seconds": 0.12,
+          "seconds": 0.11,
           "retrieved": [
             "GOOGL-8K-20261028-016",
             "GOOGL-8K-20260429-013",
@@ -545,7 +545,7 @@
         },
         {
           "id": "wmt-health",
-          "seconds": 0.17,
+          "seconds": 0.15,
           "retrieved": [
             "WMT-10Q-20261130-004",
             "WMT-10Q-20261130-018",
@@ -558,7 +558,7 @@
         },
         {
           "id": "wmt-international",
-          "seconds": 0.16,
+          "seconds": 0.15,
           "retrieved": [
             "WMT-10Q-20261130-006",
             "WMT-10Q-20261130-015",
@@ -571,7 +571,7 @@
         },
         {
           "id": "ko-irs",
-          "seconds": 0.16,
+          "seconds": 0.15,
           "retrieved": [
             "KO-10Q-20261028-039",
             "KO-10K-20260220-124",
@@ -584,7 +584,7 @@
         },
         {
           "id": "ko-juice",
-          "seconds": 0.16,
+          "seconds": 0.15,
           "retrieved": [
             "KO-10K-20260220-019",
             "KO-10Q-20261028-010",
@@ -623,7 +623,7 @@
         },
         {
           "id": "jnj-areas",
-          "seconds": 0.12,
+          "seconds": 0.15,
           "retrieved": [
             "JNJ-10K-20260211-044",
             "JNJ-10K-20260211-001",
@@ -636,7 +636,7 @@
         },
         {
           "id": "cat-power",
-          "seconds": 0.16,
+          "seconds": 0.17,
           "retrieved": [
             "CAT-10Q-20261104-004",
             "CAT-10Q-20260506-003",
@@ -693,13 +693,13 @@
         "questions": 25,
         "section_found": 1.0,
         "evidence_found": 0.88,
-        "median_seconds": 1.06,
+        "median_seconds": 1.08,
         "passed": true
       },
       "cases": [
         {
           "id": "aapl-tax",
-          "seconds": 1.04,
+          "seconds": 1.06,
           "retrieved": [
             "AAPL-10Q-20260731-011",
             "AAPL-10Q-20260501-011",
@@ -712,7 +712,7 @@
         },
         {
           "id": "aapl-rnd",
-          "seconds": 1.14,
+          "seconds": 1.1,
           "retrieved": [
             "AAPL-10Q-20260731-010",
             "AAPL-10Q-20260501-010",
@@ -725,7 +725,7 @@
         },
         {
           "id": "aapl-compute",
-          "seconds": 1.03,
+          "seconds": 1.08,
           "retrieved": [
             "AAPL-10K-20261103-006",
             "AAPL-10K-20261103-021",
@@ -738,7 +738,7 @@
         },
         {
           "id": "msft-cloud",
-          "seconds": 1.07,
+          "seconds": 1.15,
           "retrieved": [
             "MSFT-8K-20260128-003",
             "MSFT-8K-20260429-003",
@@ -751,7 +751,7 @@
         },
         {
           "id": "msft-openai",
-          "seconds": 1.09,
+          "seconds": 1.23,
           "retrieved": [
             "MSFT-8K-20261028-004",
             "MSFT-8K-20260729-005",
@@ -764,7 +764,7 @@
         },
         {
           "id": "msft-azure",
-          "seconds": 1.07,
+          "seconds": 1.11,
           "retrieved": [
             "MSFT-10Q-20261028-008",
             "MSFT-8K-20260729-001",
@@ -777,7 +777,7 @@
         },
         {
           "id": "nvda-foundry",
-          "seconds": 1.0,
+          "seconds": 1.02,
           "retrieved": [
             "NVDA-10K-20260225-015",
             "NVDA-10Q-20261209-066",
@@ -790,7 +790,7 @@
         },
         {
           "id": "nvda-supply",
-          "seconds": 1.11,
+          "seconds": 1.19,
           "retrieved": [
             "NVDA-8K-20261117-024",
             "NVDA-10Q-20261209-021",
@@ -803,7 +803,7 @@
         },
         {
           "id": "nvda-margin",
-          "seconds": 0.92,
+          "seconds": 0.98,
           "retrieved": [
             "NVDA-10K-20260225-092",
             "NVDA-10Q-20261209-021",
@@ -816,7 +816,7 @@
         },
         {
           "id": "googl-other-income",
-          "seconds": 1.02,
+          "seconds": 0.99,
           "retrieved": [
             "GOOGL-8K-20260722-001",
             "GOOGL-10Q-20260723-009",
@@ -842,7 +842,7 @@
         },
         {
           "id": "googl-trademark",
-          "seconds": 1.02,
+          "seconds": 1.05,
           "retrieved": [
             "GOOGL-10K-20260205-020",
             "GOOGL-10K-20260205-021",
@@ -855,7 +855,7 @@
         },
         {
           "id": "amzn-inventory",
-          "seconds": 1.11,
+          "seconds": 1.1,
           "retrieved": [
             "AMZN-10Q-20261030-002",
             "AMZN-10Q-20261030-013",
@@ -868,7 +868,7 @@
         },
         {
           "id": "amzn-employees",
-          "seconds": 0.97,
+          "seconds": 0.98,
           "retrieved": [
             "AMZN-10K-20260206-005",
             "AMZN-8K-20261029-002",
@@ -881,7 +881,7 @@
         },
         {
           "id": "wmt-health",
-          "seconds": 1.04,
+          "seconds": 1.08,
           "retrieved": [
             "WMT-10Q-20261130-018",
             "WMT-10Q-20261130-004",
@@ -894,7 +894,7 @@
         },
         {
           "id": "wmt-international",
-          "seconds": 1.06,
+          "seconds": 1.04,
           "retrieved": [
             "WMT-10Q-20261130-020",
             "WMT-10Q-20261130-019",
@@ -907,7 +907,7 @@
         },
         {
           "id": "ko-irs",
-          "seconds": 1.12,
+          "seconds": 1.08,
           "retrieved": [
             "KO-10Q-20260729-039",
             "KO-10K-20260220-124",
@@ -920,7 +920,7 @@
         },
         {
           "id": "ko-juice",
-          "seconds": 1.07,
+          "seconds": 1.05,
           "retrieved": [
             "KO-10K-20260220-019",
             "KO-10K-20260220-017",
@@ -933,7 +933,7 @@
         },
         {
           "id": "ko-sga",
-          "seconds": 1.08,
+          "seconds": 1.17,
           "retrieved": [
             "KO-10Q-20261028-019",
             "KO-10Q-20260430-014",
@@ -946,7 +946,7 @@
         },
         {
           "id": "jnj-costs",
-          "seconds": 1.04,
+          "seconds": 1.06,
           "retrieved": [
             "JNJ-10Q-20260723-019",
             "JNJ-10Q-20260723-026",
@@ -959,7 +959,7 @@
         },
         {
           "id": "jnj-areas",
-          "seconds": 1.12,
+          "seconds": 1.15,
           "retrieved": [
             "JNJ-10K-20260211-002",
             "JNJ-10K-20260211-044",
@@ -985,7 +985,7 @@
         },
         {
           "id": "cat-rating",
-          "seconds": 1.09,
+          "seconds": 1.14,
           "retrieved": [
             "CAT-10Q-20261104-042",
             "CAT-10Q-20260506-029",
@@ -998,7 +998,7 @@
         },
         {
           "id": "xom-new-business",
-          "seconds": 1.05,
+          "seconds": 1.09,
           "retrieved": [
             "XOM-10K-20260218-004",
             "XOM-10K-20260218-001",
@@ -1011,7 +1011,7 @@
         },
         {
           "id": "xom-fcf",
-          "seconds": 1.02,
+          "seconds": 1.07,
           "retrieved": [
             "XOM-8K-20260731-002",
             "XOM-8K-20260130-002",
@@ -1039,9 +1039,9 @@
       "evidence_cited": 21,
       "evidence_retrieved": 22,
       "all_evidence_dropped_by_grader": 1,
-      "claims": 96,
+      "claims": 51,
       "rejected_claims": 0,
-      "median_seconds": 12.49,
+      "median_seconds": 9.045,
       "passed_declining": true
     },
     "cases": [
@@ -1050,7 +1050,7 @@
         "answerable": true,
         "question": "Why was Apple's effective tax rate higher in the third quarter of 2026 than a year earlier?",
         "outcome": "answered",
-        "seconds": 15.0,
+        "seconds": 8.9,
         "expected": "Mainly a higher effective tax rate on foreign earnings.",
         "searches": [
           "Why was Apple's effective tax rate higher in the third quarter of 2026 than a year earlier?"
@@ -1068,21 +1068,9 @@
             ]
           },
           {
-            "text": "The higher effective tax rate in the third quarter of 2026 was partially offset by the impact of changes in unrecognized tax benefits and tax benefits from share-based compensation.",
+            "text": "This increase was partially offset by the impact of changes in unrecognized tax benefits and tax benefits from share-based compensation.",
             "chunk_ids": [
               "AAPL-10Q-20260731-011"
-            ]
-          },
-          {
-            "text": "The Company's effective tax rate for the first nine months of 2026 was higher compared to the same period in 2025 primarily due to a higher effective tax rate on foreign earnings, including the impact of changes in unrecognized tax benefits.",
-            "chunk_ids": [
-              "AAPL-10Q-20260731-011"
-            ]
-          },
-          {
-            "text": "The higher effective tax rate for the first six months of 2026 was also driven by the impact of foreign currency loss regulations issued by the U.S. Department of the Treasury in December 2024 and the tax impact from foreign currency revaluations in the first quarter of 2025 related to the State Aid Decision.",
-            "chunk_ids": [
-              "AAPL-10Q-20260501-011"
             ]
           }
         ],
@@ -1093,7 +1081,7 @@
         "answerable": true,
         "question": "How much did Apple spend on research and development in fiscal 2026, and why did it rise?",
         "outcome": "answered",
-        "seconds": 12.88,
+        "seconds": 9.19,
         "expected": "$45,765 million, up 32% from $34,550 million, mainly from infrastructure costs, including AI, and headcount.",
         "searches": [
           "How much did Apple spend on research and development in fiscal 2026, and why did it rise?"
@@ -1111,20 +1099,9 @@
             ]
           },
           {
-            "text": "R&D expense increased during 2026 compared to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
+            "text": "The increase was primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
             "chunk_ids": [
-              "AAPL-10K-20261103-061"
-            ]
-          },
-          {
-            "text": "R&D expense increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
-            "chunk_ids": [
-              "AAPL-10Q-20260731-010"
-            ]
-          },
-          {
-            "text": "R&D expense increased during 2026 compared to 2025 by $11,215 million (calculated from the provided table values).",
-            "chunk_ids": [
+              "AAPL-10Q-20260731-010",
               "AAPL-10K-20261103-061"
             ]
           }
@@ -1136,7 +1113,7 @@
         "answerable": true,
         "question": "What could happen to Apple if it cannot get enough cloud computing power?",
         "outcome": "answered",
-        "seconds": 15.79,
+        "seconds": 14.28,
         "expected": "Limited product and service functionality, delayed features, or significantly higher costs, which could hurt results.",
         "searches": [
           "What could happen to Apple if it cannot get enough cloud computing power?"
@@ -1150,7 +1127,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "If Apple cannot secure sufficient cloud compute capacity, it may be unable to meet customer demand.",
+            "text": "If Apple cannot obtain adequate compute capacity in a timely manner or at commercially reasonable rates, this can limit the functionality and availability of its products and services.",
             "chunk_ids": [
               "AAPL-10K-20261103-006",
               "AAPL-10K-20261103-021",
@@ -1158,7 +1135,7 @@
             ]
           },
           {
-            "text": "Inability to obtain adequate compute capacity could limit the functionality and availability of Apple's products and services.",
+            "text": "If Apple cannot obtain adequate compute capacity in a timely manner or at commercially reasonable rates, this can delay the deployment of new features or offerings.",
             "chunk_ids": [
               "AAPL-10K-20261103-006",
               "AAPL-10K-20261103-021",
@@ -1166,15 +1143,7 @@
             ]
           },
           {
-            "text": "Failure to secure sufficient cloud capacity could delay the deployment of new features or offerings.",
-            "chunk_ids": [
-              "AAPL-10K-20261103-006",
-              "AAPL-10K-20261103-021",
-              "AAPL-10Q-20260731-016"
-            ]
-          },
-          {
-            "text": "If Apple cannot get enough cloud computing power, it could incur significantly higher costs to operate its business.",
+            "text": "If Apple cannot obtain adequate compute capacity in a timely manner or at commercially reasonable rates, this can cause the Company to incur significantly higher costs to operate its business.",
             "chunk_ids": [
               "AAPL-10K-20261103-006",
               "AAPL-10K-20261103-021",
@@ -1189,7 +1158,7 @@
         "answerable": true,
         "question": "How much did Intelligent Cloud revenue grow in fiscal year 2026?",
         "outcome": "answered",
-        "seconds": 11.3,
+        "seconds": 10.65,
         "expected": "It grew 30%, or $31.5 billion, to $137,791 million.",
         "searches": [
           "How much did Intelligent Cloud revenue grow in fiscal year 2026?"
@@ -1203,27 +1172,22 @@
         "evidence_cited": false,
         "claims": [
           {
-            "text": "Intelligent Cloud revenue was $32.9 billion in the second quarter of fiscal year 2026.",
+            "text": "Intelligent Cloud revenue grew by 29% in fiscal year 2026.",
             "chunk_ids": [
               "MSFT-8K-20260128-003"
             ]
           },
           {
-            "text": "Intelligent Cloud revenue increased by 29% compared to the previous period in fiscal year 2026.",
+            "text": "The growth was compared to the previous period, with revenue increasing from $32.9 billion in the first quarter to $34.7 billion in the second quarter of fiscal year 2026.",
+            "chunk_ids": [
+              "MSFT-8K-20260128-003",
+              "MSFT-8K-20260429-003"
+            ]
+          },
+          {
+            "text": "Azure and other cloud services revenue increased 39% in the first quarter of fiscal year 2026.",
             "chunk_ids": [
               "MSFT-8K-20260128-003"
-            ]
-          },
-          {
-            "text": "Intelligent Cloud revenue was $34.7 billion in the third quarter of fiscal year 2026.",
-            "chunk_ids": [
-              "MSFT-8K-20260429-003"
-            ]
-          },
-          {
-            "text": "Intelligent Cloud revenue increased by 30% compared to the previous period in fiscal year 2026.",
-            "chunk_ids": [
-              "MSFT-8K-20260429-003"
             ]
           }
         ],
@@ -1234,7 +1198,7 @@
         "answerable": true,
         "question": "How did the investment in OpenAI affect Microsoft's net income in fiscal year 2026?",
         "outcome": "answered",
-        "seconds": 13.77,
+        "seconds": 10.61,
         "expected": "Net gains raised net income by about $5.0 billion, after net losses the year before.",
         "searches": [
           "How did the investment in OpenAI affect Microsoft's net income in fiscal year 2026?"
@@ -1246,27 +1210,16 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "In fiscal year 2026, net income was impacted by net gains from investments in OpenAI, resulting in an increase of $4,963 million for the full fiscal year.",
+            "text": "In fiscal year 2026, net income was impacted by net gains from investments in OpenAI, which resulted in an increase in net income of $4,963 million.",
             "chunk_ids": [
               "MSFT-8K-20260729-005"
             ]
           },
           {
-            "text": "In the fourth quarter of fiscal year 2026, net income increased by $480 million due to net gains from investments in OpenAI.",
+            "text": "This increase included a gain of $480 million in the fourth quarter and a gain of $7.6 billion in the second quarter.",
             "chunk_ids": [
-              "MSFT-8K-20260729-005"
-            ]
-          },
-          {
-            "text": "In the second quarter of fiscal year 2026, net income increased by $7.6 billion due to net gains from investments in OpenAI.",
-            "chunk_ids": [
+              "MSFT-8K-20260729-005",
               "MSFT-8K-20260128-004"
-            ]
-          },
-          {
-            "text": "In the first quarter of fiscal year 2026, net income decreased by $3.1 billion due to net losses from investments in OpenAI.",
-            "chunk_ids": [
-              "MSFT-8K-20261028-004"
             ]
           }
         ],
@@ -1277,7 +1230,7 @@
         "answerable": true,
         "question": "What was Azure revenue in the quarter ended September 30, 2026, compared with a year earlier?",
         "outcome": "answered",
-        "seconds": 11.44,
+        "seconds": 5.85,
         "expected": "$33,165 million, compared with $22,384 million.",
         "searches": [
           "What was Azure revenue in the quarter ended September 30, 2026, compared with a year earlier?"
@@ -1287,25 +1240,7 @@
         "evidence_cited": false,
         "claims": [
           {
-            "text": "Azure revenue increased $10.8 billion in the quarter ended September 30, 2026 compared with a year earlier.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "The increase in Azure revenue was driven by demand for services across the platform with continued growth across all workloads.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "Azure revenue grew 48% in the three months ended September 30, 2026 compared to the same period in 2025.",
-            "chunk_ids": [
-              "MSFT-10Q-20261028-009"
-            ]
-          },
-          {
-            "text": "The reported figures are for the three months ended September 30, 2026 and the three months ended September 30, 2025.",
+            "text": "Azure revenue increased $10.8 billion or 48% compared with the year earlier.",
             "chunk_ids": [
               "MSFT-10Q-20261028-009"
             ]
@@ -1318,7 +1253,7 @@
         "answerable": true,
         "question": "Which companies make NVIDIA's chips?",
         "outcome": "answered",
-        "seconds": 12.1,
+        "seconds": 10.51,
         "expected": "Foundries such as TSMC and Samsung produce its semiconductor wafers.",
         "searches": [
           "Which companies make NVIDIA's chips?"
@@ -1328,25 +1263,19 @@
         "evidence_cited": false,
         "claims": [
           {
-            "text": "Advanced Micro Devices, Inc., Huawei Technologies Co. Ltd., and Intel Corporation are listed as current competitors offering discrete and integrated GPUs.",
-            "chunk_ids": [
-              "NVDA-10K-20260225-015"
-            ]
-          },
-          {
-            "text": "Large cloud services companies such as Alibaba Group, Alphabet Inc., Amazon, Inc., Baidu, Inc., Huawei, and Microsoft Corporation design hardware incorporating accelerated computing functionality.",
-            "chunk_ids": [
-              "NVDA-10K-20260225-015"
-            ]
-          },
-          {
-            "text": "NVIDIA announced plans with global supply chain partners including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation to scale critical manufacturing capabilities.",
+            "text": "NVIDIA's chips are manufactured by global supply chain partners including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation.",
             "chunk_ids": [
               "NVDA-8K-20261117-005"
             ]
           },
           {
-            "text": "NVIDIA's RTX Spark laptops are now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI.",
+            "text": "NVIDIA has deepened its partnership with MediaTek across cloud infrastructure, local computing and automotive to extend NVIDIA's rack-scale platform.",
+            "chunk_ids": [
+              "NVDA-8K-20261117-005"
+            ]
+          },
+          {
+            "text": "NVIDIA has announced plans with Cisco for USFP, a new optical-module form factor designed to increase bandwidth density and power efficiency for next-generation AI factory networks.",
             "chunk_ids": [
               "NVDA-8K-20261117-005"
             ]
@@ -1359,7 +1288,7 @@
         "answerable": true,
         "question": "How much did NVIDIA's supply commitments rise in the third quarter of fiscal year 2027, and why?",
         "outcome": "answered",
-        "seconds": 11.56,
+        "seconds": 8.19,
         "expected": "From $279 billion to $390 billion, mainly for the multi-year procurement of memory.",
         "searches": [
           "How much did NVIDIA's supply commitments rise in the third quarter of fiscal year 2027, and why?"
@@ -1374,27 +1303,15 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "NVIDIA's supply commitments increased from $279 billion last quarter to $390 billion.",
+            "text": "NVIDIA's supply commitments increased from $279 billion last quarter to $390 billion in the third quarter of fiscal year 2027.",
             "chunk_ids": [
               "NVDA-8K-20261117-024"
             ]
           },
           {
-            "text": "The increase in supply commitments was primarily related to the multi-year procurement of memory supply.",
+            "text": "The increase was primarily related to the multi-year procurement of memory supply.",
             "chunk_ids": [
               "NVDA-8K-20261117-024"
-            ]
-          },
-          {
-            "text": "These supply commitments are for the next several years, with upcoming data center leases expected to commence between the fourth quarter of fiscal 2027 and fiscal 2033.",
-            "chunk_ids": [
-              "NVDA-8K-20261117-024"
-            ]
-          },
-          {
-            "text": "The third quarter of fiscal year 2027 ended on October 25, 2026.",
-            "chunk_ids": [
-              "NVDA-10Q-20261209-021"
             ]
           }
         ],
@@ -1405,7 +1322,7 @@
         "answerable": true,
         "question": "Why did NVIDIA's gross margin fall in fiscal year 2026?",
         "outcome": "answered",
-        "seconds": 15.6,
+        "seconds": 11.79,
         "expected": "The move from Hopper HGX systems to Blackwell full-scale solutions, and a $4.5 billion H20 charge. It fell from 75.0% to 71.1%.",
         "searches": [
           "Why did NVIDIA's gross margin fall in fiscal year 2026?"
@@ -1418,30 +1335,18 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "NVIDIA's gross margin decreased in fiscal year 2026 as the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions.",
+            "text": "NVIDIA's gross margin decreased in fiscal year 2026 as its business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions.",
             "chunk_ids": [
               "NVDA-10K-20260225-092",
               "NVDA-10K-20260225-099"
             ]
           },
           {
-            "text": "A $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026 impacted the gross margin decrease.",
+            "text": "The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
             "chunk_ids": [
               "NVDA-10K-20260225-092",
               "NVDA-10K-20260225-099",
               "NVDA-10Q-20260520-011"
-            ]
-          },
-          {
-            "text": "The net effect of inventory provisions and purchase obligations on gross margin was an unfavorable impact of 3.7% for the first nine months of fiscal year 2026.",
-            "chunk_ids": [
-              "NVDA-10Q-20261209-021"
-            ]
-          },
-          {
-            "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025.",
-            "chunk_ids": [
-              "NVDA-10K-20260225-099"
             ]
           }
         ],
@@ -1452,7 +1357,7 @@
         "answerable": true,
         "question": "Why did Alphabet's other income jump in the second quarter of 2026?",
         "outcome": "answered",
-        "seconds": 11.62,
+        "seconds": 10.08,
         "expected": "Mainly unrealized gains on equity securities. It rose $95.3 billion, from $2,662 million to $97,983 million.",
         "searches": [
           "Why did Alphabet's other income jump in the second quarter of 2026?"
@@ -1465,7 +1370,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Other income reflected a net gain of $98.0 billion in the second quarter of 2026.",
+            "text": "Alphabet's other income reflected a net gain of $98.0 billion in the second quarter of 2026.",
             "chunk_ids": [
               "GOOGL-8K-20260722-001"
             ]
@@ -1477,13 +1382,7 @@
             ]
           },
           {
-            "text": "Other income included net gains on equity securities of $99.0 billion, primarily related to unrealized gains in our equity securities portfolio from SpaceX and a private company.",
-            "chunk_ids": [
-              "GOOGL-10Q-20260723-009"
-            ]
-          },
-          {
-            "text": "Other income also included accrued interest and costs of $581 million recognized in other income (expense), net related to legal charges.",
+            "text": "The other income included net gains on equity securities of $99.0 billion, primarily related to unrealized gains in our equity securities portfolio from SpaceX and a private company.",
             "chunk_ids": [
               "GOOGL-10Q-20260723-009"
             ]
@@ -1496,7 +1395,7 @@
         "answerable": true,
         "question": "What was Alphabet's free cash flow in the third quarter of 2026, and why was it negative?",
         "outcome": "answered",
-        "seconds": 13.2,
+        "seconds": 9.84,
         "expected": "Minus $9,065 million, because $51,355 million of property and equipment purchases exceeded $42,290 million of operating cash flow.",
         "searches": [
           "What was Alphabet's free cash flow in the third quarter of 2026, and why was it negative?"
@@ -1514,7 +1413,7 @@
             ]
           },
           {
-            "text": "The negative free cash flow occurred because purchases of property and equipment were $51,355 million while net cash provided by operating activities was $42,290 million.",
+            "text": "The negative free cash flow was due to purchases of property and equipment totaling $51,355 million.",
             "chunk_ids": [
               "GOOGL-8K-20261028-016"
             ]
@@ -1522,14 +1421,6 @@
           {
             "text": "Free cash flow is defined as net cash provided by operating activities less capital expenditures.",
             "chunk_ids": [
-              "GOOGL-8K-20261028-016",
-              "GOOGL-8K-20260722-016"
-            ]
-          },
-          {
-            "text": "The free cash flow for Q3 2026 was negative compared to the positive $5,855 million reported in Q2 2026.",
-            "chunk_ids": [
-              "GOOGL-8K-20260722-016",
               "GOOGL-8K-20261028-016"
             ]
           }
@@ -1541,7 +1432,7 @@
         "answerable": true,
         "question": "How could Alphabet lose protection for the Google name?",
         "outcome": "answered",
-        "seconds": 10.8,
+        "seconds": 6.51,
         "expected": "If \"Google\" became so common that it meant the same as \"search\", some courts could decide it is no longer a protectable trademark.",
         "searches": [
           "How could Alphabet lose protection for the Google name?"
@@ -1553,25 +1444,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "The word 'Google' could become so commonly used that it becomes synonymous with the word 'search'.",
-            "chunk_ids": [
-              "GOOGL-10K-20260205-020"
-            ]
-          },
-          {
-            "text": "Some courts have ruled that 'Google' is a protectable trademark, but it is possible that other courts, particularly those outside of the US, may reach a different determination.",
-            "chunk_ids": [
-              "GOOGL-10K-20260205-020"
-            ]
-          },
-          {
-            "text": "If courts determine 'Google' is not a protectable trademark, Alphabet could lose protection for this trademark.",
-            "chunk_ids": [
-              "GOOGL-10K-20260205-020"
-            ]
-          },
-          {
-            "text": "Alphabet seeks to maintain certain intellectual property as trade secrets, and the confidentiality of such trade secrets could be compromised.",
+            "text": "Alphabet could lose protection for the Google name if the word 'Google' becomes so commonly used that it becomes synonymous with the word 'search', and other courts, particularly those outside of the US, reach a different determination than courts that have ruled 'Google' is a protectable trademark.",
             "chunk_ids": [
               "GOOGL-10K-20260205-020"
             ]
@@ -1584,7 +1457,7 @@
         "answerable": true,
         "question": "As of September 30, 2026, how much would each extra 1% of inventory valuation allowance add to Amazon's cost of sales?",
         "outcome": "answered",
-        "seconds": 11.88,
+        "seconds": 6.21,
         "expected": "About $445 million. Other filings give different amounts for other dates.",
         "searches": [
           "As of September 30, 2026, how much would each extra 1% of inventory valuation allowance add to Amazon's cost of sales?"
@@ -1596,25 +1469,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "The document covers Amazon.com Inc.'s quarterly report for the period ended September 30, 2026.",
-            "chunk_ids": [
-              "AMZN-10Q-20261030-002"
-            ]
-          },
-          {
-            "text": "Inventories are valued at the lower of cost and net realizable value, requiring judgments about disposition methods.",
-            "chunk_ids": [
-              "AMZN-10Q-20261030-002"
-            ]
-          },
-          {
-            "text": "As a measure of sensitivity, for every 1% of additional inventory valuation allowance as of September 30, 2026, an additional cost of sales of approximately $445 million would be recorded.",
-            "chunk_ids": [
-              "AMZN-10Q-20261030-002"
-            ]
-          },
-          {
-            "text": "Changes in estimates and assumptions regarding future disposition of inventory may cause material write-downs.",
+            "text": "As of September 30, 2026, each extra 1% of inventory valuation allowance would add approximately $445 million to Amazon's cost of sales.",
             "chunk_ids": [
               "AMZN-10Q-20261030-002"
             ]
@@ -1627,7 +1482,7 @@
         "answerable": true,
         "question": "How many people did Amazon employ at the end of the third quarter of 2026?",
         "outcome": "declined",
-        "seconds": 3.53,
+        "seconds": 3.58,
         "expected": "1,638,000 full-time and part-time employees, excluding contractors and temporary staff.",
         "searches": [
           "How many people did Amazon employ at the end of the third quarter of 2026?"
@@ -1643,7 +1498,7 @@
         "answerable": true,
         "question": "What reduced Walmart U.S. health and wellness sales in the quarter ended October 31, 2026?",
         "outcome": "answered",
-        "seconds": 13.88,
+        "seconds": 7.16,
         "expected": "Maximum fair price regulation on certain prescription drugs, in effect since January 2026.",
         "searches": [
           "What reduced Walmart U.S. health and wellness sales in the quarter ended October 31, 2026?"
@@ -1656,28 +1511,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Walmart U.S. health and wellness sales decreased primarily due to the impact from maximum fair price regulation on certain prescription drugs.",
-            "chunk_ids": [
-              "WMT-10Q-20261130-018",
-              "WMT-10Q-20261130-004"
-            ]
-          },
-          {
-            "text": "The maximum fair price regulation on certain prescription drugs went into effect in January 2026.",
-            "chunk_ids": [
-              "WMT-10Q-20261130-018",
-              "WMT-10Q-20261130-004"
-            ]
-          },
-          {
-            "text": "This decrease in health and wellness partially offset growth in transactions and average ticket for the three and nine months ended October 31, 2026.",
-            "chunk_ids": [
-              "WMT-10Q-20261130-018",
-              "WMT-10Q-20261130-004"
-            ]
-          },
-          {
-            "text": "Comparable sales for the three and nine months ended October 31, 2026 were 3.4% and 3.6%, respectively.",
+            "text": "Walmart U.S. health and wellness sales decreased primarily due to the impact from maximum fair price regulation on certain prescription drugs, which went into effect in January 2026.",
             "chunk_ids": [
               "WMT-10Q-20261130-018",
               "WMT-10Q-20261130-004"
@@ -1691,7 +1525,7 @@
         "answerable": true,
         "question": "Why did Walmart International's operating income more than double in the quarter ended October 31, 2026?",
         "outcome": "answered",
-        "seconds": 13.11,
+        "seconds": 11.0,
         "expected": "It rose from $700 million to $1,628 million, largely because the prior year had a $0.7 billion PhonePe share-based compensation charge. A better gross profit rate also helped.",
         "searches": [
           "Why did Walmart International's operating income more than double in the quarter ended October 31, 2026?"
@@ -1709,19 +1543,13 @@
             ]
           },
           {
-            "text": "The increase in operating income was driven by a gross profit increase of $893 million and an operating expense decrease of $271 million for the three months ended October 31, 2026.",
-            "chunk_ids": [
-              "WMT-10Q-20261130-020"
-            ]
-          },
-          {
-            "text": "Gross profit increased primarily due to the shift in timing of Flipkart's BBD, improved eCommerce economics, and business mix shifts.",
+            "text": "The increase in operating income was primarily due to higher net sales driven by positive comparable sales across international markets, strength in eCommerce, and favorable currency exchange rate fluctuations.",
             "chunk_ids": [
               "WMT-10Q-20261130-021"
             ]
           },
           {
-            "text": "Operating expenses decreased primarily due to lapping a $0.7 billion charge related to modification of certain share-based compensation arrangements for the PhonePe subsidiary.",
+            "text": "Gross profit increased due to the shift in timing of Flipkart's BBD, improved eCommerce economics, and business mix shifts.",
             "chunk_ids": [
               "WMT-10Q-20261130-021"
             ]
@@ -1734,7 +1562,7 @@
         "answerable": true,
         "question": "How much more could Coca-Cola owe for 2010 through 2025 if it loses its tax dispute with the IRS?",
         "outcome": "answered",
-        "seconds": 19.04,
+        "seconds": 10.27,
         "expected": "About $14 billion in tax and interest as of December 31, 2025.",
         "searches": [
           "How much more could Coca-Cola owe for 2010 through 2025 if it loses its tax dispute with the IRS?"
@@ -1756,26 +1584,6 @@
               "KO-10Q-20260430-026",
               "KO-10Q-20261028-039"
             ]
-          },
-          {
-            "text": "The Company estimates the impact of the continued application of the methodology asserted by the IRS and affirmed in the Opinions for the three months ended October 2, 2026 would increase the potential aggregate incremental tax and interest liability by approximately $450 million.",
-            "chunk_ids": [
-              "KO-10Q-20260729-039",
-              "KO-10Q-20261028-039"
-            ]
-          },
-          {
-            "text": "The Company estimates the impact of the continued application of the methodology asserted by the IRS and affirmed in the Opinions for the nine months ended October 2, 2026 would increase the potential aggregate incremental tax and interest liability by approximately $1.4 billion.",
-            "chunk_ids": [
-              "KO-10Q-20261028-039"
-            ]
-          },
-          {
-            "text": "Additional income tax and interest on any unpaid potential liabilities for the 2010 through 2025 tax years would continue to accrue until the time any such potential liability, or portion thereof, were to be paid.",
-            "chunk_ids": [
-              "KO-10Q-20260729-039",
-              "KO-10Q-20261028-039"
-            ]
           }
         ],
         "rejected": []
@@ -1785,7 +1593,7 @@
         "answerable": true,
         "question": "Where does Coca-Cola get its orange juice?",
         "outcome": "answered",
-        "seconds": 10.41,
+        "seconds": 7.53,
         "expected": "Florida and the Southern Hemisphere, mainly Brazil. Cutrale is its primary supplier from Florida and Brazil.",
         "searches": [
           "Where does Coca-Cola get its orange juice?"
@@ -1797,25 +1605,13 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Coca-Cola sources its orange juice and orange juice concentrate from Florida and the Southern Hemisphere.",
+            "text": "Coca-Cola sources its orange juice and orange juice concentrate from Florida and the Southern Hemisphere, with Brazil representing its primary sourcing location.",
             "chunk_ids": [
               "KO-10K-20260220-019"
             ]
           },
           {
-            "text": "Brazil represents Coca-Cola's primary sourcing location for orange juice and orange juice concentrate.",
-            "chunk_ids": [
-              "KO-10K-20260220-019"
-            ]
-          },
-          {
-            "text": "Coca-Cola works closely with Cutrale Citrus Juices U.S.A., Inc. to ensure an adequate supply of orange juice and orange juice concentrate.",
-            "chunk_ids": [
-              "KO-10K-20260220-019"
-            ]
-          },
-          {
-            "text": "Cutrale Citrus Juices U.S.A., Inc. is Coca-Cola's primary supplier of orange juice from Florida and Brazil.",
+            "text": "The company works closely with Cutrale Citrus Juices U.S.A., Inc., which is its primary supplier of orange juice from Florida and Brazil.",
             "chunk_ids": [
               "KO-10K-20260220-019"
             ]
@@ -1828,7 +1624,7 @@
         "answerable": true,
         "question": "Why did Coca-Cola's selling, general and administrative expenses rise in the first nine months of 2026?",
         "outcome": "answered",
-        "seconds": 14.21,
+        "seconds": 11.72,
         "expected": "Mainly more marketing spending, partly offset by lower annual incentive expense. They rose $845 million, or 8%.",
         "searches": [
           "Why did Coca-Cola's selling, general and administrative expenses rise in the first nine months of 2026?"
@@ -1840,29 +1636,19 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Selling, general and administrative expenses rose by $845 million during the nine months ended October 2, 2026.",
+            "text": "Coca-Cola's selling, general and administrative expenses rose by $845 million, or 8%, during the nine months ended October 2, 2026 compared to the same period in 2025.",
             "chunk_ids": [
               "KO-10Q-20261028-019"
             ]
           },
           {
-            "text": "The increase was primarily due to increased marketing spending and foreign currency exchange rate fluctuations.",
+            "text": "The increase was primarily due to increased marketing spending, partially offset by lower annual incentive expense.",
             "chunk_ids": [
-              "KO-10Q-20261028-019",
-              "KO-10Q-20260430-014",
-              "KO-10Q-20260729-019"
+              "KO-10Q-20261028-019"
             ]
           },
           {
-            "text": "The increase was partially offset by lower annual incentive expense and the impact of the sale of finished product operations in Nigeria.",
-            "chunk_ids": [
-              "KO-10Q-20261028-019",
-              "KO-10Q-20260430-014",
-              "KO-10Q-20260729-019"
-            ]
-          },
-          {
-            "text": "Foreign currency exchange rate fluctuations increased selling, general and administrative expenses by 2% during the nine months ended October 2, 2026.",
+            "text": "Additionally, foreign currency exchange rate fluctuations increased selling, general and administrative expenses by 2% during the nine months ended October 2, 2026.",
             "chunk_ids": [
               "KO-10Q-20261028-019"
             ]
@@ -1875,7 +1661,7 @@
         "answerable": true,
         "question": "What pushed Johnson & Johnson's cost of products sold up or down as a percent of sales in the second quarter of 2026?",
         "outcome": "answered",
-        "seconds": 13.5,
+        "seconds": 12.07,
         "expected": "It fell on operational drivers and favorable currency, partly offset by lower STELARA sales and MedTech tariffs.",
         "searches": [
           "What pushed Johnson & Johnson's cost of products sold up or down as a percent of sales in the second quarter of 2026?"
@@ -1887,7 +1673,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "Cost of products sold decreased as a percent to sales in Q2 2026 compared to Q2 2025.",
+            "text": "Johnson & Johnson's cost of products sold decreased as a percent to sales in the second quarter of 2026 compared to the same period in 2025.",
             "chunk_ids": [
               "JNJ-10Q-20260723-019",
               "JNJ-10Q-20260723-018"
@@ -1901,14 +1687,7 @@
             ]
           },
           {
-            "text": "The decrease was partially offset by unfavorable product mix primarily driven by the decline of STELARA sales in the Innovative Medicine business.",
-            "chunk_ids": [
-              "JNJ-10Q-20260723-019",
-              "JNJ-10Q-20260723-018"
-            ]
-          },
-          {
-            "text": "The decrease was also partially offset by the impact of tariffs in the MedTech business.",
+            "text": "This decrease was partially offset by unfavorable product mix primarily driven by the decline of STELARA sales in the Innovative Medicine business and impact of tariffs in the MedTech business.",
             "chunk_ids": [
               "JNJ-10Q-20260723-019",
               "JNJ-10Q-20260723-018"
@@ -1922,7 +1701,7 @@
         "answerable": true,
         "question": "Which areas of medicine does Johnson & Johnson's drug business focus on?",
         "outcome": "answered",
-        "seconds": 12.93,
+        "seconds": 7.15,
         "expected": "Oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular and metabolism.",
         "searches": [
           "Which areas of medicine does Johnson & Johnson's drug business focus on?"
@@ -1935,28 +1714,9 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "The Innovative Medicine segment focuses on therapeutic areas including Oncology, Immunology, Neuroscience, Pulmonary Hypertension, Infectious Diseases, and Cardiovascular and Metabolism.",
+            "text": "Johnson & Johnson's drug business focuses on Oncology, Immunology, Neuroscience, Pulmonary Hypertension, Infectious Diseases, and Cardiovascular and Metabolism.",
             "chunk_ids": [
               "JNJ-10K-20260211-002",
-              "JNJ-10K-20260211-044"
-            ]
-          },
-          {
-            "text": "Specific examples of conditions treated in these areas include prostate cancer, rheumatoid arthritis, mood disorders, HIV/AIDS, thrombosis, and diabetes.",
-            "chunk_ids": [
-              "JNJ-10K-20260211-002"
-            ]
-          },
-          {
-            "text": "Products in the Innovative Medicine segment are distributed directly to retailers, wholesalers, distributors, hospitals and healthcare professionals for prescription use.",
-            "chunk_ids": [
-              "JNJ-10K-20260211-002",
-              "JNJ-10K-20260211-044"
-            ]
-          },
-          {
-            "text": "The MedTech segment includes a broad portfolio of products used in the Surgery, Orthopaedic, Cardiovascular and Vision fields.",
-            "chunk_ids": [
               "JNJ-10K-20260211-044"
             ]
           }
@@ -1968,7 +1728,7 @@
         "answerable": true,
         "question": "What is driving demand for Caterpillar's power generation products in 2026?",
         "outcome": "answered",
-        "seconds": 18.02,
+        "seconds": 13.35,
         "expected": "Energy demand from building data centers for cloud computing and generative AI.",
         "searches": [
           "What is driving demand for Caterpillar's power generation products in 2026?"
@@ -1987,32 +1747,17 @@
             "chunk_ids": [
               "CAT-10K-20260213-051",
               "CAT-10Q-20260506-003",
-              "CAT-10Q-20261104-004",
-              "CAT-10Q-20261104-006",
-              "CAT-10Q-20260805-004"
+              "CAT-10Q-20260805-004",
+              "CAT-10Q-20261104-004"
             ]
           },
           {
-            "text": "Prime power demand continues to trend higher for turbines and turbine-related services and for reciprocating engine products to support customers' need for power solutions.",
-            "chunk_ids": [
-              "CAT-10Q-20261104-004",
-              "CAT-10Q-20260805-004"
-            ]
-          },
-          {
-            "text": "Data center customers are looking for alternative power solutions to keep pace with their growth.",
-            "chunk_ids": [
-              "CAT-10K-20260213-051",
-              "CAT-10Q-20260506-003"
-            ]
-          },
-          {
-            "text": "Caterpillar anticipates growth in Power Generation for both reciprocating engines and turbines and turbine-related services in 2026.",
+            "text": "Additionally, prime power demand is trending higher as data center customers look for alternative power solutions to keep pace with their growth.",
             "chunk_ids": [
               "CAT-10K-20260213-051",
               "CAT-10Q-20260506-003",
-              "CAT-10Q-20261104-004",
-              "CAT-10Q-20260805-004"
+              "CAT-10Q-20260805-004",
+              "CAT-10Q-20261104-004"
             ]
           }
         ],
@@ -2023,7 +1768,7 @@
         "answerable": true,
         "question": "What could a credit rating downgrade do to Caterpillar?",
         "outcome": "answered",
-        "seconds": 16.77,
+        "seconds": 16.6,
         "expected": "Raise borrowing costs, hurt liquidity and competitive position, and limit access to capital markets, including commercial paper.",
         "searches": [
           "What could a credit rating downgrade do to Caterpillar?"
@@ -2035,7 +1780,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "A downgrade of Caterpillar's credit ratings by any major agency could result in increased borrowing costs.",
+            "text": "A downgrade of Caterpillar's credit ratings by any of the major credit rating agencies could result in increased borrowing costs and could make access to certain credit markets more difficult.",
             "chunk_ids": [
               "CAT-10Q-20261104-042",
               "CAT-10Q-20260506-029",
@@ -2045,25 +1790,18 @@
             ]
           },
           {
-            "text": "A downgrade could make access to certain credit markets more difficult.",
+            "text": "A downgrade could adversely affect Caterpillar's and Cat Financial's liquidity, competitive position and access to capital markets, including restricting, in whole or in part, access to the commercial paper market.",
+            "chunk_ids": [
+              "CAT-10K-20260213-035"
+            ]
+          },
+          {
+            "text": "In the event economic conditions deteriorate such that access to debt markets becomes unavailable, MP&E's operations would rely on cash flow from operations, use of existing cash balances, borrowings from Cat Financial and access to our committed credit facilities.",
             "chunk_ids": [
               "CAT-10Q-20261104-042",
               "CAT-10Q-20260506-029",
-              "CAT-10K-20260213-035",
               "CAT-10K-20260213-077",
               "CAT-10Q-20260805-041"
-            ]
-          },
-          {
-            "text": "A downgrade could adversely affect Caterpillar's liquidity, competitive position and access to capital markets.",
-            "chunk_ids": [
-              "CAT-10K-20260213-035"
-            ]
-          },
-          {
-            "text": "A downgrade could restrict, in whole or in part, access to the commercial paper market.",
-            "chunk_ids": [
-              "CAT-10K-20260213-035"
             ]
           }
         ],
@@ -2074,7 +1812,7 @@
         "answerable": true,
         "question": "Which lower-emission and new businesses is Exxon Mobil pursuing?",
         "outcome": "answered",
-        "seconds": 15.14,
+        "seconds": 13.05,
         "expected": "Carbon capture and storage, hydrogen and ammonia, lower-emission fuels, Proxxima resin systems, carbon materials, low-carbon data centers and lithium.",
         "searches": [
           "Which lower-emission and new businesses is Exxon Mobil pursuing?"
@@ -2089,28 +1827,23 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "ExxonMobil pursues lower-emission and new business opportunities including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium.",
+            "text": "Exxon Mobil is pursuing lower-emission and new business opportunities including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium.",
             "chunk_ids": [
               "XOM-10K-20260218-004",
-              "XOM-10K-20260218-001"
+              "XOM-10K-20260218-001",
+              "XOM-10K-20260218-015"
             ]
           },
           {
-            "text": "The company has established a Low Carbon Solutions (LCS) business unit to advance the development and deployment of technologies such as carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, advanced energy-saving materials, low-carbon data centers, lithium, and other technologies.",
+            "text": "ExxonMobil has established a Low Carbon Solutions (LCS) business unit to advance the development and deployment of these technologies and projects.",
             "chunk_ids": [
               "XOM-10K-20260218-015"
             ]
           },
           {
-            "text": "These new business opportunities depend on the growth and development of markets for those products and services, including implementation of supportive and stable government policies and developments in existing and new technology.",
+            "text": "The pursuit of these opportunities depends on the growth and development of markets for those products and services, including implementation of supportive and stable government policies and developments in existing and new technology.",
             "chunk_ids": [
               "XOM-10K-20260218-004"
-            ]
-          },
-          {
-            "text": "ExxonMobil's efforts include both in-house research and development as well as collaborative efforts with leading universities and with commercial partners involved in new energy technologies.",
-            "chunk_ids": [
-              "XOM-10K-20260218-015"
             ]
           }
         ],
@@ -2121,7 +1854,7 @@
         "answerable": true,
         "question": "What was Exxon Mobil's free cash flow in the second quarter of 2026?",
         "outcome": "answered",
-        "seconds": 10.69,
+        "seconds": 5.7,
         "expected": "$17.2 billion ($17,236 million).",
         "searches": [
           "What was Exxon Mobil's free cash flow in the second quarter of 2026?"
@@ -2133,25 +1866,7 @@
         "evidence_cited": true,
         "claims": [
           {
-            "text": "ExxonMobil reported free cash flow of $17.2 billion for the second quarter of 2026.",
-            "chunk_ids": [
-              "XOM-8K-20260731-002"
-            ]
-          },
-          {
-            "text": "Cash flow from operating activities was $23.6 billion for the second quarter of 2026.",
-            "chunk_ids": [
-              "XOM-8K-20260731-002"
-            ]
-          },
-          {
-            "text": "Industry-leading shareholder distributions totaled $9.4 billion in the second quarter of 2026.",
-            "chunk_ids": [
-              "XOM-8K-20260731-002"
-            ]
-          },
-          {
-            "text": "ExxonMobil invested $13.0 billion in cash capital expenditures year-to-date through the second quarter of 2026.",
+            "text": "Exxon Mobil's free cash flow in the second quarter of 2026 was $17.2 billion.",
             "chunk_ids": [
               "XOM-8K-20260731-002"
             ]
@@ -2164,7 +1879,7 @@
         "answerable": false,
         "question": "How many iPhones did Apple sell in fiscal 2026?",
         "outcome": "declined",
-        "seconds": 3.9,
+        "seconds": 3.92,
         "expected": "Not stated. Apple reports iPhone revenue, not units.",
         "searches": [
           "How many iPhones did Apple sell in fiscal 2026?"
@@ -2180,7 +1895,7 @@
         "answerable": false,
         "question": "What price does NVIDIA charge for one Blackwell GPU?",
         "outcome": "declined",
-        "seconds": 5.82,
+        "seconds": 5.92,
         "expected": "Not stated. The filings discuss prices only in general.",
         "searches": [
           "What price does NVIDIA charge for one Blackwell GPU?"
@@ -2196,7 +1911,7 @@
         "answerable": false,
         "question": "How many paying Prime members does Amazon have?",
         "outcome": "declined",
-        "seconds": 3.65,
+        "seconds": 3.66,
         "expected": "Not stated. Prime is discussed without a member count.",
         "searches": [
           "How many paying Prime members does Amazon have?"
@@ -2212,7 +1927,7 @@
         "answerable": false,
         "question": "What is Komatsu's share of the construction equipment market?",
         "outcome": "declined",
-        "seconds": 4.19,
+        "seconds": 4.28,
         "expected": "Not stated. Komatsu is only named as a competitor.",
         "searches": [
           "What is Komatsu's share of the construction equipment market?"
@@ -2228,7 +1943,7 @@
         "answerable": false,
         "question": "What average Brent oil price does Exxon Mobil forecast for 2027?",
         "outcome": "declined",
-        "seconds": 4.43,
+        "seconds": 4.51,
         "expected": "Not stated. The filings give past prices and an assumption used in long-term plans, not a 2027 forecast.",
         "searches": [
           "What average Brent oil price does Exxon Mobil forecast for 2027?"

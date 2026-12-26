@@ -49,7 +49,7 @@ def test_there_are_30_questions_and_5_cannot_be_answered():
 
 def test_later_question_sets_are_new_and_the_same_size():
     seen = {q.question for q in load_questions()[1]}
-    for name in ("rag_questions_2", "rag_questions_3"):
+    for name in ("rag_questions_2", "rag_questions_3", "rag_questions_4"):
         questions = load_questions(name)[1]
         assert (len(questions), sum(not q.answerable for q in questions)) == (10, 2)
         assert not seen & {q.question for q in questions}

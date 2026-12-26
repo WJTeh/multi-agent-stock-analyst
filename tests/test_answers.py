@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 from fake_model import fake
 
-from stock_agents.rag.cite import Claim, answer_question, check_citations
+from stock_agents.rag.cite import Claim, answer_question, check_claims
 from stock_agents.rag.grade import find_relevant, format_passages
 from stock_agents.rag.retrieve import Passage
 from stock_agents.structured import StructuredOutputError
@@ -86,9 +86,30 @@ def test_citations_that_were_not_retrieved_are_rejected():
     good = Claim(text="Costs rose", chunk_ids=["A-1", "A-2"])
     invented = Claim(text="Sales fell", chunk_ids=["A-9"])
     half_invented = Claim(text="Prices fell", chunk_ids=["A-1", "A-9"])
-    answer = check_citations([good, invented, half_invented], PASSAGES)
+    answer = check_claims([good, invented, half_invented], PASSAGES)
     assert answer.claims == [good]
-    assert answer.rejected == [invented, half_invented]
+    assert [claim.text for claim in answer.rejected] == ["Sales fell", "Prices fell"]
+    assert {claim.reason for claim in answer.rejected} == {"cites a passage that was not retrieved"}
+
+
+@pytest.mark.parametrize(
+    ("text", "missing"),
+    [
+        ("Profit rose to $1,628 million in Q2, or 4.5%", None),
+        ("Profit was 1628 at the end of March 2026", None),
+        ("Profit rose by $928 million", "928"),  # calculated by the model
+        ("Profit rose to $1.6 billion", "1.6"),  # rounded
+    ],
+)
+def test_numbers_must_be_in_the_cited_passages(text, missing):
+    table = passage("A-1").model_copy(update={"text": "Profit | $1,628 | $700 | 4.50%"})
+    other = passage("A-2").model_copy(update={"text": "Costs | 928 | 1.6"})  # not cited
+    answer = check_claims([Claim(text=text, chunk_ids=["A-1"])], [table, other])
+    if missing is None:
+        assert len(answer.claims) == 1 and answer.rejected == []
+    else:
+        assert answer.claims == []
+        assert answer.rejected[0].reason == f"numbers not in the cited passages: {missing}"
 
 
 def test_answer_keeps_only_claims_with_retrieved_sources():

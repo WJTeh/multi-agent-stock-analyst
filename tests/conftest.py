@@ -27,6 +27,13 @@ def raw_config() -> dict:
                 "fcf_yield": {"good": 0.05, "bad": 0.02},
                 "pe_to_median": {"good": 0.85, "bad": 1.25},
             },
+            "sentiment": {
+                "half_life_days": 3,
+                "min_relevance": 0.5,
+                "full_confidence_articles": 10,
+            },
+            "analyst_weights": {"financial": 0.40, "technical": 0.35, "sentiment": 0.25},
+            "min_analysts": 2,
             "pe_history_months": 60,
             "pe_min_months": 36,
         },
@@ -39,8 +46,10 @@ def raw_config() -> dict:
             "candidates": 4,
             "results": 2,
             "max_passage_tokens": 1000,
+            "recent_days": 45,
             "max_rewrites": 2,
         },
+        "agents": {"articles_per_batch": 2, "evidence_articles": 2, "max_filing_questions": 3},
         "models": {
             "profiles": {
                 "small": {

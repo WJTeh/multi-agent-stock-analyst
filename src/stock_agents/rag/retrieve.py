@@ -3,7 +3,7 @@
 import argparse
 import sys
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Literal, get_args
 
 import bm25s
@@ -46,9 +46,19 @@ def retrieve(
     rerank: Rerank,
     config: RagConfig,
     method: Method = "hybrid_rerank",
+    recent_only: bool = False,
 ) -> list[Passage]:
-    """The best passages first. Empty if no filing was indexed for the ticker by `as_of`."""
-    allowed = {"$and": [{"ticker": ticker}, {"filed_at": {"$lte": date_number(as_of)}}]}
+    """The best passages first. Empty if no filing was indexed for the ticker by `as_of`.
+
+    `recent_only` searches just the newest quarter's filings, see `recent_days` in the config.
+    """
+    conditions: list[dict] = [{"ticker": ticker}, {"filed_at": {"$lte": date_number(as_of)}}]
+    if recent_only:
+        start = _recent_start(store, conditions, config.recent_days)
+        if start is None:
+            return []
+        conditions.append({"filed_at": {"$gte": date_number(start)}})
+    allowed = {"$and": conditions}
     # Both searches see only these chunks, so BM25 word counts cannot leak later filings either.
     stored = store.get(where=allowed, include=["documents", "metadatas"])
     if not stored["ids"]:
@@ -116,9 +126,23 @@ def estimate_llm_tokens(text: str) -> int:
     return round(1.25 * digits + symbols + 0.19 * letters)
 
 
+def _recent_start(store: Chroma, conditions: list[dict], days: int) -> date | None:
+    """Counted from the newest 10-K or 10-Q, so a later 8-K cannot push that report out."""
+    reports = {"$and": [*conditions, {"form": {"$in": ["10-K", "10-Q"]}}]}
+    filed = [
+        item["filed_at"] for item in store.get(where=reports, include=["metadatas"])["metadatas"]
+    ]
+    return _to_date(max(filed)) - timedelta(days=days) if filed else None
+
+
+def _to_date(number: int) -> date:
+    return datetime.strptime(str(number), "%Y%m%d").date()
+
+
 def _to_passage(text: str, metadata: dict) -> Passage:
-    filed_at = datetime.strptime(str(metadata["filed_at"]), "%Y%m%d").date()
-    return Passage.model_validate({**metadata, "text": text, "filed_at": filed_at})
+    return Passage.model_validate(
+        {**metadata, "text": text, "filed_at": _to_date(metadata["filed_at"])}
+    )
 
 
 def main() -> None:

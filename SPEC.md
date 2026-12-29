@@ -81,7 +81,7 @@ Do not use the `langgraph-supervisor` package. LangChain's docs say it is no lon
 | `combine_scores` | Code | Weighted score |
 | `bull`, `bear` | LLM | One argument each, using only collected evidence |
 | `judge` | LLM | Weigh both sides and make a bounded adjustment |
-| `risk_check` | Code | Volatility, data coverage and earnings-date warnings |
+| `risk_check` | Code | Volatility, data coverage and earnings-date warnings. The next earnings date is estimated from past releases and labelled "estimated" |
 | `report_writer` | LLM | Readable report with citations |
 | `qa_agent` | LangChain `create_agent` | Answer follow-ups using tools: `search_filings`, `get_metric`, `get_price_history`, `get_news`, `get_past_analysis` |
 
@@ -95,11 +95,13 @@ class AnalystReport(BaseModel):
     confidence: float | None  # 0 to 1, set by code
     summary: str  # written by the LLM
     evidence: list[Evidence]  # metric values or document citations
+    notes: list[str]  # set by code: why it failed, or what is missing
 
 
 class AnalysisState(TypedDict):
     ticker: str
     as_of: date
+    data_errors: dict[str, str]  # what load_data could not load
     reports: Annotated[list[AnalystReport], operator.add]  # parallel-safe
     base_score: float | None
     bull_case: str
@@ -147,7 +149,7 @@ Confidence is available metrics divided by six. Mark ROE and debt/equity as unav
 
 ### Sentiment
 - Use news from the 14 days before `as_of`.
-- The LLM labels each article -1, 0 or 1 and gives a relevance from 0 to 1.
+- The LLM labels each article -1, 0 or 1 and gives a relevance from 0 to 1: how much it matters to the company's value. Routine news is neutral with low relevance.
 - Article weight = relevance x 0.5^(age in days / 3).
 - Score = weighted average of labels.
 - Confidence = min(1, relevant articles / 10), where relevance is at least 0.5.
@@ -165,10 +167,10 @@ judge_adjustment is limited to +/-0.15 and must cite evidence
 BUY  if final_score >= 0.25
 SELL if final_score <= -0.25
 HOLD otherwise
-INSUFFICIENT_DATA if fewer than two analysts succeeded
+INSUFFICIENT_DATA if fewer than two analysts have a usable score
 ```
 
-Exclude failed analysts and those with zero confidence. Always show both the base score and the adjustment, so the LLM's effect is visible.
+Exclude failed analysts and those with zero confidence; neither has a usable score. Always show both the base score and the adjustment, so the LLM's effect is visible.
 
 ## 5. RAG
 
@@ -191,6 +193,8 @@ Exclude failed analysts and those with zero confidence. Always show both the bas
 4. Grade relevance. If the results are weak, rewrite the query and retry, at most twice.
 5. Generate an answer with `chunk_id` citations.
 6. Check in code that every cited ID was actually retrieved, and that every number in a claim appears in a passage it cites. Reject any claim that fails.
+
+The financial analyst searches the newest quarter's filings first, and all of them only if those give no answer.
 
 ### Evaluation
 Write 30 questions by hand from real filings, including 5 that the filings cannot answer. Record the expected source section for each.
@@ -355,7 +359,7 @@ stock-agents/
   tests/
 ```
 
-**Stack:** Python 3.11+, LangChain 1.x, LangGraph 1.x, Ollama, Chroma, FastEmbed (embeddings and reranker), bm25s, Beautiful Soup, pandas, Pydantic, Streamlit, Plotly, pytest, ruff. Pin exact versions in a lockfile. LangSmith tracing is optional.
+**Stack:** Python 3.11+, LangChain 1.x, LangGraph 1.x, Ollama, Chroma, FastEmbed (embeddings and reranker), bm25s, Beautiful Soup, pandas, Pydantic, LangGraph's SQLite checkpointer, Streamlit, Plotly, pytest, ruff. Pin exact versions in a lockfile. LangSmith tracing is optional.
 
 ## 12. Build plan
 

@@ -150,3 +150,26 @@ def test_lowest_ranked_passage_is_dropped_when_the_prompt_is_full(store, config)
 
 def test_digits_cost_more_than_letters():
     assert estimate_llm_tokens("1234567890") > 3 * estimate_llm_tokens("abcdefghij")
+
+
+def test_recent_search_covers_the_newest_report_and_its_earnings_release(store, config):
+    add(store, "AAA-7", "prices went up", filed_at=20260725)  # 7 days before the next report
+    add(store, "AAA-8", "margins were flat", filed_at=20260801)
+    add(store, "AAA-9", "costs rose sharply", filed_at=20261101)
+
+    def recent(as_of):
+        found = retrieve(
+            "question about tariffs",
+            "AAA",
+            as_of,
+            store,
+            no_rerank,
+            config.rag,
+            "vector",
+            recent_only=True,
+        )
+        return [passage.chunk_id for passage in found]
+
+    assert recent(date(2026, 8, 31)) == ["AAA-7", "AAA-8"]  # not May, and not the future
+    assert recent(date(2026, 11, 30)) == ["AAA-9"]
+    assert recent(date(2026, 1, 1)) == []

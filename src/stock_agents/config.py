@@ -84,6 +84,10 @@ class ModelsConfig(StrictModel):
             raise ValueError(f"unknown model profiles: {sorted(unknown)}")
         return self
 
+    def using(self, profile: str) -> Self:
+        """The same profiles, with every role on one of them."""
+        return type(self)(profiles=self.profiles, default=profile)
+
     def for_role(self, role: Role) -> ModelProfile:
         return self.profiles[self.roles.get(role, self.default)]
 
@@ -148,9 +152,24 @@ class FinancialConfig(StrictModel):
     pe_to_median: Band
 
 
+class SentimentConfig(StrictModel):
+    half_life_days: float = Field(gt=0)
+    min_relevance: float = Field(ge=0, le=1)
+    full_confidence_articles: int = Field(gt=0)
+
+
+class AnalystWeights(StrictModel):
+    financial: float = Field(gt=0)
+    technical: float = Field(gt=0)
+    sentiment: float = Field(gt=0)
+
+
 class ScoringConfig(StrictModel):
     technical: TechnicalConfig
     financial: FinancialConfig
+    sentiment: SentimentConfig
+    analyst_weights: AnalystWeights
+    min_analysts: int = Field(ge=1, le=3)
     pe_history_months: int = Field(gt=0)
     pe_min_months: int = Field(gt=0)
 
@@ -170,6 +189,7 @@ class RagConfig(StrictModel):
     candidates: int = Field(gt=0)
     results: int = Field(gt=0)
     max_passage_tokens: int = Field(gt=0)
+    recent_days: int = Field(ge=0)
     max_rewrites: int = Field(ge=0, le=2)  # SPEC.md section 5: at most twice
 
     @model_validator(mode="after")
@@ -185,11 +205,18 @@ class RagConfig(StrictModel):
         return self
 
 
+class AgentsConfig(StrictModel):
+    articles_per_batch: int = Field(gt=0)
+    evidence_articles: int = Field(gt=0)
+    max_filing_questions: int = Field(ge=0)
+
+
 class Config(StrictModel):
     demo_tickers: list[str]
     data: DataConfig
     scoring: ScoringConfig
     rag: RagConfig
+    agents: AgentsConfig
     models: ModelsConfig
 
 

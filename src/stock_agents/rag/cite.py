@@ -1,15 +1,14 @@
 """Answer from filings: `python -m stock_agents.rag.cite TICKER "QUESTION" [--as-of DATE]`."""
 
 import argparse
-import re
 import sys
 from datetime import date, datetime
-from decimal import Decimal
 
 from anthropic import APIConnectionError
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
+from stock_agents.analysis.numbers import numbers_in
 from stock_agents.config import load_config
 from stock_agents.data.common import NEW_YORK
 from stock_agents.llm import build_model, get_model
@@ -40,10 +39,6 @@ Rules:
 First decide `answerable`. It is true if the passages answer the question fully or in part. It is
 false if they only cover the same topic, or a different company, place, product or measure than the
 question asks for. If it is false, return no claims."""
-
-
-# Skips digits inside a word, such as the 2 in "Q2".
-NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
 
 
 class Claim(BaseModel):
@@ -103,14 +98,9 @@ def _problem(claim: Claim, retrieved: dict[str, Passage]) -> str | None:
         return "cites a passage that was not retrieved"
     # The same text that the LLM saw, so the dates next to each passage count too.
     source = format_passages([retrieved[id_] for id_ in claim.chunk_ids])
-    if missing := _numbers(claim.text) - _numbers(source):
+    if missing := numbers_in(claim.text) - numbers_in(source):
         return f"numbers not in the cited passages: {', '.join(map(str, sorted(missing)))}"
     return None
-
-
-def _numbers(text: str) -> set[Decimal]:
-    """Compares values, so 1,628 equals 1628. Rounded or calculated numbers do not match."""
-    return {Decimal(number.replace(",", "")) for number in NUMBER.findall(text)}
 
 
 def main() -> None:

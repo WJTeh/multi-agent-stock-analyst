@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict
 
 from stock_agents.analysis import indicators, ratios
 from stock_agents.config import Band, FinancialConfig, ScoringConfig, TechnicalConfig
+from stock_agents.schemas import AnalystReport
 
 
 class Signal(BaseModel):
@@ -109,3 +110,19 @@ def score_financial(
 
 def _signal(name: str, value: float | None, points: int | None, weight: float) -> Signal:
     return Signal(name=name, values={name: value}, points=points, weight=weight)
+
+
+def combine_analysts(reports: list[AnalystReport], config: ScoringConfig) -> float | None:
+    """Average of the analysts' scores, weighted by importance and confidence.
+
+    None if too few analysts have a usable score. A failed analyst has none, and neither does one
+    with zero confidence, such as sentiment in a period without relevant news.
+    """
+    usable = [
+        (getattr(config.analyst_weights, r.analyst) * r.confidence, r.score)
+        for r in reports
+        if r.status == "ok" and r.score is not None and r.confidence
+    ]
+    if len(usable) < config.min_analysts:
+        return None
+    return sum(weight * score for weight, score in usable) / sum(weight for weight, _ in usable)

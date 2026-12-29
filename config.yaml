@@ -31,6 +31,12 @@ scoring:
     debt_to_equity: {good: 0.5, bad: 2.0}
     fcf_yield: {good: 0.05, bad: 0.02}
     pe_to_median: {good: 0.85, bad: 1.25}
+  sentiment:
+    half_life_days: 3 # an article's weight halves every 3 days
+    min_relevance: 0.5 # from here on, an article counts towards confidence
+    full_confidence_articles: 10
+  analyst_weights: {financial: 0.40, technical: 0.35, sentiment: 0.25}
+  min_analysts: 2 # with fewer usable scores the result is INSUFFICIENT_DATA
   pe_history_months: 60
   pe_min_months: 36 # with fewer months, the P/E comparison is unavailable
 
@@ -45,7 +51,15 @@ rag:
   candidates: 20 # taken from each search, and again after merging, for reranking
   results: 5 # the most passages kept for the answer
   max_passage_tokens: 5600 # fewer are kept if they are longer; leaves room for instructions
+  # "Recent" filings: the newest 10-K or 10-Q, and any filed from this many days before it, so that
+  # the same quarter's earnings release is included.
+  recent_days: 45
   max_rewrites: 2 # new searches when no passage is relevant; 2 is the most allowed
+
+agents:
+  articles_per_batch: 10 # labelled in one LLM call
+  evidence_articles: 5 # the heaviest articles, passed on to the later agents
+  max_filing_questions: 3 # each one costs at least two LLM calls
 
 # Model settings. No model name may appear anywhere else in the code.
 models:

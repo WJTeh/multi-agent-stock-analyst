@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-26):** draft. Phase 3 is confirmed done. No phase 4 code exists yet. Do not start until the project owner has answered the questions under "Please decide" and said to start.
+**Status (2026-12-29):** step 1 is built and committed. Next: the project owner labels 100 headlines (moved forward from step 3), because the judge builds on the sentiment score. Do not start step 2 until they say so.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -30,11 +30,12 @@ I'll stop after each step so you can review it and decide whether to commit.
 - New: `agents/`, `graph.py`, `analyse.py`, `analysis/sentiment.py`, `analysis/risk.py`, `evals/` tests and unit tests using a fake LLM and no network.
 - Changed: `schemas.py`, `analysis/scoring.py`, `config.py`, `config.yaml`, `pyproject.toml`.
 
-## Please decide
-1. **New dependency:** `langgraph-checkpoint-sqlite`, needed for the SQLite checkpoints in the spec. OK to add?
-2. **Earnings date:** we have no calendar source. I suggest estimating it from past earnings releases and labelling it "estimated".
-3. **Your time:** the tests need you to label 100 headlines and check 20 reports. I shouldn't label them, because that would be AI marking AI.
-4. **Model:** `local` stays the default. I suggest an `--profile claude_code` option for the whole analysis, since no phase 4 agent needs tools. It would use much more of your Pro allowance than single questions.
+## Decided (2026-12-29)
+1. **Dependency:** `langgraph-checkpoint-sqlite` is added.
+2. **Earnings date:** estimated from past earnings releases and labelled "estimated".
+3. **Manual checks:** the project owner labels 100 headlines and checks 20 reports in step 3.
+4. **Model:** `local` is the default. `--profile claude_code` runs the whole analysis on Claude.
+5. **Too little data:** an analyst counts only if it has a score and a confidence above zero. A quiet news period therefore does not count as a success.
 
 ## Settled earlier
 - 88% claim support from the local model (target 90%) is accepted as a known limitation. See the README.

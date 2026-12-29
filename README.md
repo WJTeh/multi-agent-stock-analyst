@@ -3,7 +3,7 @@
 A LangGraph system that analyses a US stock and returns a cited Buy, Hold or Sell
 recommendation. **Educational project, not financial advice.**
 
-Status: phases 1 (foundations) and 2 (scoring) built; phase 3 (RAG) in progress. See [SPEC.md](SPEC.md) for the design.
+Status: phases 1 (foundations), 2 (scoring) and 3 (RAG) built; phase 4 (agents) in progress. See [SPEC.md](SPEC.md) for the design.
 
 ## Setup
 
@@ -65,6 +65,27 @@ uv run python -m stock_agents.scores AAPL --as-of 2024-06-28  # one stock on a p
 Technical and financial scores run from -1 to 1 and are calculated entirely in Python. A metric
 that cannot be calculated lowers the confidence instead of being guessed. Thresholds are in
 `config.yaml`.
+
+## Analysis
+
+```shell
+uv run python -m stock_agents.analyse NVDA --as-of 2026-12-22   # needs Ollama running
+```
+
+Three analysts run as parallel LangGraph branches: technical, financial (with filing search) and
+sentiment. Code sets every score. The LLM labels the news and explains the evidence, and code
+rejects an explanation that cites unknown evidence or contains a number its evidence does not.
+
+- Filing questions search the newest quarter's filings first, and older ones only if those give no
+  answer. Code adds the period to every filing claim.
+- An analyst that fails is shown as failed with the reason, and the others continue. With fewer than
+  two usable scores the result is `INSUFFICIENT_DATA`.
+- Every step is saved in `.cache/checkpoints.sqlite`. Run the same command again to finish a run that
+  was stopped, or to see a finished one. `--new` discards the saved result.
+- `--profile claude_code` uses Claude for every agent (see Setup) and more of your plan's allowance.
+
+The bull, bear, judge and report steps are not built yet, so this ends with a base score, not a
+recommendation.
 
 ## Filing search
 

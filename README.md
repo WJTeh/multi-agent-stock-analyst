@@ -186,6 +186,21 @@ The same 50 questions, prompt and local search, with only the answer step change
 | `granite4.2:8b` | 100% | 100% | 1.7 | 91% |
 | `deepseek-r1:8b` | 95% | 100% | 8.2 | 100% |
 
+### News sentiment
+
+100 headlines labelled by hand by the project owner, 10 per stock, from dates not used while writing
+the prompt. Run it with `uv run python -m evals.news_sentiment local`.
+
+| Labels from `qwen3.5:9b` | Agreement (target 80%) | Positive (22) | Neutral (68) | Negative (10) |
+|---|---|---|---|---|
+| First prompt | 41% | 20 | 12 | 9 |
+| Current prompt | 75% | 13 | 53 | 9 |
+
+- The current prompt misses the target. Always answering "neutral" would agree 68% of the time.
+- It leans negative: the average label is -0.02, against +0.12 by hand.
+- On the 62 articles it rates relevant, which drive the score, agreement is 65%.
+- The hand labels followed the same definitions as the current prompt, which favours it over the first.
+
 ## Known limitations
 
 - With the local model, 88% of the claims in filing answers are supported by their passages, below

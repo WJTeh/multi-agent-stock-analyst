@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-29):** step 1 is built and committed. Next: the project owner labels 100 headlines (moved forward from step 3), because the judge builds on the sentiment score. Do not start step 2 until they say so.
+**Status (2026-12-29):** step 1 is built and committed. The project owner has labelled 100 headlines: the model agrees on 75% (target 80%) and leans negative. Next: decide how to improve the labels. Do not start step 2 until they say so.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 

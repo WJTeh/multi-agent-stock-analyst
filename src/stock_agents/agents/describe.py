@@ -3,16 +3,22 @@
 from collections.abc import Callable
 
 from stock_agents.analysis.scoring import Signal
-from stock_agents.schemas import Evidence
+from stock_agents.schemas import AnalysisState, AnalystReport, Evidence
 
 EFFECT = {1: "positive", 0: "neutral", -1: "negative"}
+
+
+def _compare(value: float, other: float) -> str:
+    """Models sometimes compare two numbers wrongly, so code does it for them."""
+    return "above" if value > other else "below" if value < other else "equal to"
 
 
 def _trend(signal: Signal) -> str:
     close, short, long = (signal.values[name] for name in ("close", "sma50", "sma200"))
     order = {
         1: "the price is above the 50-day average, which is above the 200-day average",
-        0: "the price and the averages are not in a clear order",
+        0: f"the price is {_compare(close, short)} the 50-day average and {_compare(close, long)} "
+        "the 200-day average, which is not a clear trend",
         -1: "the price is below the 50-day average, which is below the 200-day average",
     }[signal.points]
     return (
@@ -53,6 +59,11 @@ def _revenue(signal: Signal) -> str:
     return f"Revenue, trailing 12 months: {word} by {abs(growth):.1%} in a year"
 
 
+def _pe(signal: Signal) -> str:
+    ratio = signal.values["pe_to_median"]
+    return f"P/E: {ratio:.2f} times its own 5-year median, so {_compare(ratio, 1)} the median"
+
+
 DESCRIBE: dict[str, Callable[[Signal], str]] = {
     "trend": _trend,
     "momentum": _simple("Price change over 5 months, ending 1 month ago: {:+.1%}"),
@@ -64,7 +75,7 @@ DESCRIBE: dict[str, Callable[[Signal], str]] = {
     "return_on_equity": _simple("Return on equity: {:.1%}"),
     "debt_to_equity": _simple("Debt / equity: {:.2f}"),
     "fcf_yield": _simple("Free cash flow yield: {:.1%}"),
-    "pe_to_median": _simple("P/E divided by its own 5-year median: {:.2f}"),
+    "pe_to_median": _pe,
 }
 
 
@@ -84,3 +95,17 @@ def metric_evidence(signals: list[Signal], prefix: str) -> list[Evidence]:
 def missing_note(signals: list[Signal]) -> list[str]:
     missing = [signal.name.replace("_", " ") for signal in signals if signal.points is None]
     return [f"Not available: {', '.join(missing)}."] if missing else []
+
+
+def in_order(reports: list[AnalystReport]) -> list[AnalystReport]:
+    """In a fixed order, because the parallel analysts can finish in any order."""
+    order = ("technical", "financial", "sentiment")
+    return sorted(reports, key=lambda report: order.index(report.analyst))
+
+
+def all_evidence(state: AnalysisState) -> list[Evidence]:
+    return [item for report in in_order(state["reports"]) for item in report.evidence]
+
+
+def format_evidence(evidence: list[Evidence]) -> str:
+    return "\n".join(f"[{item.id}] {item.text}" for item in evidence)

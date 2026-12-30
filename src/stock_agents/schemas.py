@@ -42,7 +42,7 @@ class AnalystReport(BaseModel):
     status: Literal["ok", "failed"]
     score: float | None = None  # -1 to 1, set by code
     confidence: float | None = None  # 0 to 1, set by code
-    summary: str = ""  # written by the LLM, with evidence IDs added by code
+    summary: str = ""  # by the LLM, with evidence IDs added by code; empty if it failed
     evidence: list[Evidence] = []
     notes: list[str] = []  # set by code: why it failed, or what is missing
 
@@ -60,6 +60,7 @@ class AnalysisState(TypedDict, total=False):
     final_score: float | None
     recommendation: Recommendation
     risk_flags: list[str]
+    report_md: str
 
 
 class CitedPoint(BaseModel):
@@ -71,6 +72,12 @@ class CitedPoints(BaseModel):
     """An explanation. Code checks each point against the evidence it cites."""
 
     points: list[CitedPoint] = Field(min_length=1, max_length=4)
+
+
+class Overview(CitedPoints):
+    """The start of the report."""
+
+    points: list[CitedPoint] = Field(min_length=3, max_length=5)
 
 
 class DebateCase(CitedPoints):

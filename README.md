@@ -78,8 +78,9 @@ rejects an explanation that cites unknown evidence or contains a number its evid
 
 - Filing questions search the newest quarter's filings first, and older ones only if those give no
   answer. Code adds the period to every filing claim.
-- An analyst that fails is shown as failed with the reason, and the others continue. With fewer than
-  two usable scores the result is `INSUFFICIENT_DATA`.
+- An analyst without a valid score is shown as failed with the reason, and the others continue. If only
+  its explanation fails the checks, the score is kept and the report says that the text is missing.
+  With fewer than two usable scores the result is `INSUFFICIENT_DATA`.
 - Every step is saved in `.cache/checkpoints.sqlite`. Run the same command again to finish a run that
   was stopped, or to see a finished one. `--new` discards the saved result.
 - `--profile claude_code` uses Claude for every agent (see Setup) and more of your plan's allowance.
@@ -96,7 +97,9 @@ After the analysts:
   a year ago plus 52 weeks. Over two years of the 10 demo stocks, the warning was on a week before all
   80 releases. About 1 in 9 warning days had no release in the next 14 days.
 
-The report writer is not built yet, so this prints the results without an overview.
+The result is a Markdown report. The LLM writes only a short overview, checked like the other texts.
+Code writes the scores, tables, warnings and source links, so a model cannot mistype them. With too
+little data, code writes the whole report. To save it, add `> report.md` to the command.
 
 ## Filing search
 

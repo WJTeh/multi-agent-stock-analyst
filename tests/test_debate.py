@@ -6,8 +6,8 @@ import pytest
 from fake_model import fake
 from graph_fixtures import AS_OF, decision, failing, points
 
-from stock_agents.agents.debate import NO_CASE, NO_FILING, _argue, _vague_period, _wrong_side
-from stock_agents.analyse import format_analysis
+from stock_agents.agents.debate import NO_CASE, NO_FILING, _argue, _wrong_side
+from stock_agents.agents.explain import find_vague_period
 from stock_agents.analysis.scoring import clip, recommend
 from stock_agents.data.filings import FilingsDataError
 from stock_agents.graph import build_graph, open_checkpoints, run_analysis
@@ -26,7 +26,7 @@ def test_the_debate_ends_in_a_recommendation(graph, services, models):
     assert state["adjustment"] == 0.1
     assert state["final_score"] == pytest.approx(state["base_score"] + 0.1)
     assert state["recommendation"] == "BUY"
-    assert "judge +0.10" in format_analysis(state)
+    assert "judge +0.10" in state["report_md"]
     assert state["bull_case"] in models["bear"].seen[0][0].content
     judge_prompt = models["judge"].seen[0][0].content
     assert state["bull_case"] in judge_prompt and state["bear_case"] in judge_prompt
@@ -69,7 +69,7 @@ def test_the_judge_is_not_asked_after_only_one_side(graph, services, models, sid
     assert f"the {side} gave no valid answer" in state["judge_reason"]
     assert state["recommendation"] == "BUY"  # from the base score
     assert models["judge"].seen == []
-    assert f"{side.capitalize()} case: none" in format_analysis(state)
+    assert f"## {side.capitalize()} case\n\nMissing" in state["report_md"]
 
 
 def test_recommendation_limits_are_included(services):
@@ -109,10 +109,10 @@ def test_a_run_stopped_in_the_debate_resumes_there(tmp_path, services, models):
     assert len(models["technical_analyst"].seen) == len(models["bull"].seen) == 1
 
 
-def test_a_run_finished_before_the_debate_existed_is_run_again(graph, services):
+def test_a_run_finished_without_a_report_is_run_again(graph, services):
     config = {"configurable": {"thread_id": f"AAA-{AS_OF}-small"}}
     old = {"ticker": "AAA", "as_of": AS_OF, "reports": [], "base_score": 0.9}
-    graph.update_state(config, old, as_node="risk_check")
+    graph.update_state(config, old, as_node="report_writer")
     state = run(graph, services)
     assert len(state["reports"]) == 3
     assert state["base_score"] != 0.9
@@ -162,7 +162,7 @@ def test_vague_periods_are_rejected_unless_the_evidence_uses_them():
 
     def problem(text, id_):
         points = [{"text": text, "evidence_ids": [id_]}]
-        return _vague_period(DebateCase.model_validate({"points": points}), evidence)
+        return find_vague_period(DebateCase.model_validate({"points": points}), evidence)
 
     assert '"Last quarter"' in problem("Last quarter had a gain.", "C1")
     assert problem("The third quarter of 2025 had a gain.", "C1") is None

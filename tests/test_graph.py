@@ -8,7 +8,6 @@ from graph_fixtures import ANSWERS, AS_OF, PASSAGE, article, failing, labels, po
 
 from stock_agents.agents.analysts import filing_questions, label_articles
 from stock_agents.agents.explain import find_problem
-from stock_agents.analyse import format_analysis
 from stock_agents.analysis.scoring import Signal, combine_analysts
 from stock_agents.data.filings import FilingsDataError
 from stock_agents.data.fundamentals import FundamentalsDataError
@@ -68,15 +67,25 @@ def test_a_failed_analyst_is_reported_and_the_others_continue(graph, services):
     assert (failed.status, failed.score, failed.evidence) == ("failed", None, [])
     assert failed.notes == ["history starts later"]
     assert state["base_score"] is not None
-    assert "Sentiment: FAILED. history starts later" in format_analysis(state)
+    assert "| Sentiment | FAILED |" in state["report_md"]
+    assert "**Failed.** history starts later" in state["report_md"]
 
 
-def test_an_analyst_with_two_invalid_answers_fails(graph, services, models):
+def test_an_invalid_explanation_is_left_out_but_the_score_is_kept(graph, services, models):
     models["technical_analyst"] = fake(points(("It rose 99%.", ["T1"])))
     state = run_analysis(graph, "AAA", AS_OF, services)
-    failed = by_name(state)["technical"]
-    assert failed.status == "failed" and "99" in failed.notes[0]
+    report = by_name(state)["technical"]
+    assert (report.status, report.summary) == ("ok", "")
+    assert report.score == pytest.approx(0.70) and report.evidence
+    assert "The explanation is missing" in report.notes[-1]
+    assert "- The explanation is missing" in state["report_md"]
     assert len(models["technical_analyst"].seen) == 2
+
+
+def test_sentiment_fails_without_valid_labels(graph, services, models):
+    models["sentiment_analyst"] = fake(labels((1, 1, 1.0)))  # there are two articles
+    failed = by_name(run_analysis(graph, "AAA", AS_OF, services))["sentiment"]
+    assert (failed.status, failed.score) == ("failed", None)
 
 
 def test_two_failures_are_insufficient_data(graph, services, models):
@@ -85,8 +94,8 @@ def test_two_failures_are_insufficient_data(graph, services, models):
     state = run_analysis(graph, "AAA", AS_OF, services)
     assert (state["base_score"], state["recommendation"]) == (None, "INSUFFICIENT_DATA")
     assert state["final_score"] is None
-    assert "INSUFFICIENT_DATA" in format_analysis(state)
-    assert models["bull"].seen == models["judge"].seen == []
+    assert state["report_md"].startswith("# AAA: INSUFFICIENT DATA")
+    assert models["bull"].seen == models["report_writer"].seen == []
 
 
 def test_missing_filings_leave_ratios_only_and_say_so(graph, services, models):

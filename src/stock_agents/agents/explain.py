@@ -5,12 +5,16 @@ from decimal import Decimal
 
 from langchain_core.language_models import BaseChatModel
 
+from stock_agents.agents.describe import format_evidence
 from stock_agents.analysis.numbers import numbers_in
 from stock_agents.schemas import CitedPoints, Evidence
 from stock_agents.structured import generate_structured
 
 # Such as " [T1, T3]" or " (T1)". Models repeat the IDs in the text despite their own field.
 INLINE_IDS = re.compile(r"\s*[\[(][A-Z]\d+(?:,\s*[A-Z]\d+)*[\])]")
+
+# Models wrote "last quarter" for a quarter a year earlier. Number checks cannot see that.
+VAGUE_PERIOD = re.compile(r"\b(?:last|prior|previous|preceding) quarter\b", re.IGNORECASE)
 
 EXPLAIN_PROMPT = """\
 You are the {analyst} analyst for the US stock {ticker}. Today is {as_of}.
@@ -51,10 +55,6 @@ def format_points(answer: CitedPoints) -> str:
     )
 
 
-def format_evidence(evidence: list[Evidence]) -> str:
-    return "\n".join(f"[{item.id}] {item.text}" for item in evidence)
-
-
 def find_problem(answer: CitedPoints, evidence: list[Evidence]) -> str | None:
     """Unknown IDs, or numbers that are not in the evidence cited next to them.
 
@@ -70,6 +70,17 @@ def find_problem(answer: CitedPoints, evidence: list[Evidence]) -> str | None:
         if wrong := numbers_in(point.text) - numbers_in(cited):
             problems += [_misplaced(number, texts) for number in sorted(wrong)]
     return "\n".join(problems) or None
+
+
+def find_vague_period(answer: CitedPoints, evidence: list[Evidence]) -> str | None:
+    """Phrases such as "last quarter", unless the evidence cited next to them uses the same one."""
+    texts = {item.id: item.text.lower() for item in evidence}
+    for point in answer.points:
+        cited = " ".join(texts[id_] for id_ in point.evidence_ids)
+        for phrase in VAGUE_PERIOD.findall(point.text):
+            if phrase.lower() not in cited:
+                return f'Do not write "{phrase}". Name the period exactly as the evidence does.'
+    return None
 
 
 def _misplaced(number: Decimal, texts: dict[str, str]) -> str:

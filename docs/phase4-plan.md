@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-31):** step 1 and part 2a are done. Part 2b (report writer) is in progress. The news labels and the judge missed their targets, and both results are accepted: see the README.
+**Status (2026-12-31):** step 1 is done. Step 2 is done, including the report writer. Next: the rest of step 3 (20 report checks and the final run), when the project owner says so. The news labels and the judge missed their targets, and both results are accepted: see the README.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -69,7 +69,8 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **The filing rule did not fix CAT.** The judge now cites a filing that only repeats the revenue growth, and still moves SELL to HOLD (-0.28 to -0.23).
 - **The judge is unstable.** After small prompt changes, JNJ went from +0.05 to -0.08 on the same evidence. XOM is the first stock where it chose "none".
 - **Judge test, done early:** the local model failed and Claude passed on the fixed cases, but on real stocks Claude also moved CAT to HOLD. See the README. **Decided 2026-12-31:** the adjustment is 0 for every model (`judge_moves_score: false`) and the judge only comments.
-- **Direction errors pass the checks.** The MSFT bear says that a price of 458.91 is above an average of 498.11.
+- **Direction errors pass the checks.** The MSFT bear said that a price of 458.91 is above an average of 498.11, and the CAT overview that a P/E of 1.28 times its median is below it. Code now states both comparisons in the evidence. Other wrong comparisons are still possible.
+- **Decided 2026-12-31:** if only an analyst's explanation fails its checks, its score and evidence are kept and the report says that the text is missing. Before, one wrong date removed XOM's whole sentiment score.
 
 ### Decided (2026-12-30): all three as recommended
 1. **Spec change:** add `judge_reason: str` to the state, because the spec stores the adjustment but not the reason for it. Recommended: yes.

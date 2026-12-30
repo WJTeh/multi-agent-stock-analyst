@@ -1,6 +1,6 @@
 # Multi-Agent Stock Analyst: Project Spec
 
-**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done. In step 2, the bull, bear, judge and risk checks are done, and the report writer is in progress. The judge failed its test, so it comments without changing the score. Details: `docs/phase4-plan.md`.
+**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done. Step 2 (debate, risk checks and report) is done, and step 3 (model tests) is partly done. The judge failed its test, so it comments without changing the score. Details: `docs/phase4-plan.md`.
 
 ## 1. Goal
 
@@ -388,7 +388,7 @@ Finish and test each phase before starting the next.
 
 ### Phase 4: multi-agent graph
 - [x] Three parallel analysts with checkpoints. News labels reached 60% agreement on new headlines against a target of 80%; accepted, and explained in the README.
-- [ ] Bull, bear and judge; risk checks; report writer
+- [x] Bull, bear and judge; risk checks; report writer. The judge failed its test, so it only comments; explained in the README.
 - [ ] Remaining model tests from section 7
 - **Done when:** a command produces a full cited report, and a failed analyst is handled correctly.
 

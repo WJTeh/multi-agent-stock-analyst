@@ -1,12 +1,10 @@
 """Bull, bear and judge. The LLMs argue from the evidence; code limits what the judge can change."""
 
-import re
-
 from langchain_core.language_models import BaseChatModel
 from langgraph.runtime import Runtime
 
-from stock_agents.agents.describe import EFFECT
-from stock_agents.agents.explain import find_problem, format_evidence, format_points
+from stock_agents.agents.describe import EFFECT, all_evidence, format_evidence
+from stock_agents.agents.explain import find_problem, find_vague_period, format_points
 from stock_agents.agents.services import Services
 from stock_agents.analysis.scoring import clip, recommend
 from stock_agents.config import ScoringConfig
@@ -26,8 +24,6 @@ FILING_IDS = "C"
 NO_FILING = "(Not applied: this uses no filing, so the base score already counts it.)"
 SUPPORTS = {"bull": 1, "bear": -1}
 NO_CASE = "The evidence holds no case for this side."
-# Models wrote "last quarter" for a quarter a year earlier. Number checks cannot see that.
-VAGUE_PERIOD = re.compile(r"\b(?:last|prior|previous|preceding) quarter\b", re.IGNORECASE)
 
 CASE_PROMPT = """\
 You argue the {side} case for the US stock {ticker}: why its price may {direction} over the next
@@ -137,7 +133,7 @@ def _argue(side: str, prompt: str, state: AnalysisState, services: Services) -> 
     def problem(answer: DebateCase) -> str | None:
         return (
             find_problem(answer, evidence)
-            or _vague_period(answer, evidence)
+            or find_vague_period(answer, evidence)
             or _wrong_side(side, answer, evidence)
         )
 
@@ -146,17 +142,6 @@ def _argue(side: str, prompt: str, state: AnalysisState, services: Services) -> 
     except StructuredOutputError as error:
         return {f"{side}_case": "", "judge_reason": _no_adjustment(side, error)}
     return {f"{side}_case": format_points(answer) or NO_CASE}
-
-
-def _vague_period(answer: CitedPoints, evidence: list[Evidence]) -> str | None:
-    """Phrases such as "last quarter", unless the evidence cited next to them uses the same one."""
-    texts = {item.id: item.text.lower() for item in evidence}
-    for point in answer.points:
-        cited = " ".join(texts[id_] for id_ in point.evidence_ids)
-        for phrase in VAGUE_PERIOD.findall(point.text):
-            if phrase.lower() not in cited:
-                return f'Do not write "{phrase}". Name the period exactly as the evidence does.'
-    return None
 
 
 def _wrong_side(side: str, answer: DebateCase, evidence: list[Evidence]) -> str | None:
@@ -182,7 +167,7 @@ def decide(state: AnalysisState, model: BaseChatModel, scoring: ScoringConfig) -
         if news:
             return f"The base score already counts the news. Do not use {', '.join(news)}."
         points = as_points(answer)
-        return find_problem(points, evidence) or _vague_period(points, evidence)
+        return find_problem(points, evidence) or find_vague_period(points, evidence)
 
     def as_points(answer: JudgeDecision) -> CitedPoints:
         point = CitedPoint(text=answer.reason, evidence_ids=answer.evidence_ids)
@@ -207,10 +192,3 @@ def decide(state: AnalysisState, model: BaseChatModel, scoring: ScoringConfig) -
 
 def _no_adjustment(role: str, error: StructuredOutputError) -> str:
     return f"No adjustment, because the {role} gave no valid answer. {error}"
-
-
-def all_evidence(state: AnalysisState) -> list[Evidence]:
-    """In a fixed order, because the parallel analysts can finish in any order."""
-    order = ("technical", "financial", "sentiment")
-    reports = sorted(state["reports"], key=lambda report: order.index(report.analyst))
-    return [item for report in reports for item in report.evidence]

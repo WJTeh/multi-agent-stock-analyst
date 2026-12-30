@@ -1,4 +1,4 @@
-"""The analysis graph: three parallel analysts, a debate with a judge, then risk checks."""
+"""The analysis graph: three parallel analysts, a debate, risk checks and a report."""
 
 import sqlite3
 from collections.abc import Iterator
@@ -15,6 +15,7 @@ from langgraph.runtime import Runtime
 
 from stock_agents.agents.analysts import financial_analyst, sentiment_analyst, technical_analyst
 from stock_agents.agents.debate import bear, bull, judge
+from stock_agents.agents.report import report_writer
 from stock_agents.agents.services import Services
 from stock_agents.analysis.prices import adjust_prices
 from stock_agents.analysis.risk import (
@@ -67,7 +68,7 @@ def combine_scores(state: AnalysisState, runtime: Runtime[Services]) -> dict:
 
 
 def enough_data(state: AnalysisState) -> str:
-    return END if state["base_score"] is None else "bull"
+    return "report_writer" if state["base_score"] is None else "bull"
 
 
 def risk_check(state: AnalysisState, runtime: Runtime[Services]) -> dict:
@@ -95,14 +96,16 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
         graph.add_node(name, node)
         graph.add_edge("load_data", name)
     graph.add_edge(list(ANALYSTS), "combine_scores")  # waits for all three
-    graph.add_conditional_edges("combine_scores", enough_data, ["bull", END])
+    graph.add_conditional_edges("combine_scores", enough_data, ["bull", "report_writer"])
     for name, node in {"bull": bull, "bear": bear, "judge": judge}.items():
         graph.add_node(name, node)
     graph.add_node("risk_check", risk_check)
     graph.add_edge("bull", "bear")
     graph.add_edge("bear", "judge")
     graph.add_edge("judge", "risk_check")
-    graph.add_edge("risk_check", END)
+    graph.add_node("report_writer", report_writer)
+    graph.add_edge("risk_check", "report_writer")
+    graph.add_edge("report_writer", END)
     return graph.compile(checkpointer=checkpointer)
 
 
@@ -124,8 +127,8 @@ def run_analysis(
     config = {"configurable": {"thread_id": thread}}
     saved = graph.get_state(config)
     finished = saved.created_at and not saved.next
-    # A run finished by an earlier version of this graph has no final score.
-    if new or (finished and "final_score" not in saved.values):
+    # A run finished by an earlier version of this graph has no report.
+    if new or (finished and "report_md" not in saved.values):
         graph.checkpointer.delete_thread(thread)
         saved = graph.get_state(config)
     elif finished:

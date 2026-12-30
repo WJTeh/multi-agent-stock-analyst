@@ -110,6 +110,13 @@ ANSWERS = {
     ],
     "bull": [points(("Revenue grew by 100.0%.", ["F1"]))],
     "bear": [points(("The RSI is overbought.", ["T4"]))],
+    "report_writer": [
+        points(
+            ("Revenue grew by 100.0%.", ["F1"]),
+            ("New stores raised revenue.", ["C1"]),
+            ("The RSI is overbought.", ["T4"]),
+        )
+    ],
     "judge": [decision("higher", 0.1, "New stores may keep raising revenue.", ["C1"])],
 }
 

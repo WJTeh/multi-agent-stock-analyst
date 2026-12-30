@@ -131,14 +131,15 @@ def _technical(state: AnalysisState, services: Services) -> AnalystReport:
     score = _usable(technical_score(ticker, as_of, services.prices, services.config.scoring))
     evidence = metric_evidence(score.signals, "T")
     model = services.get_model("technical_analyst")
+    summary, problems = _explain("technical", ticker, as_of, evidence, model)
     return AnalystReport(
         analyst="technical",
         status="ok",
         score=score.score,
         confidence=score.confidence,
-        summary=explain("technical", ticker, as_of, evidence, model),
+        summary=summary,
         evidence=evidence,
-        notes=missing_note(score.signals),
+        notes=missing_note(score.signals) + problems,
     )
 
 
@@ -156,15 +157,26 @@ def _financial(state: AnalysisState, services: Services) -> AnalystReport:
         reasons, notes = _filing_evidence(score.signals, state, services)
     evidence = metric_evidence(score.signals, "F") + reasons
     model = services.get_model("financial_analyst")
+    summary, problems = _explain("financial", ticker, as_of, evidence, model)
     return AnalystReport(
         analyst="financial",
         status="ok",
         score=score.score,
         confidence=score.confidence,
-        summary=explain("financial", ticker, as_of, evidence, model),
+        summary=summary,
         evidence=evidence,
-        notes=missing_note(score.signals) + notes,
+        notes=missing_note(score.signals) + notes + problems,
     )
+
+
+def _explain(
+    analyst: Analyst, ticker: str, as_of: date, evidence: list[Evidence], model: BaseChatModel
+) -> tuple[str, list[str]]:
+    """The explanation, or a note that it is missing. The score does not depend on this text."""
+    try:
+        return explain(analyst, ticker, as_of, evidence, model), []
+    except StructuredOutputError as error:
+        return "", [f"The explanation is missing, because it failed its checks. {error}"]
 
 
 def _usable(score: Score) -> Score:
@@ -242,13 +254,15 @@ def _sentiment(state: AnalysisState, services: Services) -> AnalystReport:
             analyst="sentiment", status="ok", score=result.score, confidence=0, notes=[note]
         )
     evidence = _news_evidence(result, as_of, config.agents.evidence_articles)
+    summary, problems = _explain("sentiment", ticker, as_of, evidence, model)
     return AnalystReport(
         analyst="sentiment",
         status="ok",
         score=result.score,
         confidence=result.confidence,
-        summary=explain("sentiment", ticker, as_of, evidence, model),
+        summary=summary,
         evidence=evidence,
+        notes=problems,
     )
 
 

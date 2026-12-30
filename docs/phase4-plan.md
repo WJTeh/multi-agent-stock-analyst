@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-31):** step 1 is done. Step 2 is done, including the report writer. Next: the rest of step 3 (20 report checks and the final run), when the project owner says so. The news labels and the judge missed their targets, and both results are accepted: see the README.
+**Status (2026-12-31):** steps 1 and 2 are done. The rest of step 3 has not started. The news labels and the judge missed their targets, and both results are accepted: see the README. See "Next session" below.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -82,6 +82,18 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **Explanations:** 20 reports with no wrong numbers or directions.
 - **Judge:** done early, in step 2. It failed, so its adjustment is 0.
 - **Final run:** all 10 demo stocks, plus one forced analyst failure. Then update the README.
+
+## Next session
+Idea from the project owner: one app with two uses. The local model is for interview demos, and `--profile claude_code` is for their own stock research. Both already work through the same switch.
+
+Proposed, waiting for the project owner's go-ahead:
+1. Show the model's name in each report.
+2. If the filing search gives two invalid answers, keep the financial score and add a note. Today the whole financial analyst fails.
+3. Run one full NVDA report on Claude and compare it with the local one. The finished graph has not been run on Claude yet.
+4. Prepare the reports to check by hand, with each AI sentence next to its evidence. Undecided: 20 local reports as in the spec, or 10 local and 10 Claude (needs a spec change).
+5. Final run on all 10 demo stocks, then update the README.
+
+Known and not fixed: a wrong date passes the check if another item cited in the same point has that date (XOM bull case, Mizuho upgrade).
 
 ## Files
 - New: `agents/`, `graph.py`, `analyse.py`, `analysis/sentiment.py`, `analysis/risk.py`, `evals/` tests and unit tests using a fake LLM and no network.

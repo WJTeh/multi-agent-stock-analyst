@@ -170,6 +170,9 @@ class ScoringConfig(StrictModel):
     sentiment: SentimentConfig
     analyst_weights: AnalystWeights
     min_analysts: int = Field(ge=1, le=3)
+    max_adjustment: float = Field(ge=0, le=0.15)  # the spec allows no more
+    buy_from: float = Field(gt=0, le=1)
+    sell_from: float = Field(ge=-1, lt=0)
     pe_history_months: int = Field(gt=0)
     pe_min_months: int = Field(gt=0)
 
@@ -178,6 +181,13 @@ class ScoringConfig(StrictModel):
         if self.pe_min_months > self.pe_history_months:
             raise ValueError("pe_min_months must not exceed pe_history_months")
         return self
+
+
+class RiskConfig(StrictModel):
+    volatility_days: int = Field(gt=1)
+    high_volatility: float = Field(gt=0)
+    earnings_days: int = Field(ge=0)
+    low_confidence: float = Field(ge=0, le=1)
 
 
 class RagConfig(StrictModel):
@@ -215,6 +225,7 @@ class Config(StrictModel):
     demo_tickers: list[str]
     data: DataConfig
     scoring: ScoringConfig
+    risk: RiskConfig
     rag: RagConfig
     agents: AgentsConfig
     models: ModelsConfig

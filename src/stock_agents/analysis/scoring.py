@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict
 
 from stock_agents.analysis import indicators, ratios
 from stock_agents.config import Band, FinancialConfig, ScoringConfig, TechnicalConfig
-from stock_agents.schemas import AnalystReport
+from stock_agents.schemas import AnalystReport, Recommendation
 
 
 class Signal(BaseModel):
@@ -126,3 +126,14 @@ def combine_analysts(reports: list[AnalystReport], config: ScoringConfig) -> flo
     if len(usable) < config.min_analysts:
         return None
     return sum(weight * score for weight, score in usable) / sum(weight for weight, _ in usable)
+
+
+def clip(value: float, limit: float) -> float:
+    """Keep `value` within +/-`limit`. Rounding removes float noise, as in 0.1 + 0.15 < 0.25."""
+    return round(max(-limit, min(limit, value)), 9)
+
+
+def recommend(final_score: float, config: ScoringConfig) -> Recommendation:
+    if final_score >= config.buy_from:
+        return "BUY"
+    return "SELL" if final_score <= config.sell_from else "HOLD"

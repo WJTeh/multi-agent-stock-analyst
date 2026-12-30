@@ -1,6 +1,6 @@
 # Multi-Agent Stock Analyst: Project Spec
 
-**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done, and step 2 (bull, bear, judge, risk checks, report) has not started. Details: `docs/phase4-plan.md`.
+**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done. In step 2, the bull, bear, judge and risk checks are built and waiting for review; the report writer has not started. Details: `docs/phase4-plan.md`.
 
 ## 1. Goal
 
@@ -109,6 +109,7 @@ class AnalysisState(TypedDict):
     bull_case: str
     bear_case: str
     adjustment: float
+    judge_reason: str  # for the adjustment, or why there is none
     final_score: float | None
     recommendation: Literal["BUY", "HOLD", "SELL", "INSUFFICIENT_DATA"]
     risk_flags: list[str]

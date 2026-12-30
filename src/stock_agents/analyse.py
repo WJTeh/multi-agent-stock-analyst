@@ -34,7 +34,16 @@ def format_analysis(state: AnalysisState) -> str:
     if state["base_score"] is None:
         parts.append("INSUFFICIENT_DATA: too few analysts have a usable score.")
     else:
-        parts.append(f"Base score: {state['base_score']:+.2f}")
+        parts += [
+            f"Bull case: {state['bull_case'] or 'none'}",
+            f"Bear case: {state['bear_case'] or 'none'}",
+            f"Judge: {state['judge_reason']}",
+            "\n".join(
+                ["Risk warnings:", *(f"- {flag}" for flag in state["risk_flags"] or ["none"])]
+            ),
+            f"{state['recommendation']}: final score {state['final_score']:+.2f} "
+            f"(base {state['base_score']:+.2f}, judge {state['adjustment']:+.2f})",
+        ]
     return "\n\n".join(parts)
 
 

@@ -4,9 +4,17 @@ import operator
 from datetime import date
 from typing import Annotated, Literal, TypedDict
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AfterValidator, BaseModel, Field
 
 NonEmptyText = Annotated[str, Field(min_length=1)]
+
+
+def _without_brackets(ids: list[str]) -> list[str]:
+    """Models often copy the brackets too, as in "[T1]". That is the same citation."""
+    return [id_.strip("[]() ") for id_ in ids]
+
+
+EvidenceIds = Annotated[list[str], Field(min_length=1), AfterValidator(_without_brackets)]
 
 
 Analyst = Literal["technical", "financial", "sentiment"]
@@ -45,22 +53,22 @@ class AnalysisState(TypedDict, total=False):
     data_errors: dict[str, str]  # by data type, from loading
     reports: Annotated[list[AnalystReport], operator.add]  # parallel-safe
     base_score: float | None
+    bull_case: str  # empty if it failed
+    bear_case: str
+    adjustment: float  # the judge's change to the base score, limited by code
+    judge_reason: str  # for the adjustment, or why there is none
+    final_score: float | None
     recommendation: Recommendation
+    risk_flags: list[str]
 
 
 class CitedPoint(BaseModel):
     text: NonEmptyText = Field(description="One sentence, without evidence IDs")
-    evidence_ids: list[str] = Field(min_length=1, description="IDs of the evidence it is based on")
-
-    @field_validator("evidence_ids")
-    @classmethod
-    def without_brackets(cls, ids: list[str]) -> list[str]:
-        """Models often copy the brackets too, as in "[T1]". That is the same citation."""
-        return [id_.strip("[]() ") for id_ in ids]
+    evidence_ids: EvidenceIds = Field(description="IDs of the evidence it is based on")
 
 
 class CitedPoints(BaseModel):
-    """An analyst's explanation. Each point is checked against the evidence it cites."""
+    """An explanation or one side of the debate. Code checks each point against its evidence."""
 
     points: list[CitedPoint] = Field(min_length=1, max_length=4)
 
@@ -99,8 +107,8 @@ class RelevanceGrade(BaseModel):
 
 
 class JudgeDecision(BaseModel):
-    """The judge's bounded change to the score, backed by evidence."""
+    """The judge's proposed change to the score, backed by evidence. Code limits its size."""
 
-    adjustment: float = Field(ge=-0.15, le=0.15, description="Between -0.15 and 0.15")
+    adjustment: float = Field(allow_inf_nan=False, description="Between -0.15 and 0.15")
     reason: NonEmptyText
-    evidence_ids: list[str] = Field(min_length=1, description="IDs of the evidence relied on")
+    evidence_ids: EvidenceIds = Field(description="IDs of the evidence relied on")

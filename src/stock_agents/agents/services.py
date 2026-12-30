@@ -20,6 +20,10 @@ from stock_agents.rag.ingest import ingest
 from stock_agents.rag.retrieve import Passage, retrieve
 from stock_agents.rag.store import CpuEmbeddings, CpuReranker, open_store
 
+# Two years of quarterly releases. Estimating the next date needs one year, and some companies
+# publish extra ones.
+EARNINGS_RELEASES = 8
+
 
 @dataclass(frozen=True)
 class Services:
@@ -30,6 +34,7 @@ class Services:
     index_filings: Callable[[str, date], object]  # ticker, as_of
     # search text, ticker, as_of, recent filings only
     search_filings: Callable[[str, str, date, bool], list[Passage]]
+    earnings_dates: Callable[[str, date], list[date]]  # past releases, by ticker and as_of
     get_model: Callable[[Role], BaseChatModel]
 
 
@@ -50,5 +55,9 @@ def real_services(config: Config) -> Services:
         search_filings=lambda text, ticker, as_of, recent_only: retrieve(
             text, ticker, as_of, store, rerank, rag, recent_only=recent_only
         ),
+        earnings_dates=lambda ticker, as_of: [
+            filing.filed_at
+            for filing in filings.list_filings(ticker, as_of, {"8-K": EARNINGS_RELEASES})
+        ],
         get_model=lambda role: get_model(role, config),
     )

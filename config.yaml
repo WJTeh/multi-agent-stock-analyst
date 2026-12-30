@@ -37,8 +37,18 @@ scoring:
     full_confidence_articles: 10
   analyst_weights: {financial: 0.40, technical: 0.35, sentiment: 0.25}
   min_analysts: 2 # with fewer usable scores the result is INSUFFICIENT_DATA
+  max_adjustment: 0.15 # the most the judge can move the score; the code allows no higher value
+  buy_from: 0.25 # BUY at this final score or above
+  sell_from: -0.25 # SELL at this final score or below; HOLD in between
   pe_history_months: 60
   pe_min_months: 36 # with fewer months, the P/E comparison is unavailable
+
+# When to warn the reader. Warnings never change the score.
+risk:
+  volatility_days: 60 # trading days
+  high_volatility: 0.40 # yearly; 0.40 is 40%
+  earnings_days: 14 # warn if the estimated earnings release is at most this many days away
+  low_confidence: 0.5 # warn if an analyst's confidence is lower
 
 rag:
   embedding_model: BAAI/bge-small-en-v1.5 # runs on the CPU

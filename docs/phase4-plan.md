@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-30):** step 1 is done. On 50 new headlines the revised news prompt agrees with the project owner's labels on 60% with the local model and 72% with Claude (target 80%). Both miss, and this is accepted as a known limitation: see the README. The prompt and the default model stay as they are. Next: step 2, when the project owner says so.
+**Status (2026-12-30):** step 1 is done. Part 2a of step 2 is built and waiting for the project owner's review. Do not start part 2b (report writer) until they say so. The news labels missed their 80% target, which is accepted: see the README.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -15,10 +15,52 @@ I'll stop after each step so you can review it and decide whether to commit.
 - **Graph:** three branches run in parallel. An expected error, such as missing data or invalid output, gives a `failed` report and the others continue. SQLite checkpoints let a stopped run resume.
 
 ## Step 2: debate, risk checks and report
-- **Bull and bear:** one argument each, using only collected evidence. The bear sees the bull's case, as in the spec's diagram.
-- **Judge:** proposes an adjustment and cites evidence IDs. Code limits it to ±0.15 and sets it to 0 if the citations are invalid.
-- **Risk checks:** volatility, missing data and a possible upcoming earnings date, all in code.
-- **Report writer:** the LLM writes the text; code inserts the scores, recommendation, figures and links. The phase 3 number check covers every LLM text.
+**Approved (2026-12-30).** Built in two parts, with a stop for review after each.
+
+```text
+combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
+        \-- too little data ------------------------------/
+```
+
+### Part 2a: bull, bear, judge and risk checks
+- **Bull and bear:** 2 to 4 cited points each, using only the collected evidence. They reuse step 1's checks: every ID must exist, and every number must be in the evidence it cites. The bear also sees the bull's case.
+- **Judge:** sees the evidence, both cases and the base score. It returns an adjustment, a reason and evidence IDs. The base score already counts the metrics, so it may adjust only for something the score misses, such as the cause of a change or a conflict between analysts.
+- **Limits in code:** a larger adjustment is cut to ±0.15. Unknown IDs or wrong numbers get one retry, then the adjustment is 0. Code then sets the final score and the recommendation.
+- **Failures:** if the bull, bear or judge gives no valid answer, the adjustment is 0, the base score stands and the report says why. If the bull or bear fails, the judge is not asked, because it would hear only one side.
+- **Risk checks:** warnings only. They never change the score.
+  - Volatility: the last 60 trading days, as a yearly figure, is above 40%. On 29 December this flags NVDA (90%), CAT (51%) and GOOGL (43%).
+  - Coverage: an analyst failed, has no usable score, or has a confidence below 0.5.
+  - Earnings: an estimated release date is at most 14 days away. The estimate is a release from the past year plus 364 days, always labelled "estimated". If the dates cannot be loaded, the report says so.
+
+### Part 2b: report writer
+- **LLM:** writes only a short overview of 3 to 5 cited points, with the same ID and number checks.
+- **Code:** writes everything else in Markdown: recommendation, base score, adjustment, final score, analyst table, both cases, the judge's reason, risk warnings, missing data, numbered evidence with links, and the disclaimer.
+- **Too little data:** code alone writes the report, showing what is available and what failed.
+- **Overview fails:** the report is still printed, and says that the overview is missing.
+- **Old results:** a saved run from step 1 has no report, so it is run again instead of being shown as finished.
+
+### Files
+- New: `agents/debate.py`, `agents/report.py`, `analysis/risk.py`, `tests/graph_fixtures.py`, `tests/test_debate.py`, `tests/test_risk.py`, `tests/test_report.py`.
+- Changed: `schemas.py`, `graph.py`, `analyse.py`, `agents/explain.py` (share its checks), `agents/services.py` (earnings dates), `analysis/scoring.py` (final score), `config.py`, `config.yaml`, `tests/test_graph.py`, `README.md`, `SPEC.md`.
+- No new dependencies.
+
+### Tests
+- An adjustment of 0.3 becomes 0.15. Invalid citations give 0. A final score of exactly 0.25 is BUY and -0.25 is SELL.
+- Each failure above, with a fake model. Too little data never calls the debate models.
+- A release or price after `as_of` never affects a risk warning.
+- A stopped run resumes at the debate without repeating the analysts.
+- Then one real run on NVDA with the local model, checking that prompts stay under 6000 tokens.
+
+### Why this design
+- **The debate cannot move the result far.** The LLM's effect is at most ±0.15 and is always shown next to the base score.
+- **Code writes the report around the LLM's text,** so a score or link cannot be mistyped by a model.
+- **Earnings estimate:** companies report in the same week each year. Over 80 past releases of the demo stocks, the release four earlier plus 364 days was within 7 days 75 times. The 5 large misses were for CAT and JNJ, probably because of extra releases in between, so the check uses dates instead of counting releases. Tested on every day of two years, the warning was on a week before all 80 releases, and 11% of warning days were false.
+- **Known weakness:** the bear answers second and sees the bull's case, which may favour it. The judge test in step 3 measures stability, not this bias. In the first two real runs (NVDA and KO) the judge sided with the bear both times, and for NVDA it counted news that was already in the base score.
+
+### Decided (2026-12-30): all three as recommended
+1. **Spec change:** add `judge_reason: str` to the state, because the spec stores the adjustment but not the reason for it. Recommended: yes.
+2. **Risk thresholds:** 40% volatility, 14 days before earnings and 0.5 confidence, all in `config.yaml`. The spec gives no values. Recommended: use these as starting points.
+3. **Saved reports:** keep them in the checkpoint database and print them, without a separate file. Recommended: yes, as the simplest option.
 
 ## Step 3: model tests
 - **Sentiment:** done early, in step 1. It missed the 80% target, which is accepted.

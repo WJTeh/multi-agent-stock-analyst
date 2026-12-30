@@ -1,4 +1,5 @@
 import pytest
+from graph_fixtures import graph, models, services  # noqa: F401  (fixtures for every test)
 
 
 @pytest.fixture
@@ -34,8 +35,17 @@ def raw_config() -> dict:
             },
             "analyst_weights": {"financial": 0.40, "technical": 0.35, "sentiment": 0.25},
             "min_analysts": 2,
+            "max_adjustment": 0.15,
+            "buy_from": 0.25,
+            "sell_from": -0.25,
             "pe_history_months": 60,
             "pe_min_months": 36,
+        },
+        "risk": {
+            "volatility_days": 60,
+            "high_volatility": 0.40,
+            "earnings_days": 14,
+            "low_confidence": 0.5,
         },
         "rag": {
             "embedding_model": "fake/embedding",

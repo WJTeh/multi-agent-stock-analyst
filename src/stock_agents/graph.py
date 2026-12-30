@@ -1,4 +1,4 @@
-"""The analysis graph: load data, run three analysts in parallel, combine their scores."""
+"""The analysis graph: three parallel analysts, a debate with a judge, then risk checks."""
 
 import sqlite3
 from collections.abc import Iterator
@@ -14,7 +14,15 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
 
 from stock_agents.agents.analysts import financial_analyst, sentiment_analyst, technical_analyst
+from stock_agents.agents.debate import bear, bull, judge
 from stock_agents.agents.services import Services
+from stock_agents.analysis.prices import adjust_prices
+from stock_agents.analysis.risk import (
+    coverage_flags,
+    earnings_flags,
+    volatility,
+    volatility_flags,
+)
 from stock_agents.analysis.scoring import combine_analysts
 from stock_agents.data.filings import FilingsDataError
 from stock_agents.data.fundamentals import FundamentalsDataError
@@ -50,8 +58,32 @@ def load_data(state: AnalysisState, runtime: Runtime[Services]) -> dict:
 def combine_scores(state: AnalysisState, runtime: Runtime[Services]) -> dict:
     base_score = combine_analysts(state["reports"], runtime.context.config.scoring)
     if base_score is None:
-        return {"base_score": None, "recommendation": "INSUFFICIENT_DATA"}
+        return {
+            "base_score": None,
+            "final_score": None,
+            "recommendation": "INSUFFICIENT_DATA",
+        }
     return {"base_score": base_score}
+
+
+def enough_data(state: AnalysisState) -> str:
+    return END if state["base_score"] is None else "bull"
+
+
+def risk_check(state: AnalysisState, runtime: Runtime[Services]) -> dict:
+    services, errors = runtime.context, state["data_errors"]
+    ticker, as_of, config = state["ticker"], state["as_of"], services.config.risk
+    flags = coverage_flags(state["reports"], config)
+    if "prices" in errors:
+        flags.append("Volatility unknown: prices could not be loaded.")
+    else:
+        close = adjust_prices(services.prices.get_prices(ticker, as_of))["close"]
+        flags += volatility_flags(volatility(close, config.volatility_days), config)
+    try:
+        flags += earnings_flags(services.earnings_dates(ticker, as_of), as_of, config)
+    except FilingsDataError as error:
+        flags.append(f"Next earnings date unknown: {error}")
+    return {"risk_flags": flags}
 
 
 def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
@@ -63,7 +95,14 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
         graph.add_node(name, node)
         graph.add_edge("load_data", name)
     graph.add_edge(list(ANALYSTS), "combine_scores")  # waits for all three
-    graph.add_edge("combine_scores", END)
+    graph.add_conditional_edges("combine_scores", enough_data, ["bull", END])
+    for name, node in {"bull": bull, "bear": bear, "judge": judge}.items():
+        graph.add_node(name, node)
+    graph.add_node("risk_check", risk_check)
+    graph.add_edge("bull", "bear")
+    graph.add_edge("bear", "judge")
+    graph.add_edge("judge", "risk_check")
+    graph.add_edge("risk_check", END)
     return graph.compile(checkpointer=checkpointer)
 
 
@@ -83,10 +122,13 @@ def run_analysis(
     """Return the saved result if there is one, finish a stopped run, or start a new one."""
     thread = f"{ticker}-{as_of}-{services.config.models.default}"
     config = {"configurable": {"thread_id": thread}}
-    if new:
-        graph.checkpointer.delete_thread(thread)
     saved = graph.get_state(config)
-    if saved.created_at and not saved.next:
+    finished = saved.created_at and not saved.next
+    # A run finished by an earlier version of this graph has no final score.
+    if new or (finished and "final_score" not in saved.values):
+        graph.checkpointer.delete_thread(thread)
+        saved = graph.get_state(config)
+    elif finished:
         return saved.values
     # None continues from the last checkpoint. New input would add to the old reports instead.
     start = None if saved.created_at else {"ticker": ticker, "as_of": as_of, "reports": []}

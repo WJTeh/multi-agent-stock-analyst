@@ -8,7 +8,7 @@ from stock_agents.schemas import JudgeDecision
 from stock_agents.structured import StructuredOutputError, generate_structured
 
 VALID = json.dumps({"adjustment": 0.1, "reason": "Growth", "evidence_ids": ["F1"]})
-TOO_BIG = json.dumps({"adjustment": 0.5, "reason": "Growth", "evidence_ids": ["F1"]})
+NO_EVIDENCE = json.dumps({"adjustment": 0.1, "reason": "Growth", "evidence_ids": []})
 
 
 def test_valid_answer_needs_one_attempt():
@@ -17,14 +17,14 @@ def test_valid_answer_needs_one_attempt():
 
 
 def test_invalid_answer_is_retried_with_the_error():
-    model = fake(TOO_BIG, VALID)
+    model = fake(NO_EVIDENCE, VALID)
     result = generate_structured(model, JudgeDecision, "Judge this")
     assert result.attempts == 2
-    assert "less than or equal to 0.15" in model.seen[1][-1].content
+    assert "evidence_ids" in model.seen[1][-1].content
 
 
 def test_gives_up_after_one_retry():
-    model = fake(TOO_BIG, "not json", VALID)
+    model = fake(NO_EVIDENCE, "not json", VALID)
     with pytest.raises(StructuredOutputError, match="JudgeDecision"):
         generate_structured(model, JudgeDecision, "Judge this")
     assert len(model.seen) == 2

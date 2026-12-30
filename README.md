@@ -84,8 +84,18 @@ rejects an explanation that cites unknown evidence or contains a number its evid
   was stopped, or to see a finished one. `--new` discards the saved result.
 - `--profile claude_code` uses Claude for every agent (see Setup) and more of your plan's allowance.
 
-The bull, bear, judge and report steps are not built yet, so this ends with a base score, not a
-recommendation.
+After the analysts:
+
+- **Bull and bear** each argue from the collected evidence, with the same checks on IDs and numbers.
+- **The judge** may move the base score by at most 0.15, and code enforces the limit. If the bull, bear
+  or judge gives no valid answer, the adjustment is 0 and the output says why.
+- **Code** sets the final score and the recommendation: BUY from 0.25, SELL from -0.25, else HOLD.
+- **Risk warnings** cover high volatility, weak or missing analysts, and an earnings release expected
+  within 14 days. They never change the score. The earnings date is an estimate: a release from about
+  a year ago plus 52 weeks. Over two years of the 10 demo stocks, the warning was on a week before all
+  80 releases. About 1 in 9 warning days had no release in the next 14 days.
+
+The report writer is not built yet, so this prints the results without an overview.
 
 ## Filing search
 

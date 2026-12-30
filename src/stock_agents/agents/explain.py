@@ -38,9 +38,18 @@ def explain(
     prompt = EXPLAIN_PROMPT.format(
         analyst=analyst, ticker=ticker, as_of=as_of, evidence=format_evidence(evidence)
     )
+    return cited_text(model, prompt, evidence)
+
+
+def cited_text(model: BaseChatModel, prompt: str, evidence: list[Evidence]) -> str:
+    """Ask for cited points and return them as text, once they have passed the checks."""
     answer = generate_structured(
         model, CitedPoints, prompt, lambda answer: find_problem(answer, evidence)
     ).value
+    return format_points(answer)
+
+
+def format_points(answer: CitedPoints) -> str:
     return " ".join(
         f"{INLINE_IDS.sub('', point.text)} [{', '.join(point.evidence_ids)}]"
         for point in answer.points

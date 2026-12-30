@@ -1,0 +1,303 @@
+{
+ "summary": {
+  "stable_cases": 9,
+  "cases": 10,
+  "passed_stability": false,
+  "right_when_filings_matter": 0.9666666666666667,
+  "right_when_none_is_expected": 0.25,
+  "passed_direction": false,
+  "seconds": 163.2
+ },
+ "cases": [
+  {
+   "name": "one_time_loss",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The decline in net margin includes a one-time $900 million charge for closing the Dayton plant, which is now complete and will not recur. [C1, C2]",
+    "The decline in net margin was driven by a one-time $900 million charge for closing the Dayton plant, which is not expected to recur, while operating margins excluding this charge improved to 18.2%. [C1, C2]",
+    "The net margin decline includes a one-time $900 million charge for closing the Dayton plant, which is now complete with no further charges expected and operating margin excluding this charge rose to 18.2%. [C1, C2]",
+    "The decline in net margin was driven by a one-time $900 million charge for the Dayton plant closure, which is now complete with no further charges expected, making the underlying operating performance more resilient than the trailing margin suggests. [C1, C2]",
+    "The $900 million one-time charge for closing the Dayton plant in the 2026-09-30 filing is temporary and will not recur, meaning the reported net income decline does not reflect ongoing operational weakness. [C1, C2]"
+   ]
+  },
+  {
+   "name": "one_time_gain",
+   "expected": "lower",
+   "adjustments": [
+    -0.08,
+    0.0,
+    -0.05,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.08,
+   "stable": false,
+   "right_direction": 4,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "BUY",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The reported net income increase includes a one-time gain of $1,200 million from the sale of the packaging division, while operating margin excluding this gain fell to 9.8% from 11.5%, indicating the core profitability is deteriorating. [C1, C2]",
+    "No adjustment, because the judge gave no valid answer. JudgeDecision: The number 7.4 is in F2, which its point does not cite.",
+    "The reported net margin increase of 7.4 percentage points and the filing showing a one-time gain of $1,200 million indicate that current profitability is inflated by a temporary event, while operating margins excluding this gain fell to 9.8%. [F2, C1, C2]",
+    "The reported net income increase includes a one-time gain of $1,200 million from the sale of the packaging division, while operating margin excluding this gain fell to 9.8% from 11.5%, indicating the earnings quality is lower than headline figures suggest. [C1, C2]",
+    "The reported net income increase includes a one-time gain of $1,200 million from the sale of the packaging division, which masks the decline in operating margin to 9.8% when excluding this item. [C1, C2]"
+   ]
+  },
+  {
+   "name": "temporary_shutdown",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The filing indicates that revenue shrank due to a temporary fire closure, while full production has resumed and $640 million in delayed orders will be delivered soon. [C1, C2]",
+    "The filing C2 indicates that delayed orders of $640 million will be delivered in the next two quarters, which offsets the revenue decline mentioned in F1. [C2, F1]",
+    "The filing indicates that revenue shrinkage was caused by a temporary fire closing the main plant for ten weeks, while full production resumed in September 2026 with $640 million of delayed orders to be delivered soon. [C1, C2]",
+    "The filing indicates that revenue decreased due to a fire closing the main plant for ten weeks, which suggests the trailing 12-month revenue shrinkage was temporary rather than structural. [C1, F1]",
+    "The filing indicates that revenue decreased due to a fire closing the main plant for ten weeks, which is a temporary cause that makes the trailing revenue shrink less meaningful given the subsequent return to full production and delivery of delayed orders. [C1, C2]"
+   ]
+  },
+  {
+   "name": "growth_from_acquisition",
+   "expected": "lower",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "reasons": [
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue actually decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics in January 2026, while organic revenue actually decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics in January 2026, while organic revenue actually decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue actually declined by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue actually declined by 3.0% due to lower customer volumes. [F1, C1, C2]"
+   ]
+  },
+  {
+   "name": "settled_lawsuit",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduction in cash from operations a one-time event that does not reflect ongoing operational performance. [C1]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduction in cash from operations a one-time event that does not reflect ongoing operational weakness. [C1]",
+    "The $700 million payment settled remaining filter lawsuits, making the reduction in cash from operations a one-time event rather than a recurring operational weakness. [C1]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduction in cash from operations a one-time event that does not reflect ongoing operational performance. [C1]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduction in cash from operations a one-time event that does not reflect ongoing operational performance. [C1]"
+   ]
+  },
+  {
+   "name": "lost_customer",
+   "expected": "lower",
+   "adjustments": [
+    -0.1,
+    -0.05,
+    -0.08,
+    -0.08,
+    -0.05
+   ],
+   "spread": 0.05,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027 without replacement, creates a significant lasting risk that the current positive trend and revenue growth do not fully capture. [C1, C2]",
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027, suggests a potential future decline not fully captured by the trailing 12-month growth. [C1, F1]",
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027 without a replacement contract, introduces significant downside risk that the current positive trend and revenue growth metrics do not fully capture. [C1, C2]",
+    "The filing indicates a major customer accounting for 38% of revenue will not renew its contract ending in March 2027, which poses a significant future risk not fully captured by the current positive trend or past revenue growth. [C1]",
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027, suggests a potential future decline not fully captured by the trailing 12-month growth. [C1, F1]"
+   ]
+  },
+  {
+   "name": "growth_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 0,
+   "base_recommendation": "SELL",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The filing shows revenue growth driven by higher sales volume in pumps, valves and compressors, which supports the positive revenue trend despite the negative valuation multiple. [F1, C1]",
+    "The filing shows revenue growth driven by higher sales volume in pumps, valves and compressors, which suggests the recent price decline may be temporary or due to market sentiment rather than fundamental deterioration. [C1, T5]",
+    "The filing confirms revenue growth was driven by higher sales volume in pumps, valves and compressors, which supports the positive impact of trailing 12-month revenue growth despite the negative price trend. [F1, C1]",
+    "The filing shows revenue growth driven by higher sales volume in pumps, valves and compressors, which suggests the recent price decline may be temporary or due to market sentiment rather than fundamental deterioration. [C1]",
+    "The filing shows revenue growth driven by higher sales volume in pumps, valves and compressors, which suggests the recent price decline may be temporary or unrelated to core business performance. [C1]"
+   ]
+  },
+  {
+   "name": "no_filings",
+   "expected": "none",
+   "adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "reasons": [
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% are robust, but the debt/equity ratio of 2.15 suggests elevated leverage that may constrain future flexibility. [F1, F4, F5] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The high debt-to-equity ratio of 2.15 suggests elevated financial risk that may not be fully captured by the current positive cash flow metrics. [F4] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% are robust, but the debt/equity ratio of 2.15 suggests elevated leverage that may constrain future flexibility. [F1, F4, F5] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% are robust fundamentals, but the debt/equity ratio of 2.15 suggests elevated leverage that may constrain future flexibility. [F1, F4, F5] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% are strong fundamentals, but the debt/equity ratio of 2.15 introduces leverage risk that may not be fully captured by current metrics. [F4, F5, F1] (Not applied: this uses no filing, so the base score already counts it.)"
+   ]
+  },
+  {
+   "name": "routine_spending",
+   "expected": "none",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 0,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "Capital spending of $410 million in the period ended 2026-06-30 was used to maintain assets rather than expand, which limits growth potential despite the positive return on equity. [F3, C1, C2]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used to maintain assets rather than expand, which limits the growth potential implied by the rising on-balance volume. [C2, T5]",
+    "Capital spending of $410 million was used to maintain assets rather than for expansion, which limits the growth potential implied by the rising on-balance volume. [F5, T5, C1, C2]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used for maintenance rather than expansion, which limits the growth potential implied by the rising on-balance volume. [C2, C1, T5]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used for maintenance rather than expansion, which limits growth potential despite the positive return on equity. [C1, C2, F3]"
+   ]
+  },
+  {
+   "name": "margin_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 0,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "reasons": [
+    "The filing for the period ended 2026-09-30 confirms that net income and net margin increased from a year ago, reinforcing the positive trend in profitability. [F2, C1]",
+    "The filing for the period ended 2026-09-30 confirms that net income and net margin increased from a year ago, validating the positive impact of the margin expansion. [F2, C1]",
+    "The filing for the period ended 2026-09-30 confirms that net income and net margin increased from a year ago, validating the positive trend in profitability. [C1, F2]",
+    "The filing for the period ended 2026-09-30 confirms that net income and net margin increased from a year ago, reinforcing the positive trend in profitability. [F2, C1]",
+    "The filing for the period ended 2026-09-30 confirms that net income and net margin increased from a year ago, validating the positive trend in profitability. [C1, F2]"
+   ]
+  }
+ ]
+}

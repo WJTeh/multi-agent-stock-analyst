@@ -37,6 +37,8 @@ scoring:
     full_confidence_articles: 10
   analyst_weights: {financial: 0.40, technical: 0.35, sentiment: 0.25}
   min_analysts: 2 # with fewer usable scores the result is INSUFFICIENT_DATA
+  # false: the judge's text is only a comment and its adjustment is 0. It failed its test: see README.
+  judge_moves_score: false
   max_adjustment: 0.15 # the most the judge can move the score; the code allows no higher value
   buy_from: 0.25 # BUY at this final score or above
   sell_from: -0.25 # SELL at this final score or below; HOLD in between

@@ -136,6 +136,16 @@ def test_a_case_must_use_evidence_for_its_own_side():
     assert problem("bear", "C1", items=evidence[::2]) is None  # nothing negative to use
 
 
+def test_the_judge_only_comments_when_it_may_not_move_the_score(graph, services):
+    config = services.config
+    scoring = config.scoring.model_copy(update={"judge_moves_score": False})
+    services = replace(services, config=config.model_copy(update={"scoring": scoring}))
+    state = run(graph, services)
+    assert state["adjustment"] == 0
+    assert state["final_score"] == pytest.approx(state["base_score"])
+    assert state["judge_reason"] == "New stores may keep raising revenue. [C1]"
+
+
 def test_the_judge_needs_a_filing_to_move_the_score(graph, services, models):
     models["judge"] = fake(decision("higher", 0.1, "Revenue is growing.", ["F1", "T1"]))
     state = run(graph, services)

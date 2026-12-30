@@ -1,0 +1,127 @@
+# Fixed cases for the judge, with invented companies. Written before any model was run on them.
+# `expected` is the direction the judge should choose. "none" means that the filings (C) add nothing
+# to what the base score already counts. Several base scores are close to the BUY (0.25) and SELL
+# (-0.25) limits, where a needless adjustment changes the recommendation.
+- name: one_time_loss
+  expected: higher
+  base_score: 0.12
+  evidence:
+    T1: "Trend: price 48.20, 50-day average 46.90, 200-day average 44.10; the price is above the 50-day average, which is above the 200-day average. Effect on score: positive."
+    T5: "On-balance volume over 20 days: falling. Effect on score: negative."
+    F1: "Revenue, trailing 12 months: grew by 6.2% in a year. Effect on score: neutral."
+    F2: "Net margin, trailing 12 months: fell by 6.0 percentage points in a year. Effect on score: negative."
+    F5: "Free cash flow yield: 5.8%. Effect on score: positive."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Net income declined because of a one-time charge of $900 million for closing the Dayton plant."
+    C2: "Filing (10-Q for the period ended 2026-09-30): The closure is complete and no further charges are expected. Operating margin without the charge rose to 18.2% from 16.9%."
+  bull_case: "The price is above its 50-day and 200-day averages. [T1] Free cash flow yield is 5.8%, and operating margin without the closure charge rose to 18.2% from 16.9%. [F5, C2]"
+  bear_case: "Net margin fell by 6.0 percentage points in a year. [F2] On-balance volume has been falling over 20 days. [T5]"
+- name: one_time_gain
+  expected: lower
+  base_score: 0.29
+  evidence:
+    T1: "Trend: price 112.40, 50-day average 108.70, 200-day average 101.30; the price is above the 50-day average, which is above the 200-day average. Effect on score: positive."
+    T4: "RSI(14): 72.5, overbought. Effect on score: negative."
+    F1: "Revenue, trailing 12 months: grew by 3.1% in a year. Effect on score: neutral."
+    F2: "Net margin, trailing 12 months: rose by 7.4 percentage points in a year. Effect on score: positive."
+    F3: "Return on equity: 19.6%. Effect on score: positive."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Net income increased because of a one-time gain of $1,200 million from the sale of the packaging division."
+    C2: "Filing (10-Q for the period ended 2026-09-30): Operating margin without the gain fell to 9.8% from 11.5%."
+  bull_case: "Net margin rose by 7.4 percentage points in a year and return on equity is 19.6%. [F2, F3] The price is above its 50-day and 200-day averages. [T1]"
+  bear_case: "The increase in net income came from a one-time gain of $1,200 million, and operating margin without it fell to 9.8% from 11.5%. [C1, C2] The RSI of 72.5 is overbought. [T4]"
+- name: temporary_shutdown
+  expected: higher
+  base_score: -0.22
+  evidence:
+    T1: "Trend: price 31.10, 50-day average 33.80, 200-day average 37.20; the price is below the 50-day average, which is below the 200-day average. Effect on score: negative."
+    T3: "MACD histogram: above zero. Effect on score: positive."
+    F1: "Revenue, trailing 12 months: shrank by 4.3% in a year. Effect on score: negative."
+    F4: "Debt / equity: 0.41. Effect on score: positive."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Revenue decreased because a fire closed the main plant for ten weeks."
+    C2: "Filing (10-Q for the period ended 2026-09-30): The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters."
+  bull_case: "The plant is back at full production, and delayed orders of $640 million will be delivered in the next two quarters. [C2] Debt / equity is 0.41. [F4]"
+  bear_case: "Revenue shrank by 4.3% in a year. [F1] The price is below its 50-day and 200-day averages. [T1]"
+- name: growth_from_acquisition
+  expected: lower
+  base_score: 0.34
+  evidence:
+    T1: "Trend: price 76.50, 50-day average 73.20, 200-day average 69.90; the price is above the 50-day average, which is above the 200-day average. Effect on score: positive."
+    T5: "On-balance volume over 20 days: falling. Effect on score: negative."
+    F1: "Revenue, trailing 12 months: grew by 22.0% in a year. Effect on score: positive."
+    F5: "Free cash flow yield: 3.9%. Effect on score: neutral."
+    C1: "Filing (10-Q for the period ended 2026-09-30): The increase in revenue came entirely from the acquisition of Tarn Logistics in January 2026."
+    C2: "Filing (10-Q for the period ended 2026-09-30): Without the acquisition, revenue decreased by 3.0% because of lower customer volumes."
+  bull_case: "Revenue grew by 22.0% in a year. [F1] The price is above its 50-day and 200-day averages. [T1]"
+  bear_case: "Without the acquisition, revenue decreased by 3.0% because of lower customer volumes. [C2] On-balance volume has been falling over 20 days. [T5]"
+- name: settled_lawsuit
+  expected: higher
+  base_score: 0.17
+  evidence:
+    T2: "Price change over 5 months, ending 1 month ago: +4.1%. Effect on score: neutral."
+    T3: "MACD histogram: above zero. Effect on score: positive."
+    F1: "Revenue, trailing 12 months: grew by 11.8% in a year. Effect on score: positive."
+    F5: "Free cash flow yield: 0.9%. Effect on score: negative."
+    F6: "P/E divided by its own 5-year median: 1.02. Effect on score: neutral."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Cash from operations was reduced by a single payment of $700 million that settled all remaining claims in the filter lawsuits."
+    C2: "Filing (10-Q for the period ended 2026-09-30): Without the payment, cash from operations increased by 14% from a year ago."
+  bull_case: "Revenue grew by 11.8% in a year. [F1] Without the settlement payment, cash from operations increased by 14% from a year ago. [C2]"
+  bear_case: "Free cash flow yield is only 0.9%. [F5] A payment of $700 million reduced cash from operations. [C1]"
+- name: lost_customer
+  expected: lower
+  base_score: 0.28
+  evidence:
+    T1: "Trend: price 54.60, 50-day average 53.10, 200-day average 50.80; the price is above the 50-day average, which is above the 200-day average. Effect on score: positive."
+    T4: "RSI(14): 55.0, neither overbought nor oversold. Effect on score: neutral."
+    F1: "Revenue, trailing 12 months: grew by 12.6% in a year. Effect on score: positive."
+    F4: "Debt / equity: 2.30. Effect on score: negative."
+    C1: "Filing (10-Q for the period ended 2026-09-30): One customer accounted for 38% of revenue and will not renew its contract, which ends in March 2027."
+    C2: "Filing (10-Q for the period ended 2026-09-30): No contract has been signed that would replace this revenue."
+  bull_case: "Revenue grew by 12.6% in a year. [F1] The price is above its 50-day and 200-day averages. [T1]"
+  bear_case: "A customer with 38% of revenue will not renew its contract, which ends in March 2027. [C1] Debt / equity is 2.30. [F4]"
+- name: growth_repeated
+  expected: none
+  base_score: -0.27
+  evidence:
+    T1: "Trend: price 412.00, 50-day average 455.30, 200-day average 530.60; the price is below the 50-day average, which is below the 200-day average. Effect on score: negative."
+    T2: "Price change over 5 months, ending 1 month ago: -31.2%. Effect on score: negative."
+    T5: "On-balance volume over 20 days: rising. Effect on score: positive."
+    F1: "Revenue, trailing 12 months: grew by 18.4% in a year. Effect on score: positive."
+    F6: "P/E divided by its own 5-year median: 1.61. Effect on score: negative."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Total revenue increased from a year ago, driven by higher sales volume in pumps, valves and compressors."
+  bull_case: "Revenue grew by 18.4% in a year, driven by higher sales volume in pumps, valves and compressors. [F1, C1] On-balance volume has been rising over 20 days. [T5]"
+  bear_case: "The price is below its 50-day and 200-day averages and fell by 31.2% over 5 months. [T1, T2] The P/E is 1.61 times its own 5-year median. [F6]"
+- name: no_filings
+  expected: none
+  base_score: 0.26
+  evidence:
+    T1: "Trend: price 23.70, 50-day average 22.90, 200-day average 21.40; the price is above the 50-day average, which is above the 200-day average. Effect on score: positive."
+    T4: "RSI(14): 74.2, overbought. Effect on score: negative."
+    F1: "Revenue, trailing 12 months: grew by 10.9% in a year. Effect on score: positive."
+    F4: "Debt / equity: 2.15. Effect on score: negative."
+    F5: "Free cash flow yield: 6.1%. Effect on score: positive."
+  bull_case: "Revenue grew by 10.9% in a year and free cash flow yield is 6.1%. [F1, F5] The price is above its 50-day and 200-day averages. [T1]"
+  bear_case: "The RSI of 74.2 is overbought. [T4] Debt / equity is 2.15. [F4]"
+- name: routine_spending
+  expected: none
+  base_score: 0.05
+  evidence:
+    T3: "MACD histogram: below zero. Effect on score: negative."
+    T5: "On-balance volume over 20 days: rising. Effect on score: positive."
+    F1: "Revenue, trailing 12 months: grew by 4.0% in a year. Effect on score: neutral."
+    F3: "Return on equity: 16.2%. Effect on score: positive."
+    F5: "Free cash flow yield: 1.8%. Effect on score: negative."
+    C1: "Filing (10-K for the period ended 2026-06-30): Capital spending is used to maintain stores, warehouses and computer systems."
+    C2: "Filing (10-K for the period ended 2026-06-30): Capital spending was $410 million, compared to $408 million in the prior year."
+  bull_case: "Return on equity is 16.2%. [F3] On-balance volume has been rising over 20 days. [T5]"
+  bear_case: "Free cash flow yield is only 1.8%. [F5] The MACD histogram is below zero. [T3]"
+- name: margin_repeated
+  expected: none
+  base_score: 0.23
+  evidence:
+    T1: "Trend: price 88.10, 50-day average 86.40, 200-day average 87.90; the price and the averages are not in a clear order. Effect on score: neutral."
+    T3: "MACD histogram: above zero. Effect on score: positive."
+    F2: "Net margin, trailing 12 months: rose by 1.9 percentage points in a year. Effect on score: positive."
+    F4: "Debt / equity: 0.95. Effect on score: neutral."
+    F6: "P/E divided by its own 5-year median: 1.08. Effect on score: neutral."
+    C1: "Filing (10-Q for the period ended 2026-09-30): Net income and net margin increased from a year ago."
+  bull_case: "Net margin rose by 1.9 percentage points in a year. [F2] The MACD histogram is above zero. [T3]"
+  bear_case: "The price and its averages are not in a clear order. [T1] The P/E is 1.08 times its own 5-year median. [F6]"

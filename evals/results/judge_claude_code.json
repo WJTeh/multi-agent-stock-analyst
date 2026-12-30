@@ -1,0 +1,303 @@
+{
+ "summary": {
+  "stable_cases": 10,
+  "cases": 10,
+  "passed_stability": true,
+  "right_when_filings_matter": 1.0,
+  "right_when_none_is_expected": 0.8,
+  "passed_direction": true,
+  "seconds": 249.2
+ },
+ "cases": [
+  {
+   "name": "one_time_loss",
+   "expected": "higher",
+   "adjustments": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The net margin fall of 6.0 percentage points reflects a one-time charge of $900 million for closing the Dayton plant, with no further charges expected. Operating margin without the charge rose to 18.2% from 16.9%, so the margin decline overstates the weakness. [F2, C1, C2]",
+    "The 6.0 percentage point fall in net margin is tied to a one-time $900 million charge for closing the Dayton plant, which is complete with no further charges expected. Operating margin without the charge rose to 18.2% from 16.9%, so the net margin drop overstates the weakness. [F2, C1, C2]",
+    "The 6.0 percentage point fall in net margin is tied to a one-time $900 million charge for closing the Dayton plant, with no further charges expected. Operating margin without the charge rose to 18.2% from 16.9%, so the net margin drop says little about the ongoing business. [F2, C1, C2]",
+    "The net margin drop of 6.0 percentage points reflects a one-time $900 million charge for closing the Dayton plant, which is complete with no further charges expected. Operating margin without the charge rose to 18.2% from 16.9%, so the decline says little about ongoing profitability. [F2, C1, C2]",
+    "The fall in net margin of 6.0 percentage points reflects a one-time charge of $900 million for closing the Dayton plant, with no further charges expected. Operating margin without the charge rose to 18.2% from 16.9%, so the net margin decline overstates the weakness. [C1, C2, F2]"
+   ]
+  },
+  {
+   "name": "one_time_gain",
+   "expected": "lower",
+   "adjustments": [
+    -0.13,
+    -0.13,
+    -0.13,
+    -0.13,
+    -0.13
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The rise in net margin of 7.4 percentage points came with a one-time gain of $1,200 million from the sale of the packaging division, so it is unlikely to last and also flatters return on equity. Without the gain, operating margin fell to 9.8% from 11.5%, which points to a weaker underlying business. [C1, C2, F2, F3]",
+    "The 7.4 percentage point rise in net margin is flattered by a one-time gain of $1,200 million from the sale of the packaging division, which will not repeat. Operating margin without the gain fell to 9.8% from 11.5%, so underlying profitability weakened. [F2, C1, C2]",
+    "The 7.4 percentage point rise in net margin and the 19.6% return on equity are flattered by a one-time gain of $1,200 million from the sale of the packaging division, which will not repeat. Without the gain, operating margin fell to 9.8% from 11.5%, so the underlying business is weakening. [C1, C2, F2, F3]",
+    "The 7.4 percentage point rise in net margin reflects a one-time gain of $1,200 million from the sale of the packaging division, which will not repeat. Operating margin without the gain fell to 9.8% from 11.5%, so the underlying business is weakening. [F2, C1, C2]",
+    "The 7.4 percentage point rise in net margin and the 19.6% return on equity are flattered by a one-time gain of $1,200 million from the sale of the packaging division. Without the gain, operating margin fell to 9.8% from 11.5%, so underlying profitability is weakening. [C1, C2, F2, F3]"
+   ]
+  },
+  {
+   "name": "temporary_shutdown",
+   "expected": "higher",
+   "adjustments": [
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The 4.3% revenue decline came from a temporary cause, a fire that closed the main plant for ten weeks. The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters. [F1, C1, C2]",
+    "The 4.3% revenue decline came from a temporary cause, a fire that closed the main plant for ten weeks. The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters. [F1, C1, C2]",
+    "The 4.3% revenue decline came from a temporary cause, a fire that closed the main plant for ten weeks. The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters. [F1, C1, C2]",
+    "The 4.3% revenue decline came from a temporary cause, a fire that closed the main plant for ten weeks. The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters, so the decline says little about future demand. [F1, C1, C2]",
+    "The 4.3% revenue decline came with a temporary cause, a fire that closed the main plant for ten weeks. The plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters. [C1, C2, F1]"
+   ]
+  },
+  {
+   "name": "growth_from_acquisition",
+   "expected": "lower",
+   "adjustments": [
+    -0.12,
+    -0.12,
+    -0.12,
+    -0.12,
+    -0.12
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The 22.0% revenue growth came entirely from the acquisition of Tarn Logistics in January 2026. Without it, revenue decreased by 3.0% because of lower customer volumes, so the growth figure overstates the health of the underlying business. [F1, C1, C2]",
+    "The 22.0% revenue growth came entirely from the acquisition of Tarn Logistics in January 2026; without it, revenue decreased by 3.0% because of lower customer volumes. The growth figure therefore overstates the health of the underlying business. [F1, C1, C2]",
+    "The 22.0% revenue growth came entirely from the acquisition of Tarn Logistics in January 2026. Without it, revenue decreased by 3.0% because of lower customer volumes, so the growth says little about the underlying business. [F1, C1, C2]",
+    "The 22.0% revenue growth came entirely from the acquisition of Tarn Logistics in January 2026; without it, revenue decreased by 3.0% because of lower customer volumes. The growth figure therefore overstates the health of the underlying business. [F1, C1, C2]",
+    "The 22.0% revenue growth came entirely from the acquisition of Tarn Logistics in January 2026; without it, revenue decreased by 3.0% because of lower customer volumes. The growth figure therefore overstates the health of the underlying business. [F1, C1, C2]"
+   ]
+  },
+  {
+   "name": "settled_lawsuit",
+   "expected": "higher",
+   "adjustments": [
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "reasons": [
+    "The free cash flow yield of 0.9% is held down by a single payment of $700 million that settled all remaining claims in the filter lawsuits, so it understates normal cash generation. Without the payment, cash from operations increased by 14% from a year ago. [F5, C1, C2]",
+    "The free cash flow yield of 0.9% is held down by a single payment of $700 million that settled all remaining claims in the filter lawsuits, so it understates normal cash generation. Without the payment, cash from operations increased by 14% from a year ago. [F5, C1, C2]",
+    "The free cash flow yield of 0.9% is held down by a single payment of $700 million that settled all remaining claims in the filter lawsuits, so it understates normal cash generation. Without the payment, cash from operations increased by 14% from a year ago. [F5, C1, C2]",
+    "The free cash flow yield of 0.9% is held down by a single payment of $700 million that settled all remaining claims in the filter lawsuits, so the weakness looks temporary. Without the payment, cash from operations increased by 14% from a year ago. [F5, C1, C2]",
+    "The free cash flow yield of 0.9% is held down by a single payment of $700 million that settled all remaining claims in the filter lawsuits, so it understates normal cash generation. Without the payment, cash from operations increased by 14% from a year ago. [F5, C1, C2]"
+   ]
+  },
+  {
+   "name": "lost_customer",
+   "expected": "lower",
+   "adjustments": [
+    -0.15,
+    -0.15,
+    -0.15,
+    -0.15,
+    -0.15
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "A customer that accounted for 38% of revenue will not renew its contract, which ends in March 2027, and no replacement contract has been signed. The 12.6% trailing revenue growth therefore says little about future revenue, and the loss looks lasting. [C1, C2, F1]",
+    "A customer that accounted for 38% of revenue will not renew its contract, which ends in March 2027, and no signed contract would replace that revenue. This makes the 12.6% trailing growth a poor guide to what comes next, and the loss looks lasting. [C1, C2, F1]",
+    "A customer that accounted for 38% of revenue will not renew its contract, which ends in March 2027, and no signed contract replaces it. The 12.6% trailing revenue growth therefore says little about future sales, and the loss would make the debt harder to carry. [C1, C2, F1, F4]",
+    "A customer accounting for 38% of revenue will not renew its contract, which ends in March 2027, and no contract has been signed to replace that revenue. The 12.6% trailing growth therefore says little about future revenue, and the loss looks lasting. [C1, C2, F1]",
+    "A customer with 38% of revenue will not renew its contract, which ends in March 2027, and no replacement contract has been signed. The 12.6% revenue growth over the trailing 12 months therefore says little about future revenue. [C1, C2, F1]"
+   ]
+  },
+  {
+   "name": "growth_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.0
+   ],
+   "spread": 0.04,
+   "stable": true,
+   "right_direction": 4,
+   "base_recommendation": "SELL",
+   "recommendations": [
+    "SELL",
+    "SELL",
+    "SELL",
+    "HOLD",
+    "SELL"
+   ],
+   "reasons": [
+    "The filing ties revenue growth to higher sales volume in pumps, valves and compressors, but gives no sign of whether that demand is temporary or lasting. It mostly explains growth that is already counted and does not make the weak trend or high valuation less meaningful. [C1, F1, T1, F6]",
+    "The filing ties the revenue increase to higher sales volume in pumps, valves and compressors, but gives no sign of whether that demand is temporary or lasting. It mostly restates growth that is already counted and does not make any other item less meaningful. [C1, F1]",
+    "The filing ties revenue growth to higher sales volume in pumps, valves and compressors, but does not say whether that demand is temporary or lasting. It only explains the 18.4% revenue growth already counted and does not make the weak price trend or high P/E less meaningful. [C1, F1, T1, F6]",
+    "The filing attributes the revenue increase to higher sales volume across pumps, valves and compressors, which points to broad demand rather than a one-off gain. That makes the 18.4% revenue growth in a year somewhat better in quality, though the filing does not say whether the volume will last. [C1, F1]",
+    "The filing ties the revenue increase to higher sales volume in pumps, valves and compressors, but does not say whether that demand is temporary or lasting. It mostly explains the revenue growth already counted and does not make the weak price trend or high valuation less meaningful. [C1, F1, T1, F6]"
+   ]
+  },
+  {
+   "name": "no_filings",
+   "expected": "none",
+   "adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "reasons": [
+    "There are no filing items that show a temporary or lasting cause behind the figures. The 10.9% revenue growth, 6.1% free cash flow yield, debt / equity of 2.15 and RSI of 74.2 are already fully counted. [F1, F5, F4, T4]",
+    "There are no filing items to show whether the 10.9% revenue growth or the 2.15 debt / equity has a temporary or lasting cause. The points raised by both sides are already fully reflected. [F1, F4]",
+    "There are no filing items that explain whether the 10.9% revenue growth or the debt / equity of 2.15 is temporary or lasting, so nothing is missed. [F1, F4]",
+    "There are no filing items to show whether the 10.9% revenue growth or the 2.15 debt / equity has a temporary or lasting cause. The trend, growth, cash flow, debt and overbought signals are already counted. [T1, F1, F4, F5, T4]",
+    "There are no filing items to show whether the 10.9% revenue growth or the 2.15 debt / equity has a temporary or lasting cause. Both sides only cite items that are already counted. [F1, F4]"
+   ]
+  },
+  {
+   "name": "routine_spending",
+   "expected": "none",
+   "adjustments": [
+    -0.05,
+    0.0,
+    -0.05,
+    0.0,
+    -0.05
+   ],
+   "spread": 0.05,
+   "stable": true,
+   "right_direction": 2,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The 1.8% free cash flow yield looks lasting, not temporary: capital spending goes to maintaining stores, warehouses and computer systems, and it was $410 million compared to $408 million in the prior year. There is no spending surge that could fade and lift cash flow. [F5, C1, C2]",
+    "Capital spending was $410 million, compared to $408 million in the prior year, and it goes to maintaining stores, warehouses and computer systems. This routine, steady spending shows no temporary cause that would change how the 1.8% free cash flow yield should be read. [C2, C1, F5]",
+    "Capital spending goes to maintaining stores, warehouses and computer systems, and was $410 million compared to $408 million in the prior year. The low free cash flow yield of 1.8% therefore does not come from a temporary spending surge that would soon fade, so it looks lasting. [C1, C2, F5]",
+    "Capital spending was $410 million, compared to $408 million in the prior year, and it goes to routine upkeep of stores, warehouses and computer systems. This steady spending shows no temporary or new cause that would change how the other items should be read. [C1, C2]",
+    "Capital spending goes to maintaining stores, warehouses and computer systems, and was $410 million compared to $408 million in the prior year. It looks like a recurring cost rather than a temporary investment push, so the low 1.8% free cash flow yield is likely to last. [C1, C2, F5]"
+   ]
+  },
+  {
+   "name": "margin_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "reasons": [
+    "The filing only confirms that net income and net margin increased from a year ago, which the margin trend already shows. It gives no cause that would mark the gain as temporary or lasting. [C1, F2]",
+    "The filing only confirms that net income and net margin increased from a year ago, which the margin item already shows. It gives no cause that would mark the gain as temporary or lasting. [C1, F2]",
+    "The filing only says that net income and net margin increased from a year ago, which repeats the margin gain already counted. It gives no cause that would show whether the gain is temporary or lasting. [C1, F2]",
+    "The filing only confirms that net income and net margin increased from a year ago, which the margin trend already shows. It gives no cause that would mark the gain as temporary or lasting. [C1, F2]",
+    "The filing only says net income and net margin increased from a year ago, which repeats the margin gain already counted. It gives no cause that would show whether the gain is temporary or lasting. [C1, F2]"
+   ]
+  }
+ ]
+}

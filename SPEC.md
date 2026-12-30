@@ -1,6 +1,6 @@
 # Multi-Agent Stock Analyst: Project Spec
 
-**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done. In step 2, the bull, bear, judge and risk checks are built and waiting for review; the report writer has not started. Details: `docs/phase4-plan.md`.
+**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done. In step 2, the bull, bear, judge and risk checks are done, and the report writer is in progress. The judge failed its test, so it comments without changing the score. Details: `docs/phase4-plan.md`.
 
 ## 1. Goal
 
@@ -166,6 +166,7 @@ base_score = sum(weight * confidence * score) / sum(weight * confidence)
 final_score = clip(base_score + judge_adjustment, -1, 1)
 
 judge_adjustment is limited to +/-0.15 and must cite evidence
+(currently 0: the judge failed its test in section 7, so it only comments)
 
 BUY  if final_score >= 0.25
 SELL if final_score <= -0.25

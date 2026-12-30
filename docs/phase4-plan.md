@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-30):** step 1 is done. Part 2a of step 2 is built and waiting for the project owner's review. Do not start part 2b (report writer) until they say so. The news labels missed their 80% target, which is accepted: see the README.
+**Status (2026-12-31):** step 1 and part 2a are done. Part 2b (report writer) is in progress. The news labels and the judge missed their targets, and both results are accepted: see the README.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -68,6 +68,7 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **Filing and period rules (2026-12-31):** code rejects "last quarter" and similar phrases that the evidence does not use. The rerun had none, and AMZN's gain is now dated correctly.
 - **The filing rule did not fix CAT.** The judge now cites a filing that only repeats the revenue growth, and still moves SELL to HOLD (-0.28 to -0.23).
 - **The judge is unstable.** After small prompt changes, JNJ went from +0.05 to -0.08 on the same evidence. XOM is the first stock where it chose "none".
+- **Judge test, done early:** the local model failed and Claude passed on the fixed cases, but on real stocks Claude also moved CAT to HOLD. See the README. **Decided 2026-12-31:** the adjustment is 0 for every model (`judge_moves_score: false`) and the judge only comments.
 - **Direction errors pass the checks.** The MSFT bear says that a price of 458.91 is above an average of 498.11.
 
 ### Decided (2026-12-30): all three as recommended
@@ -78,7 +79,7 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 ## Step 3: model tests
 - **Sentiment:** done early, in step 1. It missed the 80% target, which is accepted.
 - **Explanations:** 20 reports with no wrong numbers or directions.
-- **Judge:** 10 fixed cases, 5 runs each, varying by at most 0.05. If it still fails after a simpler prompt, its adjustment becomes 0.
+- **Judge:** done early, in step 2. It failed, so its adjustment is 0.
 - **Final run:** all 10 demo stocks, plus one forced analyst failure. Then update the README.
 
 ## Files

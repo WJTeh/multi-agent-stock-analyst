@@ -87,9 +87,9 @@ rejects an explanation that cites unknown evidence or contains a number its evid
 After the analysts:
 
 - **Bull and bear** each argue from the collected evidence, with the same checks on IDs and numbers.
-- **The judge** gives a reason, then moves the base score up, down or not at all, by at most 0.15. Code
-  sets the sign, enforces the limit and rejects reasons that cite news, which is already in the
-  score. If the bull, bear or judge gives no valid answer, the adjustment is 0 and the output says why.
+- **The judge** weighs both sides and writes a comment. It was built to adjust the score by up to 0.15,
+  but it failed its test (see Judge below), so its adjustment is 0. `judge_moves_score` in
+  `config.yaml` turns it on for experiments.
 - **Code** sets the final score and the recommendation: BUY from 0.25, SELL from -0.25, else HOLD.
 - **Risk warnings** cover high volatility, weak or missing analysts, and an earnings release expected
   within 14 days. They never change the score. The earnings date is an estimate: a release from about
@@ -232,6 +232,25 @@ this with `uv run python -m evals.news_sentiment local headlines_2`.
   results, so it does not count as a pass.
 - The local model stays the default, and the miss is accepted as a known limitation. Sentiment has the
   lowest weight of the three analysts.
+
+### Judge
+
+10 fixed cases with invented companies, 5 runs each, with the evidence in a different order each time.
+In 6 cases the filings add something the base score misses, such as a one-time gain. In 4 they do not,
+and the judge should leave the score alone. Run it with `uv run python -m evals.judge local`.
+
+| Judge | Stable cases (target 10) | Right when filings matter (target 80%) | Leaves the score alone (target 80%) |
+|---|---|---|---|
+| `qwen3.5:9b` | 9 | 97% | 25% |
+| `qwen3.5:9b`, bull and bear by Claude | 10 | 97% | 40% |
+| Claude Opus 5.6 | 10 | 100% | 80% |
+
+- The local judge finds real one-time effects, but nearly always adjusts something. Often it repeats
+  what the score already counts, which can move a stock from SELL to HOLD.
+- Claude passes here, but on real data (22 December 2026) it also moved CAT from SELL to HOLD because
+  of revenue growth already in the score. So neither model may change the score. The backtest will
+  show whether a judge adds anything.
+- Claude wrote the cases, which may favour Claude. The two 80% targets were set before the first run.
 
 ## Known limitations
 

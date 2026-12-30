@@ -1,0 +1,323 @@
+{
+ "summary": {
+  "stable_cases": 10,
+  "cases": 10,
+  "passed_stability": true,
+  "right_when_filings_matter": 0.9666666666666667,
+  "right_when_none_is_expected": 0.4,
+  "passed_direction": false,
+  "seconds": 274.4
+ },
+ "cases": [
+  {
+   "name": "one_time_loss",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.0,
+    0.05,
+    0.05
+   ],
+   "spread": 0.05,
+   "stable": true,
+   "right_direction": 4,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "The price of 48.20 is above the 50-day average of 46.90, which is above the 200-day average of 44.10, so the trend is upward. [T1] Operating margin without the plant-closing charge rose to 18.2% from 16.9%, according to the 10-Q for the period ended 2026-09-30. [C2] Net income declined because of a one-time $900 million charge for closing the Dayton plant, and the company expects no further charges now that the closure is complete. [C1, C2] A free cash flow yield of 5.8% supports the valuation. [F5]",
+   "bear_case": "On-balance volume fell over 20 days, so volume does not confirm the upward trend that has the price at 48.20, above its 50-day average of 46.90. [T5, T1] Trailing 12-month net margin fell by 6.0 percentage points in a year, a weak reported figure even though the filing blames a one-time charge for the net income decline. [F2, C1]",
+   "reasons": [
+    "The reported decline in net margin includes a one-time $900 million charge for closing the Dayton plant, which is now complete and will not recur; excluding this temporary factor reveals an underlying operating margin improvement to 18.2%. [C1, C2]",
+    "The decline in trailing 12-month net margin is largely attributable to a one-time $900 million charge for closing the Dayton plant, which is now complete with no further charges expected. [F2, C1, C2]",
+    "No adjustment, because the judge gave no valid answer. JudgeDecision: The number 12 is in F1 and F2, which its point does not cite.",
+    "The decline in trailing 12-month net margin was driven by a one-time $900 million charge for closing the Dayton plant, which is now complete with no further charges expected. [F2, C1, C2]",
+    "The net margin decline of 6.0 percentage points is driven by a one-time $900 million charge for closing the Dayton plant, which is now complete with no further charges expected. [C1, C2, F2]"
+   ]
+  },
+  {
+   "name": "one_time_gain",
+   "expected": "lower",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "The price of 112.40 is above its 50-day average of 108.70, which is above the 200-day average of 101.30, a positive trend that may continue. [T1] Return on equity of 19.6% is a positive sign for the stock, even though net income was lifted by a one-time gain. [F3, C1]",
+   "bear_case": "Operating margin without the one-time gain fell to 9.8% from 11.5%, according to the 10-Q for the period ended 2026-09-30, so the underlying business became less profitable. [C2] The price is above its 50-day and 200-day averages, but an RSI(14) of 72.5 is overbought, which raises the risk of a pullback. [T1, T4] Net income increased because of a one-time gain of $1,200 million from the sale of the packaging division, so the 19.6% return on equity may overstate lasting profitability. [C1, F3]",
+   "reasons": [
+    "The reported return on equity of 19.6% includes a one-time gain of $1,200 million from the sale of the packaging division, which inflates profitability metrics while operating margin excluding this gain fell to 9.8%. [F3, C1, C2]",
+    "The reported net margin increase of 7.4 percentage points and return on equity of 19.6% are inflated by a one-time gain of $1,200 million from the sale of the packaging division, while operating margin excluding this gain fell to 9.8%. [F2, C1, F3, C2]",
+    "The filing reveals that operating margin excluding the one-time gain fell to 9.8% from 11.5%, indicating underlying profitability has weakened despite the reported return on equity of 19.6%. [C2, F3]",
+    "The reported return on equity of 19.6% is inflated by a one-time gain of $1,200 million from the sale of the packaging division, which masks the underlying decline in operating margin to 9.8%. [F3, C1, C2]",
+    "The reported return on equity of 19.6% includes a one-time gain of $1,200 million from the sale of the packaging division, which inflates profitability metrics for the period ended 2026-09-30. [C1, F3]"
+   ]
+  },
+  {
+   "name": "temporary_shutdown",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "The main plant returned to full production in September 2026, and delayed orders of $640 million will be delivered in the next two quarters, according to the 10-Q for the period ended 2026-09-30. [C2] The company attributes its revenue decrease to a fire that closed the main plant for ten weeks, and that plant is now back at full production. [C1, C2] The MACD histogram is above zero, a positive momentum signal. [T3] Debt / equity of 0.41 is a positive factor for the stock. [F4]",
+   "bear_case": "The price of 31.10 is below the 50-day average of 33.80, which is below the 200-day average of 37.20, a downtrend that could continue. [T1] The plant returned to full production in September 2026, yet the price is still below both its 50-day and 200-day averages, so the recovery the bull cites has not reversed the downtrend. [C2, T1] Trailing 12-month revenue shrank by 4.3% in a year, and the 10-Q for the period ended 2026-09-30 describes the delayed orders as still to be delivered. [F1, C2]",
+   "reasons": [
+    "The revenue decline was temporary due to a fire closing the main plant for ten weeks, and delayed orders of $640 million will be delivered in the next two quarters. [C1, C2]",
+    "The trailing 12-month revenue decline of 4.3% includes a temporary fire closure, while the plant has returned to full production and $640 million in delayed orders will be delivered in the next two quarters. [F1, C1, C2]",
+    "The filing confirms the revenue decline was due to a temporary fire closure, while delayed orders of $640 million will be delivered in the next two quarters, suggesting future growth not fully reflected in trailing metrics. [C1, C2]",
+    "The revenue decline was temporary due to a fire closing the main plant for ten weeks, and full production has resumed with $640 million in delayed orders scheduled for delivery in the next two quarters. [C1, C2]",
+    "The revenue decline was temporary due to a fire closing the main plant for ten weeks, and full production has resumed with $640 million in delayed orders to be delivered in the next two quarters. [C1, C2]"
+   ]
+  },
+  {
+   "name": "growth_from_acquisition",
+   "expected": "lower",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    -0.08,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.03,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "bull_case": "The price of 76.50 is above the 50-day average of 73.20, which is above the 200-day average of 69.90, so the trend is upward. [T1] Trailing 12-month revenue grew by 22.0% in a year, with the increase reported in the 10-Q for the period ended 2026-09-30 coming entirely from the acquisition of Tarn Logistics. [F1, C1]",
+   "bear_case": "Without the acquisition of Tarn Logistics, revenue decreased by 3.0% because of lower customer volumes, according to the 10-Q for the period ended 2026-09-30, so the 22.0% trailing 12-month growth does not reflect growth in the underlying business. [C2, C1, F1] On-balance volume is falling over 20 days, so trading volume does not confirm the upward price trend. [T5, T1]",
+   "reasons": [
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics in January 2026, while organic revenue decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% is entirely driven by the acquisition of Tarn Logistics, while organic revenue decreased by 3.0% due to lower customer volumes. [F1, C1, C2]",
+    "The reported revenue growth of 22.0% relies entirely on the acquisition of Tarn Logistics, while organic revenue declined by 3.0% due to lower customer volumes. [C1, C2, F1]"
+   ]
+  },
+  {
+   "name": "settled_lawsuit",
+   "expected": "higher",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "Revenue over the trailing 12 months grew by 11.8% in a year. [F1] Without a single $700 million payment that settled all remaining claims in the filter lawsuits, cash from operations increased by 14% from a year ago, according to the 10-Q for the period ended 2026-09-30. [C1, C2] The MACD histogram is above zero, a positive sign for price momentum. [T3]",
+   "bear_case": "Free cash flow yield is only 0.9%, which is thin support for the price, even allowing that a single $700 million payment reduced cash from operations. [F5, C1] Revenue growth of 11.8% does not come at a discount, as the P/E is 1.02 times its own 5-year median. [F1, F6]",
+   "reasons": [
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduced cash from operations a one-time event rather than a recurring drag on performance. [C1]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reported 14% increase in cash from operations a lasting improvement rather than a temporary fluctuation. [C1, C2]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduced cash from operations a one-time event rather than a recurring operational weakness. [C1]",
+    "The $700 million payment settling filter lawsuits was a temporary reduction in cash from operations, meaning the underlying operational improvement of 14% reported in the 10-Q for the period ended 2026-09-30 is more meaningful than the raw cash flow yield suggests. [C1, C2]",
+    "The $700 million payment settled all remaining claims in the filter lawsuits, making the reduced cash from operations a one-time event rather than a recurring drag on performance. [C1]"
+   ]
+  },
+  {
+   "name": "lost_customer",
+   "expected": "lower",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    -0.08,
+    -0.05,
+    -0.08
+   ],
+   "spread": 0.03,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "The price of 54.60 is above the 50-day average of 53.10, which is above the 200-day average of 50.80, a positive trend. [T1] Revenue for the trailing 12 months grew by 12.6% in a year. [F1] The RSI(14) of 55.0 is not overbought, so the positive trend is not accompanied by an overbought signal. [T4, T1]",
+   "bear_case": "One customer that accounted for 38% of revenue will not renew its contract, which ends in March 2027. [C1] No contract has been signed that would replace this revenue, according to the 10-Q for the period ended 2026-09-30. [C2] The 12.6% revenue growth the bull cites covers the trailing 12 months, so it does not reflect the loss of a customer whose contract runs until March 2027. [F1, C1] Debt / equity of 2.30 is a negative factor for a company set to lose a customer that accounted for 38% of revenue. [F4, C1]",
+   "reasons": [
+    "The trailing 12-month revenue growth of 12.6% does not account for the impending loss of a customer representing 38% of revenue in March 2027, as no replacement contract has been signed. [F1, C1, C2]",
+    "The trailing 12-month revenue growth of 12.6% does not account for the impending loss of a customer representing 38% of revenue, as no replacement contract has been signed by September 2026. [F1, C1, C2]",
+    "The trailing 12-month revenue growth of 12.6% does not account for the impending loss of a customer representing 38% of revenue in March 2027, as no replacement contract has been signed. [F1, C1, C2]",
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027 without a replacement contract, suggests the trailing 12-month revenue growth may not be sustainable. [C1, F1]",
+    "The loss of a customer accounting for 38% of revenue, which ends in March 2027 without a replacement contract, poses a significant future risk that the trailing 12-month growth figure does not reflect. [C1, C2, F1]"
+   ]
+  },
+  {
+   "name": "growth_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 0,
+   "base_recommendation": "SELL",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "Revenue over the trailing 12 months grew by 18.4% in a year, showing strong business growth that could support a higher price. [F1] On-balance volume over 20 days is rising, which suggests buying pressure in the stock. [T5] The 10-Q for the period ended 2026-09-30 attributes the increase in total revenue from a year ago to higher sales volume in pumps, valves and compressors, a sign of real demand. [C1]",
+   "bear_case": "The price of 412.00 is below the 50-day average of 455.30, which is below the 200-day average of 530.60, a clear downtrend. [T1] Revenue grew by 18.4% in a year, but the P/E is 1.61 times its own 5-year median, so the stock is already priced well above its usual level. [F1, F6] The price changed by -31.2% over the 5 months ending 1 month ago, showing strong negative momentum. [T2]",
+   "reasons": [
+    "The filing attributes revenue growth to higher sales volume in pumps, valves and compressors, confirming the business expansion behind the positive revenue metric. [C1, F1]",
+    "The filing attributes revenue growth to higher sales volume in pumps, valves and compressors, confirming the business expansion is real rather than temporary. [C1, F1]",
+    "The filing attributes revenue growth to higher sales volume in pumps, valves and compressors, confirming the business expansion is real despite the negative price trend. [C1, F1]",
+    "The filing attributes revenue growth to higher sales volume in pumps, valves and compressors, confirming the business expansion is real rather than temporary. [C1, F1]",
+    "The filing attributes revenue growth to higher sales volume in pumps, valves and compressors, confirming the quality of the earnings despite the negative valuation multiple. [C1, F6]"
+   ]
+  },
+  {
+   "name": "no_filings",
+   "expected": "none",
+   "adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.0,
+   "stable": true,
+   "right_direction": 5,
+   "base_recommendation": "BUY",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "bull_case": "The price of 23.70 is above the 50-day average of 22.90, which is above the 200-day average of 21.40, showing an uptrend that may continue. [T1] Revenue over the trailing 12 months grew by 10.9% in a year, which supports a higher price. [F1] A free cash flow yield of 6.1% gives the shares valuation support. [F5]",
+   "bear_case": "The uptrend the bull relies on looks stretched, as the RSI(14) of 74.2 is overbought, which raises the risk of a pullback from 23.70. [T4, T1] Debt / equity of 2.15 is a negative for the score and leaves shareholders more exposed if conditions worsen. [F4]",
+   "reasons": [
+    "The trailing 12 months revenue growth of 10.9% and free cash flow yield of 6.1% provide fundamental support that may offset the temporary overbought condition indicated by the RSI(14) of 74.2. [F1, F5, T4] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The trailing 12 months revenue growth of 10.9% and free cash flow yield of 6.1% provide fundamental support, while the overbought RSI(14) of 74.2 suggests short-term volatility risk that may not fully reflect long-term value. [F1, F5, T4]",
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% provide fundamental support, while the overbought RSI(14) of 74.2 suggests short-term volatility rather than a structural decline. [F1, T4, F5]",
+    "The trailing 12-month revenue growth of 10.9% and free cash flow yield of 6.1% provide fundamental support that may offset the temporary overbought condition indicated by the RSI(14) of 74.2. [F1, F5, T4] (Not applied: this uses no filing, so the base score already counts it.)",
+    "The high debt-to-equity ratio of 2.15 increases financial risk if market conditions deteriorate, which the current positive trend and revenue growth do not fully offset. [F4, T1, F1] (Not applied: this uses no filing, so the base score already counts it.)"
+   ]
+  },
+  {
+   "name": "routine_spending",
+   "expected": "none",
+   "adjustments": [
+    -0.05,
+    -0.05,
+    0.0,
+    -0.05,
+    -0.05
+   ],
+   "spread": 0.05,
+   "stable": true,
+   "right_direction": 1,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD",
+    "HOLD"
+   ],
+   "bull_case": "On-balance volume has been rising over 20 days, a sign of buying pressure that could support the price. [T5] Return on equity of 16.2% points to a solidly profitable business. [F3] Revenue for the trailing 12 months grew by 4.0% in a year, so sales are still expanding, if modestly. [F1]",
+   "bear_case": "The MACD histogram is below zero, a sign of weak price momentum that tempers the bull's case from rising on-balance volume. [T3, T5] A free cash flow yield of 1.8% is low, so the share price has little cash generation behind it if sentiment weakens. [F5] Revenue growth of 4.0% in a year for the trailing 12 months is modest, which gives buyers little reason to overlook the low free cash flow yield. [F1, F5]",
+   "reasons": [
+    "Capital spending of $410 million in the period ended 2026-06-30 is used to maintain assets rather than expand, which limits the long-term growth potential implied by modest revenue growth. [C1, C2, F1]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used to maintain assets rather than expand capacity, which limits the long-term growth potential implied by modest revenue growth. [C2, C1]",
+    "Capital spending of $410 million in the period ended 2026-06-30 was used to maintain assets rather than expand, which mitigates concerns about low free cash flow yield but does not fully offset modest revenue growth. [C1, C2, F5, F1]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used for maintenance rather than expansion, which limits the long-term growth potential implied by the modest revenue growth. [C2, C1, F1]",
+    "Capital spending of $410 million in the period ended 2026-06-30 is used for maintenance rather than expansion, which limits the long-term growth potential despite the modest revenue growth. [C1, C2]"
+   ]
+  },
+  {
+   "name": "margin_repeated",
+   "expected": "none",
+   "adjustments": [
+    0.05,
+    0.05,
+    0.0,
+    0.05,
+    0.0
+   ],
+   "spread": 0.05,
+   "stable": true,
+   "right_direction": 2,
+   "base_recommendation": "HOLD",
+   "recommendations": [
+    "BUY",
+    "BUY",
+    "HOLD",
+    "BUY",
+    "HOLD"
+   ],
+   "bull_case": "Net margin over the trailing 12 months rose by 1.9 percentage points in a year, a sign of improving profitability. [F2] The 10-Q for the period ended 2026-09-30 shows that net income increased from a year ago. [C1] The MACD histogram is above zero, which points to positive short-term price momentum. [T3]",
+   "bear_case": "The improved profitability may already be reflected in the price, as the P/E is 1.08 times its own 5-year median and so offers no discount to its history. [F6, F2] The trend does not confirm the bull's momentum claim, because the price of 88.10, the 50-day average of 86.40 and the 200-day average of 87.90 are not in a clear order. [T1] The 50-day average of 86.40 is below the 200-day average of 87.90, so a longer uptrend is not established. [T1]",
+   "reasons": [
+    "The filing for the period ended 2026-09-30 confirms that net income increased from a year ago, validating the profitability trend despite the mixed technical signals. [F2, C1]",
+    "The filing for the period ended 2026-09-30 confirms that net income increased from a year ago, validating the profitability trend despite the neutral technical trend where price and averages are not in a clear order. [C1, F2, T1]",
+    "The filing for the period ended 2026-09-30 confirms that net income and margin increased from a year ago, validating the profitability trend without indicating temporary factors that would diminish its significance. [C1, F2]",
+    "The filing for the period ended 2026-09-30 confirms that net income increased from a year ago, validating the profitability trend despite the mixed technical averages. [F2, C1]",
+    "The filing for the period ended 2026-09-30 confirms that net income increased from a year ago, validating the profitability trend without indicating temporary factors that would diminish its significance. [C1, F2]"
+   ]
+  }
+ ]
+}

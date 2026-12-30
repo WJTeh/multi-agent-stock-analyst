@@ -2,12 +2,14 @@
 
 import re
 
+from langchain_core.language_models import BaseChatModel
 from langgraph.runtime import Runtime
 
 from stock_agents.agents.describe import EFFECT
 from stock_agents.agents.explain import find_problem, format_evidence, format_points
 from stock_agents.agents.services import Services
 from stock_agents.analysis.scoring import clip, recommend
+from stock_agents.config import ScoringConfig
 from stock_agents.schemas import (
     AnalysisState,
     CitedPoint,
@@ -100,9 +102,11 @@ def judge(state: AnalysisState, runtime: Runtime[Services]) -> dict:
     """The LLM proposes an adjustment. Code limits it and sets the score and recommendation."""
     scoring = runtime.context.config.scoring
     if state["bull_case"] and state["bear_case"]:
-        adjustment, reason = _judge(state, runtime.context)
+        adjustment, reason = decide(state, runtime.context.get_model("judge"), scoring)
     else:
         adjustment, reason = 0.0, state["judge_reason"]  # set by the side that failed
+    if not scoring.judge_moves_score:
+        adjustment = 0.0
     final_score = clip(state["base_score"] + adjustment, 1)
     return {
         "adjustment": adjustment,
@@ -168,8 +172,9 @@ def _wrong_side(side: str, answer: DebateCase, evidence: list[Evidence]) -> str 
     )
 
 
-def _judge(state: AnalysisState, services: Services) -> tuple[float, str]:
-    evidence, limit = all_evidence(state), services.config.scoring.max_adjustment
+def decide(state: AnalysisState, model: BaseChatModel, scoring: ScoringConfig) -> tuple[float, str]:
+    """The judge's adjustment, after the limits in code, and the reason for it."""
+    evidence, limit = all_evidence(state), scoring.max_adjustment
     prompt = JUDGE_PROMPT.format(**state, evidence=format_evidence(evidence), limit=limit)
 
     def problem(answer: JudgeDecision) -> str | None:
@@ -185,7 +190,7 @@ def _judge(state: AnalysisState, services: Services) -> tuple[float, str]:
 
     try:
         decision = generate_structured(
-            services.get_model("judge"),
+            model,
             JudgeDecision,
             prompt,
             problem,

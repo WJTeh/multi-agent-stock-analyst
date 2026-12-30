@@ -170,6 +170,7 @@ class ScoringConfig(StrictModel):
     sentiment: SentimentConfig
     analyst_weights: AnalystWeights
     min_analysts: int = Field(ge=1, le=3)
+    judge_moves_score: bool
     max_adjustment: float = Field(ge=0, le=0.15)  # the spec allows no more
     buy_from: float = Field(gt=0, le=1)
     sell_from: float = Field(ge=-1, lt=0)

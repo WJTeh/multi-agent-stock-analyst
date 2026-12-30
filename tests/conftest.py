@@ -35,6 +35,7 @@ def raw_config() -> dict:
             },
             "analyst_weights": {"financial": 0.40, "technical": 0.35, "sentiment": 0.25},
             "min_analysts": 2,
+            "judge_moves_score": True,
             "max_adjustment": 0.15,
             "buy_from": 0.25,
             "sell_from": -0.25,

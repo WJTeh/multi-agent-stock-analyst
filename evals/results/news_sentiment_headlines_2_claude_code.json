@@ -1,0 +1,380 @@
+{
+ "summary": {
+  "agreement": 0.72,
+  "passed": false,
+  "always_neutral_agreement": 0.7,
+  "agreement_by_hand_label": {
+   "-1": 0.7142857142857143,
+   "0": 0.7142857142857143,
+   "1": 0.75
+  },
+  "hand_model": {
+   "-1/-1": 5,
+   "-1/0": 2,
+   "-1/1": 0,
+   "0/-1": 5,
+   "0/0": 25,
+   "0/1": 5,
+   "1/-1": 0,
+   "1/0": 2,
+   "1/1": 6
+  },
+  "mean_label": {
+   "hand": 0.02,
+   "model": 0.02
+  },
+  "seconds": 35.7
+ },
+ "articles": [
+  {
+   "ticker": "AAPL",
+   "id": 122206480,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.3
+  },
+  {
+   "ticker": "AAPL",
+   "id": 122258293,
+   "hand": -1,
+   "model": -1,
+   "relevance": 0.6
+  },
+  {
+   "ticker": "AAPL",
+   "id": 122323520,
+   "hand": -1,
+   "model": -1,
+   "relevance": 0.9
+  },
+  {
+   "ticker": "AAPL",
+   "id": 122422728,
+   "hand": -1,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "AAPL",
+   "id": 105163186,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "MSFT",
+   "id": 122268956,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.1
+  },
+  {
+   "ticker": "MSFT",
+   "id": 122283167,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "MSFT",
+   "id": 122321827,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.1
+  },
+  {
+   "ticker": "MSFT",
+   "id": 122337430,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "MSFT",
+   "id": 132448932,
+   "hand": -1,
+   "model": -1,
+   "relevance": 0.5
+  },
+  {
+   "ticker": "NVDA",
+   "id": 122231239,
+   "hand": 1,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "NVDA",
+   "id": 122233392,
+   "hand": 1,
+   "model": 1,
+   "relevance": 0.8
+  },
+  {
+   "ticker": "NVDA",
+   "id": 122265180,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.45
+  },
+  {
+   "ticker": "NVDA",
+   "id": 122396850,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.1
+  },
+  {
+   "ticker": "NVDA",
+   "id": 109185247,
+   "hand": 0,
+   "model": 1,
+   "relevance": 0.5
+  },
+  {
+   "ticker": "GOOGL",
+   "id": 122246178,
+   "hand": 0,
+   "model": 1,
+   "relevance": 0.65
+  },
+  {
+   "ticker": "GOOGL",
+   "id": 122287762,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.15
+  },
+  {
+   "ticker": "GOOGL",
+   "id": 122293183,
+   "hand": 1,
+   "model": 0,
+   "relevance": 0.3
+  },
+  {
+   "ticker": "GOOGL",
+   "id": 122372676,
+   "hand": 1,
+   "model": 1,
+   "relevance": 0.5
+  },
+  {
+   "ticker": "GOOGL",
+   "id": 122405086,
+   "hand": -1,
+   "model": -1,
+   "relevance": 0.45
+  },
+  {
+   "ticker": "AMZN",
+   "id": 122218032,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.08
+  },
+  {
+   "ticker": "AMZN",
+   "id": 122307728,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.15
+  },
+  {
+   "ticker": "AMZN",
+   "id": 122424566,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "AMZN",
+   "id": 133429893,
+   "hand": 0,
+   "model": -1,
+   "relevance": 0.3
+  },
+  {
+   "ticker": "AMZN",
+   "id": 135632271,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.04
+  },
+  {
+   "ticker": "WMT",
+   "id": 122272766,
+   "hand": 0,
+   "model": 1,
+   "relevance": 0.4
+  },
+  {
+   "ticker": "WMT",
+   "id": 122290751,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.05
+  },
+  {
+   "ticker": "WMT",
+   "id": 122353907,
+   "hand": -1,
+   "model": -1,
+   "relevance": 0.9
+  },
+  {
+   "ticker": "WMT",
+   "id": 122402849,
+   "hand": 0,
+   "model": -1,
+   "relevance": 0.5
+  },
+  {
+   "ticker": "WMT",
+   "id": 123962950,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.05
+  },
+  {
+   "ticker": "KO",
+   "id": 122199571,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.15
+  },
+  {
+   "ticker": "KO",
+   "id": 122272327,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.2
+  },
+  {
+   "ticker": "KO",
+   "id": 101354758,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.35
+  },
+  {
+   "ticker": "KO",
+   "id": 108360570,
+   "hand": 0,
+   "model": 1,
+   "relevance": 0.7
+  },
+  {
+   "ticker": "KO",
+   "id": 124178457,
+   "hand": -1,
+   "model": 0,
+   "relevance": 0.15
+  },
+  {
+   "ticker": "JNJ",
+   "id": 122260304,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.1
+  },
+  {
+   "ticker": "JNJ",
+   "id": 122298662,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.25
+  },
+  {
+   "ticker": "JNJ",
+   "id": 122323804,
+   "hand": 1,
+   "model": 1,
+   "relevance": 0.95
+  },
+  {
+   "ticker": "JNJ",
+   "id": 122341372,
+   "hand": 0,
+   "model": 1,
+   "relevance": 0.9
+  },
+  {
+   "ticker": "JNJ",
+   "id": 100001706,
+   "hand": 1,
+   "model": 1,
+   "relevance": 0.65
+  },
+  {
+   "ticker": "CAT",
+   "id": 122266507,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.4
+  },
+  {
+   "ticker": "CAT",
+   "id": 122268436,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.4
+  },
+  {
+   "ticker": "CAT",
+   "id": 122350959,
+   "hand": 1,
+   "model": 1,
+   "relevance": 1.0
+  },
+  {
+   "ticker": "CAT",
+   "id": 122421282,
+   "hand": 0,
+   "model": -1,
+   "relevance": 0.6
+  },
+  {
+   "ticker": "CAT",
+   "id": 100000157,
+   "hand": 0,
+   "model": -1,
+   "relevance": 0.6
+  },
+  {
+   "ticker": "XOM",
+   "id": 122221981,
+   "hand": 1,
+   "model": 1,
+   "relevance": 0.6
+  },
+  {
+   "ticker": "XOM",
+   "id": 122253570,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.65
+  },
+  {
+   "ticker": "XOM",
+   "id": 122367981,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.4
+  },
+  {
+   "ticker": "XOM",
+   "id": 122409694,
+   "hand": 0,
+   "model": -1,
+   "relevance": 0.55
+  },
+  {
+   "ticker": "XOM",
+   "id": 122414764,
+   "hand": 0,
+   "model": 0,
+   "relevance": 0.4
+  }
+ ]
+}

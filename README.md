@@ -194,17 +194,40 @@ the prompt. Run it with `uv run python -m evals.news_sentiment local`.
 | Labels from `qwen3.5:9b` | Agreement (target 80%) | Positive (22) | Neutral (68) | Negative (10) |
 |---|---|---|---|---|
 | First prompt | 41% | 20 | 12 | 9 |
-| Current prompt | 75% | 13 | 53 | 9 |
+| Second prompt | 75% | 13 | 53 | 9 |
 
-- The current prompt misses the target. Always answering "neutral" would agree 68% of the time.
+- The second prompt misses the target. Always answering "neutral" would agree 68% of the time.
 - It leans negative: the average label is -0.02, against +0.12 by hand.
 - On the 62 articles it rates relevant, which drive the score, agreement is 65%.
-- The hand labels followed the same definitions as the current prompt, which favours it over the first.
+- The hand labels followed the same definitions as the second prompt, which favours it over the first.
+
+The prompt was then revised with rules for ratings, price targets, forecasts and deals. It reaches 80%
+on the headlines above, but they were used to write those rules, so 50 new headlines tested it. Run
+this with `uv run python -m evals.news_sentiment local headlines_2`.
+
+| Labels on the 50 new headlines | Agreement (target 80%) | Positive (8) | Neutral (35) | Negative (7) |
+|---|---|---|---|---|
+| `qwen3.5:9b`, revised prompt (used by the app) | 60% | 5 | 20 | 5 |
+| Claude Opus 5.6, revised prompt | 72% | 6 | 25 | 5 |
+| Always "neutral" | 70% | 0 | 35 | 0 |
+
+- Both miss the target. The second prompt gets 58% here with the local model, so the added rules made
+  almost no difference on new headlines.
+- On the articles each model rates relevant, agreement is 13 of 29 for the local model and 11 of 19
+  for Claude.
+- The hand labels are not fully consistent. Three price target changes and two insider sales were
+  labelled differently from similar headlines in the first set. The labels were not changed after the
+  test. Following the first set would give 70% and 82%, but this was worked out after seeing the
+  results, so it does not count as a pass.
+- The local model stays the default, and the miss is accepted as a known limitation. Sentiment has the
+  lowest weight of the three analysts.
 
 ## Known limitations
 
 - With the local model, 88% of the claims in filing answers are supported by their passages, below
   the 90% target. It sometimes mixes up periods or misreads a gain as a loss.
+- The news labels are weak evidence. On 50 new headlines the local model agrees with the hand labels
+  on 60%, below the 80% target and below always answering "neutral" (70%).
 - News history starts on 29 April 2026, so sentiment cannot be tested on earlier dates.
 - NVDA has no free cash flow yield before November 2024: the SEC data lacks some of its
   capital spending figures.

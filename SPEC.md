@@ -1,5 +1,7 @@
 # Multi-Agent Stock Analyst: Project Spec
 
+**Progress (2026-12-30):** phases 1-3 are done. Phase 4 is in progress: step 1 (three parallel analysts) is done, and step 2 (bull, bear, judge, risk checks, report) has not started. Details: `docs/phase4-plan.md`.
+
 ## 1. Goal
 
 A LangGraph system that takes a US stock ticker and returns a Buy, Hold or Sell recommendation, backed by technical, financial and sentiment analysis. Every claim must trace back to a calculated number or a cited source.
@@ -383,7 +385,7 @@ Finish and test each phase before starting the next.
 - **Done when:** the evaluation table exists and meets the targets, or the misses are explained.
 
 ### Phase 4: multi-agent graph
-- [ ] Three parallel analysts with checkpoints
+- [x] Three parallel analysts with checkpoints. News labels reached 60% agreement on new headlines against a target of 80%; accepted, and explained in the README.
 - [ ] Bull, bear and judge; risk checks; report writer
 - [ ] Remaining model tests from section 7
 - **Done when:** a command produces a full cited report, and a failed analyst is handled correctly.

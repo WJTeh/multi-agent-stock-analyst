@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-29):** step 1 is built and committed. The project owner has labelled 100 headlines: the model agrees on 75% (target 80%) and leans negative. Next: decide how to improve the labels. Do not start step 2 until they say so.
+**Status (2026-12-30):** step 1 is done. On 50 new headlines the revised news prompt agrees with the project owner's labels on 60% with the local model and 72% with Claude (target 80%). Both miss, and this is accepted as a known limitation: see the README. The prompt and the default model stay as they are. Next: step 2, when the project owner says so.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -21,7 +21,7 @@ I'll stop after each step so you can review it and decide whether to commit.
 - **Report writer:** the LLM writes the text; code inserts the scores, recommendation, figures and links. The phase 3 number check covers every LLM text.
 
 ## Step 3: model tests
-- **Sentiment:** 100 headlines, at least 80% agreement with your labels.
+- **Sentiment:** done early, in step 1. It missed the 80% target, which is accepted.
 - **Explanations:** 20 reports with no wrong numbers or directions.
 - **Judge:** 10 fixed cases, 5 runs each, varying by at most 0.05. If it still fails after a simpler prompt, its adjustment becomes 0.
 - **Final run:** all 10 demo stocks, plus one forced analyst failure. Then update the README.

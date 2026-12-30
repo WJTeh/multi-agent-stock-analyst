@@ -26,8 +26,9 @@ def labels(*items: tuple[int, int, float]) -> str:
     )
 
 
-def decision(adjustment: float, reason: str, ids: list[str]) -> str:
-    return json.dumps({"adjustment": adjustment, "reason": reason, "evidence_ids": ids})
+def decision(direction: str, size: float, reason: str, ids: list[str]) -> str:
+    answer = {"reason": reason, "evidence_ids": ids, "direction": direction, "size": size}
+    return json.dumps(answer)
 
 
 def article(id_: int) -> Article:
@@ -109,7 +110,7 @@ ANSWERS = {
     ],
     "bull": [points(("Revenue grew by 100.0%.", ["F1"]))],
     "bear": [points(("Growth came from new stores.", ["C1"]))],
-    "judge": [decision(0.1, "New stores may keep raising revenue.", ["C1"])],
+    "judge": [decision("higher", 0.1, "New stores may keep raising revenue.", ["C1"])],
 }
 
 

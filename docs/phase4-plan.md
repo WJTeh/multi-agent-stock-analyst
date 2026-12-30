@@ -24,7 +24,7 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 
 ### Part 2a: bull, bear, judge and risk checks
 - **Bull and bear:** 2 to 4 cited points each, using only the collected evidence. They reuse step 1's checks: every ID must exist, and every number must be in the evidence it cites. The bear also sees the bull's case.
-- **Judge:** sees the evidence, both cases and the base score. It returns an adjustment, a reason and evidence IDs. The base score already counts the metrics, so it may adjust only for something the score misses, such as the cause of a change or a conflict between analysts.
+- **Judge:** sees the evidence, both cases and the base score. It returns a reason and evidence IDs first, then a direction (higher, lower or none) and a size. Code sets the sign. It may not cite news, because the base score already counts it. The base score already counts the metrics, so it may adjust only for something the score misses, such as the cause of a change or a conflict between analysts.
 - **Limits in code:** a larger adjustment is cut to ±0.15. Unknown IDs or wrong numbers get one retry, then the adjustment is 0. Code then sets the final score and the recommendation.
 - **Failures:** if the bull, bear or judge gives no valid answer, the adjustment is 0, the base score stands and the report says why. If the bull or bear fails, the judge is not asked, because it would hear only one side.
 - **Risk checks:** warnings only. They never change the score.
@@ -55,7 +55,13 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **The debate cannot move the result far.** The LLM's effect is at most ±0.15 and is always shown next to the base score.
 - **Code writes the report around the LLM's text,** so a score or link cannot be mistyped by a model.
 - **Earnings estimate:** companies report in the same week each year. Over 80 past releases of the demo stocks, the release four earlier plus 364 days was within 7 days 75 times. The 5 large misses were for CAT and JNJ, probably because of extra releases in between, so the check uses dates instead of counting releases. Tested on every day of two years, the warning was on a week before all 80 releases, and 11% of warning days were false.
-- **Known weakness:** the bear answers second and sees the bull's case, which may favour it. The judge test in step 3 measures stability, not this bias. In the first two real runs (NVDA and KO) the judge sided with the bear both times, and for NVDA it counted news that was already in the base score.
+- **Known weakness:** the bear answers second and sees the bull's case, which may favour it. The judge test in step 3 measures stability, not this bias.
+
+### Judge test (2026-12-30, local model, one run each)
+- **Problem:** the first judge gave the number before the reason. On 5 stocks and 3 debate orders, 14 of 15 adjustments were negative, some against their own reason. The order of the debate was not the main cause.
+- **Change:** reason first, direction and size after, and no news in the reason.
+- **On 5 stocks not used to find the problem** (MSFT, GOOGL, AMZN, JNJ, XOM): the old judge's number contradicted its reason on 3 of 5, the new one on none. The old judge lowered all 5; the new one raised 3 and lowered 2.
+- **Still open:** on all 10 stocks the judge never chose "none", and it sometimes counts price signals again. For AMZN the bear only repeated the bull's points.
 
 ### Decided (2026-12-30): all three as recommended
 1. **Spec change:** add `judge_reason: str` to the state, because the spec stores the adjustment but not the reason for it. Recommended: yes.

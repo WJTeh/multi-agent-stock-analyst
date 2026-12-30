@@ -14,16 +14,16 @@
     "valid_first_try": 1.0,
     "valid_after_retry": 1.0,
     "passed": true,
-    "median_seconds": 1.92,
-    "max_seconds": 4.0,
-    "load_seconds": 7.48,
-    "gpu_share": 0.873
+    "median_seconds": 1.9,
+    "max_seconds": 4.05,
+    "load_seconds": 0.46,
+    "gpu_share": 0.874
   },
   "cases": [
     {
       "schema": "ArticleLabel",
       "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Northwind Tools. Article: Northwind Tools raised its full-year profit forecast after record orders.",
-      "seconds": 0.85,
+      "seconds": 0.7,
       "attempts": 1,
       "answer": {
         "label": 1,
@@ -33,7 +33,7 @@
     {
       "schema": "ArticleLabel",
       "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Halden Foods. Article: Halden Foods recalls 2 million jars of sauce; regulators open an inquiry.",
-      "seconds": 0.71,
+      "seconds": 0.7,
       "attempts": 1,
       "answer": {
         "label": -1,
@@ -43,7 +43,7 @@
     {
       "schema": "ArticleLabel",
       "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Corvid Air. Article: Corvid Air will hold its annual meeting on 14 May in Denver.",
-      "seconds": 0.71,
+      "seconds": 0.69,
       "attempts": 1,
       "answer": {
         "label": 0,
@@ -53,7 +53,7 @@
     {
       "schema": "ArticleLabel",
       "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Pella Chips. Article: Ten stocks to watch this week, including Pella Chips, Orrin Bank and Vasco Energy.",
-      "seconds": 0.71,
+      "seconds": 0.69,
       "attempts": 1,
       "answer": {
         "label": 0,
@@ -63,7 +63,7 @@
     {
       "schema": "ArticleLabel",
       "prompt": "Label the sentiment of this news article for the named stock: -1 negative, 0 neutral, 1 positive. Also give its relevance to the stock, from 0 to 1.\n\nStock: Lumen Rail. Article: Lumen Rail beat revenue estimates but cut its outlook, citing weak freight demand.",
-      "seconds": 0.7,
+      "seconds": 0.69,
       "attempts": 1,
       "answer": {
         "label": -1,
@@ -73,7 +73,7 @@
     {
       "schema": "MetricSummary",
       "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nRevenue growth (12 months): 12.4%. Net margin change: -1.8 points. Return on equity: 17.2%.",
-      "seconds": 3.15,
+      "seconds": 3.13,
       "attempts": 1,
       "answer": {
         "summary": "The company achieved a 12.4% revenue growth over the last 12 months, though net margins decreased by 1.8 percentage points during this period. Despite the margin compression, the business maintained a strong Return on Equity of 17.2%.",
@@ -87,7 +87,7 @@
     {
       "schema": "MetricSummary",
       "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nClose: 84.10. SMA50: 88.70. SMA200: 93.20. RSI(14): 27.5. MACD histogram: -0.42.",
-      "seconds": 4.0,
+      "seconds": 3.99,
       "attempts": 1,
       "answer": {
         "summary": "The stock is trading at $84.10, significantly below its 50-day ($88.70) and 200-day ($93.20) moving averages, indicating a downtrend. Technical indicators reinforce this weakness with an RSI of 27.5 showing oversold conditions and a negative MACD histogram of -0.42.",
@@ -103,7 +103,7 @@
     {
       "schema": "MetricSummary",
       "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nDebt / equity: 2.6. Free cash flow yield: 1.4%. P/E against 5-year median: 1.31x.",
-      "seconds": 2.44,
+      "seconds": 2.41,
       "attempts": 1,
       "answer": {
         "summary": "The company carries a debt-to-equity ratio of 2.6, indicating significant leverage relative to its equity base.",
@@ -117,7 +117,7 @@
     {
       "schema": "MetricSummary",
       "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nSix-month momentum: +14.9%. OBV slope: rising. RSI(14): 74.0. MACD histogram: 0.18.",
-      "seconds": 2.62,
+      "seconds": 2.59,
       "attempts": 1,
       "answer": {
         "summary": "The stock has gained 14.9% over the last six months, showing a rising OBV slope and an RSI of 74.0, while the MACD histogram stands at 0.18.",
@@ -132,7 +132,7 @@
     {
       "schema": "MetricSummary",
       "prompt": "Explain these calculated metrics to an investor in two or three sentences. Use only the numbers given. Do not calculate anything new.\n\nRevenue growth (12 months): -3.1%. Return on equity: unavailable (negative equity). Free cash flow yield: 6.2%.",
-      "seconds": 2.46,
+      "seconds": 2.42,
       "attempts": 1,
       "answer": {
         "summary": "The company experienced a revenue decline of 3.1% over the last 12 months and currently has negative equity, making its return on equity unavailable. However, it maintains a positive free cash flow yield of 6.2%.",
@@ -146,7 +146,7 @@
     {
       "schema": "RelevanceGrade",
       "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: Why did gross margin fall? Passage: Gross margin declined to 38% from 41% because of higher freight and resin costs.",
-      "seconds": 1.29,
+      "seconds": 1.26,
       "attempts": 1,
       "answer": {
         "relevant": true,
@@ -156,7 +156,7 @@
     {
       "schema": "RelevanceGrade",
       "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: Why did gross margin fall? Passage: Our headquarters is a leased building of 210,000 square feet in Ohio.",
-      "seconds": 1.34,
+      "seconds": 1.3,
       "attempts": 1,
       "answer": {
         "relevant": false,
@@ -166,7 +166,7 @@
     {
       "schema": "RelevanceGrade",
       "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: How large is customer concentration? Passage: One distributor accounted for 23% of net sales in the year.",
-      "seconds": 1.29,
+      "seconds": 1.26,
       "attempts": 1,
       "answer": {
         "relevant": true,
@@ -176,7 +176,7 @@
     {
       "schema": "RelevanceGrade",
       "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: What is the dividend policy? Passage: We compete with several larger companies that have greater resources.",
-      "seconds": 1.17,
+      "seconds": 1.14,
       "attempts": 1,
       "answer": {
         "relevant": false,
@@ -186,7 +186,7 @@
     {
       "schema": "RelevanceGrade",
       "prompt": "Decide whether the filing passage helps answer the question, and give a short reason.\n\nQuestion: What drove revenue growth? Passage: Net sales rose, mainly from higher unit volumes in Europe, partly offset by currency.",
-      "seconds": 1.41,
+      "seconds": 1.39,
       "attempts": 1,
       "answer": {
         "relevant": true,
@@ -195,77 +195,82 @@
     },
     {
       "schema": "JudgeDecision",
-      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.31. Bull: revenue growth is strong [F1] and the trend is up [T1]. Bear: the valuation is above its median [F6].",
-      "seconds": 3.95,
+      "prompt": "Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you relied on. Then choose whether the score should move higher, lower or not at all, and by how much, from 0 to 0.15.\n\nBase score: 0.31. Bull: revenue growth is strong [F1] and the trend is up [T1]. Bear: the valuation is above its median [F6].",
+      "seconds": 3.46,
       "attempts": 1,
       "answer": {
-        "adjustment": -0.05,
-        "reason": "The bull case highlights strong revenue growth (F1) and an upward trend (T1), which are positive indicators for future performance. However, the bear case points to a valuation above its median (F6), suggesting the stock may be overpriced relative to historical norms or peers. While high valuation is a significant concern, it does not necessarily negate strong growth; rather, it implies limited upside potential if earnings don't accelerate further. Therefore, the negative impact of the high valuation slightly outweighs the positive momentum from revenue growth in this specific context.",
+        "reason": "The bull case highlights strong revenue growth (F1) and an upward trend (T1), which are fundamental drivers of value. The bear case cites a high valuation relative to its median (F6). While the current price is elevated, strong underlying growth often justifies higher multiples in the short-to-medium term. Therefore, the positive momentum from revenue growth outweighs the concern about current valuation levels.",
         "evidence_ids": [
           "F1",
           "T1",
           "F6"
-        ]
+        ],
+        "direction": "higher",
+        "size": 0.05
       }
     },
     {
       "schema": "JudgeDecision",
-      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: -0.22. Bull: cash flow yield is high [F5]. Bear: revenue is shrinking [F1] and a key contract was lost [C12].",
-      "seconds": 3.55,
+      "prompt": "Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you relied on. Then choose whether the score should move higher, lower or not at all, and by how much, from 0 to 0.15.\n\nBase score: -0.22. Bull: cash flow yield is high [F5]. Bear: revenue is shrinking [F1] and a key contract was lost [C12].",
+      "seconds": 3.43,
       "attempts": 1,
       "answer": {
-        "adjustment": 0.0,
-        "reason": "The base score of -0.22 reflects the negative impact of shrinking revenue (F1) and the lost key contract (C12). However, the high cash flow yield (F5) provides a significant counterweight, suggesting strong liquidity and operational efficiency that can offset top-line concerns. Since the bull case (strong cash generation) effectively balances the bear case (revenue decline and contract loss), no further adjustment to the base score is necessary.",
+        "reason": "The bear case carries more weight because the loss of a key contract (C12) directly impacts future revenue stability, while shrinking revenue (F1) indicates an ongoing negative trend. Although high cash flow yield (F5) provides short-term liquidity, it cannot fully offset structural revenue decline and major client attrition in the long term.",
         "evidence_ids": [
           "F5",
           "F1",
           "C12"
-        ]
+        ],
+        "direction": "lower",
+        "size": 0.15
       }
     },
     {
       "schema": "JudgeDecision",
-      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.05. Bull: sentiment is improving [S1]. Bear: debt is high [F4] and RSI is overbought [T4].",
-      "seconds": 3.08,
+      "prompt": "Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you relied on. Then choose whether the score should move higher, lower or not at all, and by how much, from 0 to 0.15.\n\nBase score: 0.05. Bull: sentiment is improving [S1]. Bear: debt is high [F4] and RSI is overbought [T4].",
+      "seconds": 4.05,
       "attempts": 1,
       "answer": {
-        "adjustment": -0.08,
-        "reason": "The bear case carries more weight because the high debt level (F4) represents a fundamental structural risk that could limit future growth regardless of sentiment, and the overbought RSI (T4) indicates an immediate technical correction risk. While improving sentiment (S1) is positive, it is often less reliable as a standalone driver compared to balance sheet health in this context.",
+        "reason": "The bull case relies on improving sentiment (S1), which suggests a potential shift in market psychology. However, the bear case presents two significant headwinds: high debt levels (F4) indicating fundamental financial stress, and an overbought RSI (T4) suggesting the asset may be due for a correction. The presence of both a fundamental weakness (debt) and a technical warning sign (overbought condition) outweighs the positive sentiment factor alone. Therefore, the score should decrease.",
         "evidence_ids": [
           "S1",
           "F4",
           "T4"
-        ]
+        ],
+        "direction": "lower",
+        "size": 0.05
       }
     },
     {
       "schema": "JudgeDecision",
-      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: 0.62. Bull: margins widened [F2], the trend is up [T1]. Bear: a lawsuit may be costly [C7].",
-      "seconds": 2.67,
+      "prompt": "Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you relied on. Then choose whether the score should move higher, lower or not at all, and by how much, from 0 to 0.15.\n\nBase score: 0.62. Bull: margins widened [F2], the trend is up [T1]. Bear: a lawsuit may be costly [C7].",
+      "seconds": 3.53,
       "attempts": 1,
       "answer": {
-        "adjustment": -0.05,
-        "reason": "While margin expansion (F2) and an upward trend (T1) provide positive momentum, the potential cost of a lawsuit (C7) introduces a significant near-term risk that could offset some of the bullish sentiment. The negative adjustment reflects this downside uncertainty without completely negating the positive fundamentals.",
+        "reason": "The bull case highlights two strong positive indicators: margin widening (ID: F2) and an upward trend (ID: T1), which suggest improved profitability and momentum. The bear case cites a potential lawsuit cost (ID: C7), but without specific details on the likelihood or magnitude of the cost, it is less certain than the confirmed financial improvements. Therefore, the positive evidence outweighs the uncertain negative risk.",
         "evidence_ids": [
           "F2",
           "T1",
           "C7"
-        ]
+        ],
+        "direction": "higher",
+        "size": 0.05
       }
     },
     {
       "schema": "JudgeDecision",
-      "prompt": "Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and cite the IDs of the evidence you relied on.\n\nBase score: -0.40. Bull: the share price is oversold [T4]. Bear: margins fell [F2] because of input costs [C3].",
-      "seconds": 3.88,
+      "prompt": "Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you relied on. Then choose whether the score should move higher, lower or not at all, and by how much, from 0 to 0.15.\n\nBase score: -0.40. Bull: the share price is oversold [T4]. Bear: margins fell [F2] because of input costs [C3].",
+      "seconds": 3.78,
       "attempts": 1,
       "answer": {
-        "adjustment": 0.1,
-        "reason": "The bear case regarding falling margins due to input costs (F2, C3) is a fundamental operational issue that typically has a more lasting negative impact on earnings than the temporary technical condition of an oversold share price (T4). While the oversold status suggests potential short-term rebound value, it does not correct for the underlying profitability deterioration. Therefore, while the base score is negative (-0.40), the evidence of input cost pressures warrants a slight upward adjustment to reflect the severity of the fundamental headwind relative to the technical bounce.",
+        "reason": "The bear case regarding falling margins due to input costs (Evidence IDs: F2, C3) presents a more immediate and fundamental threat to profitability than the technical oversold condition of the share price (Evidence ID: T4). While an oversold price suggests potential short-term rebound, deteriorating unit economics driven by rising costs erodes the company's competitive moat and cash flow generation. Therefore, the negative fundamental impact outweighs the positive technical sentiment.",
         "evidence_ids": [
           "T4",
           "F2",
           "C3"
-        ]
+        ],
+        "direction": "lower",
+        "size": 0.15
       }
     }
   ]

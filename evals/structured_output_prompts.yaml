@@ -11,8 +11,9 @@ instructions:
   RelevanceGrade: >-
     Decide whether the filing passage helps answer the question, and give a short reason.
   JudgeDecision: >-
-    Weigh the bull and bear cases. Choose a score adjustment between -0.15 and 0.15 and
-    cite the IDs of the evidence you relied on.
+    Weigh the bull and bear cases. Give your reason and cite the IDs of the evidence you
+    relied on. Then choose whether the score should move higher, lower or not at all, and by how
+    much, from 0 to 0.15.
 inputs:
   ArticleLabel:
     - "Stock: Northwind Tools. Article: Northwind Tools raised its full-year profit forecast after record orders."

@@ -87,8 +87,9 @@ rejects an explanation that cites unknown evidence or contains a number its evid
 After the analysts:
 
 - **Bull and bear** each argue from the collected evidence, with the same checks on IDs and numbers.
-- **The judge** may move the base score by at most 0.15, and code enforces the limit. If the bull, bear
-  or judge gives no valid answer, the adjustment is 0 and the output says why.
+- **The judge** gives a reason, then moves the base score up, down or not at all, by at most 0.15. Code
+  sets the sign, enforces the limit and rejects reasons that cite news, which is already in the
+  score. If the bull, bear or judge gives no valid answer, the adjustment is 0 and the output says why.
 - **Code** sets the final score and the recommendation: BUY from 0.25, SELL from -0.25, else HOLD.
 - **Risk warnings** cover high volatility, weak or missing analysts, and an earnings release expected
   within 14 days. They never change the score. The earnings date is an estimate: a release from about

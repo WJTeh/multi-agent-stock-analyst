@@ -107,8 +107,17 @@ class RelevanceGrade(BaseModel):
 
 
 class JudgeDecision(BaseModel):
-    """The judge's proposed change to the score, backed by evidence. Code limits its size."""
+    """The judge's proposed change to the score. Code sets its sign and limits its size.
 
-    adjustment: float = Field(allow_inf_nan=False, description="Between -0.15 and 0.15")
-    reason: NonEmptyText
+    Models answer in field order, so the reason comes first. With the number first, the judge often
+    picked one that contradicted its own reason.
+    """
+
+    reason: NonEmptyText = Field(
+        description="What the base score misses, or why it needs no change"
+    )
     evidence_ids: EvidenceIds = Field(description="IDs of the evidence relied on")
+    direction: Literal["higher", "lower", "none"] = Field(
+        description="Where the score should move, following from the reason"
+    )
+    size: float = Field(ge=0, allow_inf_nan=False, description="From 0 to 0.15")

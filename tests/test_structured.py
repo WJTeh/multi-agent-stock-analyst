@@ -7,13 +7,15 @@ from evals.structured_output import load_cases, summarise
 from stock_agents.schemas import JudgeDecision
 from stock_agents.structured import StructuredOutputError, generate_structured
 
-VALID = json.dumps({"adjustment": 0.1, "reason": "Growth", "evidence_ids": ["F1"]})
-NO_EVIDENCE = json.dumps({"adjustment": 0.1, "reason": "Growth", "evidence_ids": []})
+VALID = json.dumps({"reason": "Growth", "evidence_ids": ["F1"], "direction": "higher", "size": 0.1})
+NO_EVIDENCE = json.dumps(
+    {"reason": "Growth", "evidence_ids": [], "direction": "higher", "size": 0.1}
+)
 
 
 def test_valid_answer_needs_one_attempt():
     result = generate_structured(fake(VALID), JudgeDecision, "Judge this")
-    assert (result.value.adjustment, result.attempts) == (0.1, 1)
+    assert (result.value.size, result.attempts) == (0.1, 1)
 
 
 def test_invalid_answer_is_retried_with_the_error():

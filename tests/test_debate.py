@@ -30,18 +30,23 @@ def test_the_debate_ends_in_a_recommendation(graph, services, models):
     assert state["bull_case"] in judge_prompt and state["bear_case"] in judge_prompt
 
 
-@pytest.mark.parametrize(("proposed", "used"), [(0.3, 0.15), (-2, -0.15), (-0.05, -0.05)])
-def test_code_limits_the_adjustment(graph, services, models, proposed, used):
-    models["judge"] = fake(decision(proposed, "New stores opened.", ["C1"]))
+@pytest.mark.parametrize(
+    ("direction", "size", "used"),
+    [("higher", 0.3, 0.15), ("lower", 2, -0.15), ("lower", 0.05, -0.05), ("none", 0.1, 0)],
+)
+def test_code_sets_the_sign_and_limit(graph, services, models, direction, size, used):
+    models["judge"] = fake(decision(direction, size, "New stores opened.", ["C1"]))
     assert run(graph, services)["adjustment"] == used
 
 
 @pytest.mark.parametrize(
     "answer",
     [
-        decision(0.1, "Unknown source.", ["C9"]),
-        decision(0.1, "Sales may rise 77%.", ["C1"]),
-        decision(float("nan"), "New stores opened.", ["C1"]),
+        decision("higher", 0.1, "Unknown source.", ["C9"]),
+        decision("higher", 0.1, "Sales may rise 77%.", ["C1"]),
+        decision("higher", float("nan"), "New stores opened.", ["C1"]),
+        decision("higher", -0.1, "New stores opened.", ["C1"]),
+        decision("higher", 0.1, "The news is good.", ["C1", "N1"]),  # already in the base score
     ],
 )
 def test_an_invalid_judge_leaves_the_base_score(graph, services, models, answer):

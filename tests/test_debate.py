@@ -6,7 +6,7 @@ import pytest
 from fake_model import fake
 from graph_fixtures import AS_OF, decision, failing, points
 
-from stock_agents.agents.debate import NO_CASE, _argue, _wrong_side
+from stock_agents.agents.debate import NO_CASE, NO_FILING, _argue, _vague_period, _wrong_side
 from stock_agents.analyse import format_analysis
 from stock_agents.analysis.scoring import clip, recommend
 from stock_agents.data.filings import FilingsDataError
@@ -134,6 +134,29 @@ def test_a_case_must_use_evidence_for_its_own_side():
     assert "T4" in problem("bear")  # it may not give up while there is a case
     assert "positive effect: T1" in problem("bull", "T4")
     assert problem("bear", "C1", items=evidence[::2]) is None  # nothing negative to use
+
+
+def test_the_judge_needs_a_filing_to_move_the_score(graph, services, models):
+    models["judge"] = fake(decision("higher", 0.1, "Revenue is growing.", ["F1", "T1"]))
+    state = run(graph, services)
+    assert state["adjustment"] == 0
+    assert state["final_score"] == pytest.approx(state["base_score"])
+    assert state["judge_reason"] == f"Revenue is growing. [F1, T1] {NO_FILING}"
+
+
+def test_vague_periods_are_rejected_unless_the_evidence_uses_them():
+    evidence = [
+        Evidence(id="C1", text="A gain in the third quarter of 2025"),
+        Evidence(id="C2", text="Sales fell from the prior quarter"),
+    ]
+
+    def problem(text, id_):
+        points = [{"text": text, "evidence_ids": [id_]}]
+        return _vague_period(DebateCase.model_validate({"points": points}), evidence)
+
+    assert '"Last quarter"' in problem("Last quarter had a gain.", "C1")
+    assert problem("The third quarter of 2025 had a gain.", "C1") is None
+    assert problem("Sales fell from the prior quarter.", "C2") is None
 
 
 def test_a_side_without_any_evidence_may_say_so(services, models):

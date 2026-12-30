@@ -2,13 +2,15 @@
 
 from langgraph.runtime import Runtime
 
-from stock_agents.agents.explain import cited_text, find_problem, format_evidence, format_points
+from stock_agents.agents.describe import EFFECT
+from stock_agents.agents.explain import find_problem, format_evidence, format_points
 from stock_agents.agents.services import Services
 from stock_agents.analysis.scoring import clip, recommend
 from stock_agents.schemas import (
     AnalysisState,
     CitedPoint,
     CitedPoints,
+    DebateCase,
     Evidence,
     JudgeDecision,
 )
@@ -16,6 +18,8 @@ from stock_agents.structured import StructuredOutputError, generate_structured
 
 SIGN = {"higher": 1, "lower": -1, "none": 0}
 NEWS_IDS = ("S", "N")
+SUPPORTS = {"bull": 1, "bear": -1}
+NO_CASE = "The evidence holds no case for this side."
 
 CASE_PROMPT = """\
 You argue the {side} case for the US stock {ticker}: why its price may {direction} over the next
@@ -25,9 +29,11 @@ Evidence:
 {evidence}
 {opponent}
 Rules:
-- Write 2 to 4 points of one short sentence each. Start with the strongest.
+- Write up to 4 points of one short sentence each. Start with the strongest.
 - Use only this evidence, and describe it truthfully. Do not present {opposite} evidence as {good}.
-- If little evidence supports your side, make fewer points instead of stretching it.
+- Every point must support the {side} case. Do not repeat points for the other side.
+- Use evidence with a {good} effect if there is any. If little evidence supports your side, make
+  fewer points instead of stretching it. If none does, return an empty list of points.
 - In evidence_ids, list the ID of every item a point uses, including each item that a number comes
   from. Do not write IDs in the text.
 - Copy numbers exactly, with their time periods. Do not calculate or round.
@@ -113,10 +119,29 @@ def _case_prompt(
 
 
 def _argue(side: str, prompt: str, state: AnalysisState, services: Services) -> dict:
+    evidence = all_evidence(state)
+
+    def problem(answer: DebateCase) -> str | None:
+        return find_problem(answer, evidence) or _wrong_side(side, answer, evidence)
+
     try:
-        return {f"{side}_case": cited_text(services.get_model(side), prompt, all_evidence(state))}
+        answer = generate_structured(services.get_model(side), DebateCase, prompt, problem).value
     except StructuredOutputError as error:
         return {f"{side}_case": "", "judge_reason": _no_adjustment(side, error)}
+    return {f"{side}_case": format_points(answer) or NO_CASE}
+
+
+def _wrong_side(side: str, answer: DebateCase, evidence: list[Evidence]) -> str | None:
+    """A case must use at least one item that supports its side, if there is any."""
+    wanted = SUPPORTS[side]
+    supporting = {item.id for item in evidence if item.points == wanted}
+    cited = {id_ for point in answer.points for id_ in point.evidence_ids}
+    if not supporting or supporting & cited:
+        return None
+    return (
+        f"This does not make the {side} case. Use at least one of the items with a "
+        f"{EFFECT[wanted]} effect: {', '.join(sorted(supporting))}."
+    )
 
 
 def _judge(state: AnalysisState, services: Services) -> tuple[float, str]:

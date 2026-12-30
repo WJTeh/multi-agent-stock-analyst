@@ -23,7 +23,7 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 ```
 
 ### Part 2a: bull, bear, judge and risk checks
-- **Bull and bear:** 2 to 4 cited points each, using only the collected evidence. They reuse step 1's checks: every ID must exist, and every number must be in the evidence it cites. The bear also sees the bull's case.
+- **Bull and bear:** up to 4 cited points each, using only the collected evidence. They reuse step 1's checks: every ID must exist, and every number must be in the evidence it cites. The bear also sees the bull's case. A case must cite at least one item that supports its side, if there is any. A side with no supporting evidence may say that it has no case.
 - **Judge:** sees the evidence, both cases and the base score. It returns a reason and evidence IDs first, then a direction (higher, lower or none) and a size. Code sets the sign. It may not cite news, because the base score already counts it. The base score already counts the metrics, so it may adjust only for something the score misses, such as the cause of a change or a conflict between analysts.
 - **Limits in code:** a larger adjustment is cut to ±0.15. Unknown IDs or wrong numbers get one retry, then the adjustment is 0. Code then sets the final score and the recommendation.
 - **Failures:** if the bull, bear or judge gives no valid answer, the adjustment is 0, the base score stands and the report says why. If the bull or bear fails, the judge is not asked, because it would hear only one side.
@@ -61,7 +61,9 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **Problem:** the first judge gave the number before the reason. On 5 stocks and 3 debate orders, 14 of 15 adjustments were negative, some against their own reason. The order of the debate was not the main cause.
 - **Change:** reason first, direction and size after, and no news in the reason.
 - **On 5 stocks not used to find the problem** (MSFT, GOOGL, AMZN, JNJ, XOM): the old judge's number contradicted its reason on 3 of 5, the new one on none. The old judge lowered all 5; the new one raised 3 and lowered 2.
-- **Still open:** on all 10 stocks the judge never chose "none", and it sometimes counts price signals again. For AMZN the bear only repeated the bull's points.
+- **Still open:** on all 10 stocks the judge never chose "none", and it sometimes counts price signals again. It moved CAT from SELL to HOLD using only signals already in the score.
+
+- **Bear case, fixed 2026-12-31:** for AMZN the bear had only repeated the bull's points. On all 10 stocks both sides now argue their own case on the first try. For XOM, where no item is negative, the bear says it has no case.
 
 ### Decided (2026-12-30): all three as recommended
 1. **Spec change:** add `judge_reason: str` to the state, because the spec stores the adjustment but not the reason for it. Recommended: yes.

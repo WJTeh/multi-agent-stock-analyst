@@ -6,10 +6,12 @@ import pytest
 from fake_model import fake
 from graph_fixtures import AS_OF, decision, failing, points
 
+from stock_agents.agents.debate import NO_CASE, _argue, _wrong_side
 from stock_agents.analyse import format_analysis
 from stock_agents.analysis.scoring import clip, recommend
 from stock_agents.data.filings import FilingsDataError
 from stock_agents.graph import build_graph, open_checkpoints, run_analysis
+from stock_agents.schemas import AnalystReport, DebateCase, Evidence
 
 
 def run(graph, services):
@@ -19,7 +21,7 @@ def run(graph, services):
 def test_the_debate_ends_in_a_recommendation(graph, services, models):
     state = run(graph, services)
     assert state["bull_case"] == "Revenue grew by 100.0%. [F1]"
-    assert state["bear_case"] == "Growth came from new stores. [C1]"
+    assert state["bear_case"] == "The RSI is overbought. [T4]"
     assert state["judge_reason"] == "New stores may keep raising revenue. [C1]"
     assert state["adjustment"] == 0.1
     assert state["final_score"] == pytest.approx(state["base_score"] + 0.1)
@@ -114,3 +116,28 @@ def test_a_run_finished_before_the_debate_existed_is_run_again(graph, services):
     state = run(graph, services)
     assert len(state["reports"]) == 3
     assert state["base_score"] != 0.9
+
+
+def test_a_case_must_use_evidence_for_its_own_side():
+    evidence = [
+        Evidence(id="T1", text="Trend up", points=1),
+        Evidence(id="T4", text="Overbought", points=-1),
+        Evidence(id="C1", text="New stores"),
+    ]
+
+    def problem(side, *ids, items=evidence):
+        points = [{"text": "A point.", "evidence_ids": [id_]} for id_ in ids]
+        return _wrong_side(side, DebateCase.model_validate({"points": points}), items)
+
+    assert problem("bear", "T1", "T4") is None
+    assert "negative effect: T4" in problem("bear", "T1", "C1")
+    assert "T4" in problem("bear")  # it may not give up while there is a case
+    assert "positive effect: T1" in problem("bull", "T4")
+    assert problem("bear", "C1", items=evidence[::2]) is None  # nothing negative to use
+
+
+def test_a_side_without_any_evidence_may_say_so(services, models):
+    models["bear"] = fake(points())
+    evidence = [Evidence(id="T1", text="Trend up", points=1)]
+    state = {"reports": [AnalystReport(analyst="technical", status="ok", evidence=evidence)]}
+    assert _argue("bear", "Argue", state, services) == {"bear_case": NO_CASE}

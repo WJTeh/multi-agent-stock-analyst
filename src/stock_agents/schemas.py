@@ -68,9 +68,15 @@ class CitedPoint(BaseModel):
 
 
 class CitedPoints(BaseModel):
-    """An explanation or one side of the debate. Code checks each point against its evidence."""
+    """An explanation. Code checks each point against the evidence it cites."""
 
     points: list[CitedPoint] = Field(min_length=1, max_length=4)
+
+
+class DebateCase(CitedPoints):
+    """One side of the debate. No points means that the evidence holds no case for this side."""
+
+    points: list[CitedPoint] = Field(max_length=4)
 
 
 class NumberedLabel(BaseModel):

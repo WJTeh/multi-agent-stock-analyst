@@ -109,7 +109,7 @@ ANSWERS = {
         points(("News is mostly positive.", ["S1", "N1"])),
     ],
     "bull": [points(("Revenue grew by 100.0%.", ["F1"]))],
-    "bear": [points(("Growth came from new stores.", ["C1"]))],
+    "bear": [points(("The RSI is overbought.", ["T4"]))],
     "judge": [decision("higher", 0.1, "New stores may keep raising revenue.", ["C1"])],
 }
 

@@ -86,8 +86,8 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 ## Next session
 Idea from the project owner: one app with two uses. The local model is for interview demos, and `--profile claude_code` is for their own stock research. Both already work through the same switch.
 
-Proposed, waiting for the project owner's go-ahead:
-1. Show the model's name in each report.
+Proposed; steps 2 to 5 wait for the project owner's go-ahead:
+1. Done (2027-01-01): show the model's name in each report.
 2. If the filing search gives two invalid answers, keep the financial score and add a note. Today the whole financial analyst fails.
 3. Run one full NVDA report on Claude and compare it with the local one. The finished graph has not been run on Claude yet.
 4. Prepare the reports to check by hand, with each AI sentence next to its evidence. Undecided: 20 local reports as in the spec, or 10 local and 10 Claude (needs a spec change).

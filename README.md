@@ -83,6 +83,7 @@ rejects an explanation that cites unknown evidence or contains a number its evid
   With fewer than two usable scores the result is `INSUFFICIENT_DATA`.
 - Every step is saved in `.cache/checkpoints.sqlite`. Run the same command again to finish a run that
   was stopped, or to see a finished one. `--new` discards the saved result.
+  Changing a model in `config.yaml` starts a new run.
 - `--profile claude_code` uses Claude for every agent (see Setup) and more of your plan's allowance.
 
 After the analysts:
@@ -97,7 +98,7 @@ After the analysts:
   a year ago plus 52 weeks. Over two years of the 10 demo stocks, the warning was on a week before all
   80 releases. About 1 in 9 warning days had no release in the next 14 days.
 
-The result is a Markdown report. The LLM writes only a short overview, checked like the other texts.
+The result is a Markdown report that names the model behind it. The LLM writes only a short overview, checked like the other texts.
 Code writes the scores, tables, warnings and source links, so a model cannot mistype them. With too
 little data, code writes the whole report. To save it, add `> report.md` to the command.
 

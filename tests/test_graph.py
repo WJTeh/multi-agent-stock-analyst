@@ -141,6 +141,17 @@ def test_new_run_replaces_the_saved_one(graph, services, models):
     assert len(models["technical_analyst"].seen) == 1
 
 
+def test_a_changed_model_starts_a_new_run(graph, services, models):
+    run_analysis(graph, "AAA", AS_OF, services)
+    for role, answers in ANSWERS.items():
+        models[role] = fake(*answers)
+    config = services.config
+    config = config.model_copy(update={"models": config.models.using("small")})
+    state = run_analysis(graph, "AAA", AS_OF, replace(services, config=config))
+    assert "Model: fake-local. Code sets" in state["report_md"]
+    assert len(models["judge"].seen) == 1
+
+
 def report(analyst: str, score: float | None, confidence: float | None, status="ok"):
     return AnalystReport(analyst=analyst, status=status, score=score, confidence=confidence)
 

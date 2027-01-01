@@ -123,7 +123,9 @@ def run_analysis(
     graph: CompiledStateGraph, ticker: str, as_of: date, services: Services, new: bool = False
 ) -> AnalysisState:
     """Return the saved result if there is one, finish a stopped run, or start a new one."""
-    thread = f"{ticker}-{as_of}-{services.config.models.default}"
+    models = services.config.models
+    # With the model names, a stopped run never continues on a different model.
+    thread = f"{ticker}-{as_of}-{models.default}-{models.describe()}"
     config = {"configurable": {"thread_id": thread}}
     saved = graph.get_state(config)
     finished = saved.created_at and not saved.next

@@ -91,6 +91,17 @@ class ModelsConfig(StrictModel):
     def for_role(self, role: Role) -> ModelProfile:
         return self.profiles[self.roles.get(role, self.default)]
 
+    def describe(self) -> str:
+        """The model behind an analysis, and any role in it that uses another one."""
+        main = self.profiles[self.default].model
+        others = [
+            f"{role}: {self.for_role(role).model}"
+            for role in sorted(self.roles)
+            if role not in ("router", "qa_agent")  # they answer questions after the analysis
+            and self.for_role(role).model != main
+        ]
+        return f"{main} ({', '.join(others)})" if others else main
+
 
 class DataConfig(StrictModel):
     cache_dir: Path

@@ -69,6 +69,7 @@ def render_report(state: AnalysisState, overview: str, config: Config) -> str:
     parts = [
         f"# {state['ticker']}: {state['recommendation'].replace('_', ' ')}",
         f"As of {state['as_of']}. {DISCLAIMER}",
+        f"Model: {escape(config.models.describe())}. Code sets the scores and the recommendation.",
     ]
     if enough_data:
         parts += [_score_line(state, config.scoring), "## Overview", overview]

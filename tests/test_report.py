@@ -12,6 +12,7 @@ def test_the_report_holds_the_result_the_reasons_and_the_sources(graph, services
     state = run_analysis(graph, "AAA", AS_OF, services)
     report = state["report_md"]
     assert report.startswith("# AAA: BUY\n\nAs of 2024-06-28. Educational project")
+    assert "\n\nModel: fake-local (judge: fake-hosted). Code sets" in report
     assert f"**Final score {state['final_score']:+.2f}** (base score" in report
     assert "Revenue grew by 100.0%. [F1] New stores raised revenue. [C1]" in report
     assert "| Technical | +0.70 | 1.00 | 0.35 |" in report

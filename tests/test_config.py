@@ -24,6 +24,13 @@ def test_role_override_and_default(raw_config):
     assert models.for_role("bull").model == "fake-local"
 
 
+def test_models_are_described_with_the_roles_that_differ(raw_config):
+    raw_config["models"]["roles"] = {"judge": "big", "bull": "small", "qa_agent": "big"}
+    models = Config.model_validate(raw_config).models
+    assert models.describe() == "fake-local (judge: fake-hosted)"
+    assert models.using("big").describe() == "fake-hosted"
+
+
 def test_unknown_key_is_rejected(raw_config):
     raw_config["models"]["profiles"]["small"]["temprature"] = 0
     with pytest.raises(ValidationError, match="temprature"):

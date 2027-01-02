@@ -257,10 +257,38 @@ and the judge should leave the score alone. Run it with `uv run python -m evals.
   show whether a judge adds anything.
 - Claude wrote the cases, which may favour Claude. The two 80% targets were set before the first run.
 
+### Explanations
+
+20 reports from `qwen3.5:9b`, for the 10 demo stocks on two dates not used while writing the prompts.
+Every AI sentence was compared with the evidence it cites. Prepare the review file with
+`uv run python -m evals.explanations local`; the marked one is in `evals/results/`.
+
+| 444 AI sentences | Count | Target |
+|---|---|---|
+| Wrong number or direction | 15 (3%), in 8 of 20 reports | 0 |
+| Other mistake, such as a wrong period or an unsupported cause | 42 (9%) | None set |
+
+- The target is missed. No mistake changes a score or recommendation, because code sets those.
+- Claude Opus did all the marking, including the second look below. The spec asks for a check by hand,
+  which has not been done, so these counts are an estimate.
+- The first pass was too mild. A second look at 50 random sentences it had not flagged found no wrong
+  number or direction, but 8 other mistakes (16%). The real share of other mistakes is therefore
+  probably nearer 20% than 9%.
+- In 8 of the 15, an amount of change is given as a total: spending that rose by $2.8 billion became
+  spending of $2.8 billion. The number check cannot see this, because the number is real.
+- Ten of the 42 said "the past five months" for a period that had ended a month earlier. The evidence
+  now names both dates. In five new reports, all 7 sentences about that price change then gave the
+  right period. The table was made before the change and has not been repeated.
+- Other common mistakes are calling an effect "one-time" or "lasting" when the filing does not, and
+  joining two unrelated facts as cause and effect.
+
 ## Known limitations
 
 - With the local model, 88% of the claims in filing answers are supported by their passages, below
   the 90% target. It sometimes mixes up periods or misreads a gain as a loss.
+- AI-written explanations contain mistakes that the checks in code cannot see: in 20 reports, Claude
+  found a wrong number or direction in 3% of the sentences. Trust the scores and the evidence list
+  over the text.
 - The news labels are weak evidence. On 50 new headlines the local model agrees with the hand labels
   on 60%, below the 80% target and below always answering "neutral" (70%).
 - News history starts on 29 April 2026, so sentiment cannot be tested on earlier dates.

@@ -79,21 +79,21 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 
 ## Step 3: model tests
 - **Sentiment:** done early, in step 1. It missed the 80% target, which is accepted.
-- **Explanations:** 20 reports with no wrong numbers or directions.
+- **Explanations:** done (2027-01-02), and missed: 15 of 444 sentences have a wrong number or direction, against a target of 0. See the README. The evidence for the five-month price change now names its two dates.
 - **Judge:** done early, in step 2. It failed, so its adjustment is 0.
 - **Final run:** all 10 demo stocks, plus one forced analyst failure. Then update the README.
 
 ## Next session
 Idea from the project owner: one app with two uses. The local model is for interview demos, and `--profile claude_code` is for their own stock research. Both already work through the same switch.
 
-Steps 4 and 5 wait for the project owner's go-ahead:
+Step 5 waits for the project owner's go-ahead:
 1. Done (2027-01-01): show the model's name in each report.
 2. Done (2027-01-02): if the model gives two invalid answers in the filing search, only that question is lost. The financial score and the other answers are kept, and the report has a note.
 3. Done (2027-01-02): NVDA for 2026-12-22 on both models, one run each, first compared by Claude.
    - Both give HOLD: -0.01 on Claude, -0.02 on the local model. Only the news labels differ: 2 positive, 6 neutral and 18 negative on Claude, against 5, 3 and 24.
    - The local model gives a cause of Graphics revenue (9% of the total) as a cause of total revenue, and twice says "over the past five months" for a period that ended a month earlier. Both passed the checks.
    - Claude's judge noticed that a $4.5 billion charge a year earlier flatters the margin increase. The local judge only repeated what the score counts.
-4. Prepare the reports to check by hand, with each AI sentence next to its evidence. Undecided: 20 local reports as in the spec, or 10 local and 10 Claude (needs a spec change).
+4. Done (2027-01-02): 20 local reports on 2026-08-28 and 2026-11-20, marked by Claude Opus, not by hand, in `evals/results/explanations_local.md`.
 5. Final run on all 10 demo stocks, then update the README.
 
 Known and not fixed: a wrong date passes the check if another item cited in the same point has that date (XOM bull case, Mizuho upgrade).

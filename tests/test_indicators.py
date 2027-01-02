@@ -1,5 +1,7 @@
 """Expected values are worked out by hand in the comments."""
 
+from datetime import date
+
 import pandas as pd
 import pytest
 
@@ -20,6 +22,14 @@ def test_momentum_ignores_the_last_month():
     close = [100.0] + [110.0] * 104 + [120.0] + [500.0] * 21
     assert indicators.momentum(series(close)) == pytest.approx(0.20)
     assert indicators.momentum(series(close[1:])) is None
+
+
+def test_momentum_period_names_the_two_days_it_compares():
+    # 127 weekdays ending on Friday 28 June 2024: the first is day 126 back, the second day 21 back.
+    days = pd.bdate_range(end="2024-06-28", periods=127)
+    close = pd.Series(100.0, index=days)
+    assert indicators.momentum_period(close) == (date(2024, 1, 4), date(2024, 5, 30))
+    assert indicators.momentum_period(close.iloc[1:]) is None
 
 
 def test_macd_histogram_after_a_jump():

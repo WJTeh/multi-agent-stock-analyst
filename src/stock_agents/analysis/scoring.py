@@ -1,5 +1,7 @@
 """Turn indicators and ratios into scores from -1 to 1. See SPEC.md section 4."""
 
+from datetime import date
+
 import pandas as pd
 from pydantic import BaseModel, ConfigDict
 
@@ -17,6 +19,7 @@ class Signal(BaseModel):
     values: dict[str, float | None]  # the numbers behind the points
     points: int | None
     weight: float
+    period: tuple[date, date] | None = None  # for a change between two days
 
 
 class Score(BaseModel):
@@ -75,7 +78,13 @@ def score_technical(adjusted: pd.DataFrame, config: TechnicalConfig) -> Score:
                 points=trend_points(last, short, long),
                 weight=weights.trend,
             ),
-            _signal("momentum", momentum, band_points(momentum, config.momentum), weights.momentum),
+            Signal(
+                name="momentum",
+                values={"momentum": momentum},
+                points=band_points(momentum, config.momentum),
+                weight=weights.momentum,
+                period=indicators.momentum_period(close),
+            ),
             _signal("macd", macd, sign_points(macd), weights.macd),
             _signal("rsi", rsi, band_points(rsi, config.rsi), weights.rsi),
             _signal("obv", obv, sign_points(obv), weights.obv),

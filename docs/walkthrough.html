@@ -251,7 +251,7 @@ li{margin:5px 0}
     <span class="k">return</span> max(self.created_at, self.updated_at)</code></pre></figure>
 <p>Alpaca returned nothing from before 29 April 2026, and that start date might move. So articles are kept permanently in <code>data/news/</code>, unlike the other data, which can be downloaded again.</p></section><section id="indicators"><h2>6. Technical indicators</h2><p>Files in <code>analysis/</code> contain pure functions: data in, number out, with no network and no LLM. That makes them easy to test by hand.</p>
 <div class="scroll"><table><thead><tr><th>Indicator</th><th>Question it answers</th><th>AAPL</th></tr></thead><tbody><tr><td>Trend</td><td>Is the price above its 50-day average, and that above its 200-day average?</td><td>342.43 / 345.52 / 311.51</td></tr><tr><td>Momentum</td><td>How much did it move from six months ago to one month ago?</td><td>+27.1%</td></tr><tr><td>MACD</td><td>Is the short-term trend speeding up or slowing down?</td><td>-0.141</td></tr><tr><td>RSI</td><td>Did it rise or fall unusually fast lately (0 to 100)?</td><td>49.9</td></tr><tr><td>OBV slope</td><td>Is more volume traded on up days or down days?</td><td>Negative</td></tr></tbody></table></div>
-<figure><figcaption>src/stock_agents/analysis/indicators.py:20</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">momentum</span>(close: pd.Series) -&gt; float | <span class="k">None</span>:
+<figure><figcaption>src/stock_agents/analysis/indicators.py:22</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">momentum</span>(close: pd.Series) -&gt; float | <span class="k">None</span>:
     <span class="s">&quot;&quot;&quot;Return from six months ago to one month ago. The last month is skipped because
     very recent moves tend to reverse.&quot;&quot;&quot;</span>
     <span class="k">if</span> len(close) &lt;= <span class="n">6</span> * MONTH:
@@ -332,7 +332,7 @@ li{margin:5px 0}
             history.append(pe)
     <span class="k">return</span> history</code></pre></figure>
 <p>For each past month, this asks the provider what was known <em>that day</em>. It then compares today's P/E with the median of up to 60 such values.</p></section><section id="scoring"><h2>8. From numbers to scores</h2><p>Each metric becomes +1, 0 or -1. One small function handles both "higher is better" and "lower is better".</p>
-<figure><figcaption>src/stock_agents/analysis/scoring.py:30</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">band_points</span>(value: float | <span class="k">None</span>, band: Band) -&gt; int | <span class="k">None</span>:
+<figure><figcaption>src/stock_agents/analysis/scoring.py:33</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">band_points</span>(value: float | <span class="k">None</span>, band: Band) -&gt; int | <span class="k">None</span>:
     <span class="k">if</span> value <span class="k">is</span> <span class="k">None</span>:
         <span class="k">return</span> <span class="k">None</span>
     direction = <span class="n">1</span> <span class="k">if</span> band.good &gt; band.bad <span class="k">else</span> -<span class="n">1</span>
@@ -638,7 +638,7 @@ best = [_to_passage(texts[id_], metadata[id_]) <span class="k">for</span> id_ <s
     <span class="k">return</span> graph.compile(checkpointer=checkpointer)</code></pre></figure>
 <ul><li><code>add_edge(list(ANALYSTS), ...)</code> waits for all three analysts before continuing.</li><li><code>add_conditional_edges</code> chooses the next step from the state.</li><li>The order is fixed. The steps are always the same, so letting an LLM choose them would only add cost and ways to fail.</li></ul>
 <h3>Combining the three scores</h3>
-<figure><figcaption>src/stock_agents/analysis/scoring.py:115</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">combine_analysts</span>(reports: list[AnalystReport], config: ScoringConfig) -&gt; float | <span class="k">None</span>:
+<figure><figcaption>src/stock_agents/analysis/scoring.py:124</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">combine_analysts</span>(reports: list[AnalystReport], config: ScoringConfig) -&gt; float | <span class="k">None</span>:
     <span class="s">&quot;&quot;&quot;Average of the analysts&#x27; scores, weighted by importance and confidence.
 
     None if too few analysts have a usable score. A failed analyst has none, and neither does one
@@ -808,7 +808,7 @@ best = [_to_passage(texts[id_], metadata[id_]) <span class="k">for</span> id_ <s
 <div class="scroll"><table><thead><tr><th>Judge</th><th>Stable cases (target 10)</th><th>Right when filings matter (target 80%)</th><th>Leaves the score alone when it should (target 80%)</th></tr></thead><tbody><tr><td><code>qwen3.5:9b</code></td><td>9</td><td>97%</td><td>25%</td></tr><tr><td>Claude Opus 5.6</td><td>10</td><td>100%</td><td>80%</td></tr></tbody></table></div>
 <p>The local judge nearly always changed something, often repeating what the score already counts. Claude passed here, but on real data it moved CAT from SELL to HOLD because of revenue growth that was already in the score. So <code>judge_moves_score</code> is <code>false</code> for every model, and the judge's text is a comment.</p>
 <h3>The final recommendation</h3>
-<figure><figcaption>src/stock_agents/analysis/scoring.py:136</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">recommend</span>(final_score: float, config: ScoringConfig) -&gt; Recommendation:
+<figure><figcaption>src/stock_agents/analysis/scoring.py:145</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">recommend</span>(final_score: float, config: ScoringConfig) -&gt; Recommendation:
     <span class="k">if</span> final_score &gt;= config.buy_from:
         <span class="k">return</span> <span class="s">&quot;BUY&quot;</span>
     <span class="k">return</span> <span class="s">&quot;SELL&quot;</span> <span class="k">if</span> final_score &lt;= config.sell_from <span class="k">else</span> <span class="s">&quot;HOLD&quot;</span></code></pre></figure>
@@ -877,7 +877,7 @@ BUY from +0.25, SELL from -0.25, else HOLD.
 - High volatility: 89% a year over the last 60 trading days.</code></pre></figure>
 <p>To use Claude instead of the local model, start the local endpoint in one terminal, then run the analysis in another:</p>
 <figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.claude_code_api
-uv run python -m stock_agents.analyse NVDA --profile claude_code</code></pre></figure></section><section id="tests"><h2>21. How it is tested</h2><p>There are 232 tests. None of them uses the network or a real LLM. Each provider accepts its download function as a parameter, so a test can pass in a fake one. A fake model returns fixed answers, which lets the whole graph run in a test.</p>
+uv run python -m stock_agents.analyse NVDA --profile claude_code</code></pre></figure></section><section id="tests"><h2>21. How it is tested</h2><p>There are 235 tests. None of them uses the network or a real LLM. Each provider accepts its download function as a parameter, so a test can pass in a fake one. A fake model returns fixed answers, which lets the whole graph run in a test.</p>
 <figure><figcaption>src/stock_agents/data/prices.py:80</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">__init__</span>(
     self,
     cache_path: Path,

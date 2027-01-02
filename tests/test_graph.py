@@ -31,6 +31,9 @@ def test_three_analysts_and_a_base_score(graph, services):
     assert state["base_score"] == pytest.approx(
         combine_analysts(state["reports"], services.config.scoring)
     )
+    # The dates are named, because models wrote "the past five months" for a period ending earlier.
+    momentum = reports["technical"].evidence[1].text
+    assert momentum.startswith("Price change from 2024-01-04 to 2024-05-30: +")
     assert "News on 2024-06-27: Story 1." in reports["sentiment"].evidence[1].text
 
 

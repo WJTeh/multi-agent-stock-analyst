@@ -40,6 +40,12 @@ def _worded(template: str, up: str, down: str) -> Callable[[Signal], str]:
     return describe
 
 
+def _momentum(signal: Signal) -> str:
+    """Names the dates: models wrote "the past five months" for a period that ended a month ago."""
+    start, end = signal.period
+    return f"Price change from {start} to {end}: {signal.values['momentum']:+.1%}"
+
+
 def _rsi(signal: Signal) -> str:
     state = {1: "oversold", 0: "neither overbought nor oversold", -1: "overbought"}
     return f"RSI(14): {signal.values['rsi']:.1f}, {state[signal.points]}"
@@ -66,7 +72,7 @@ def _pe(signal: Signal) -> str:
 
 DESCRIBE: dict[str, Callable[[Signal], str]] = {
     "trend": _trend,
-    "momentum": _simple("Price change over 5 months, ending 1 month ago: {:+.1%}"),
+    "momentum": _momentum,
     "macd": _worded("MACD histogram: {}", "above zero", "below zero"),
     "rsi": _rsi,
     "obv": _worded("On-balance volume over 20 days: {}", "rising", "falling"),

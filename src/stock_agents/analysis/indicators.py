@@ -3,6 +3,8 @@
 Each function returns the value on the last day, or None if there is too little history.
 """
 
+from datetime import date
+
 import numpy as np
 import pandas as pd
 
@@ -23,6 +25,13 @@ def momentum(close: pd.Series) -> float | None:
     if len(close) <= 6 * MONTH:
         return None
     return float(close.iloc[-1 - MONTH] / close.iloc[-1 - 6 * MONTH] - 1)
+
+
+def momentum_period(close: pd.Series) -> tuple[date, date] | None:
+    """The two days that `momentum` compares, so that a report can name them."""
+    if len(close) <= 6 * MONTH:
+        return None
+    return close.index[-1 - 6 * MONTH].date(), close.index[-1 - MONTH].date()
 
 
 def macd_histogram(close: pd.Series) -> float | None:

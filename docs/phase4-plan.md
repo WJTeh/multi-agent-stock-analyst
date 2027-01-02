@@ -1,6 +1,6 @@
 # Phase 4 plan: multi-agent graph
 
-**Status (2026-12-31):** steps 1 and 2 are done. The rest of step 3 has not started. The news labels and the judge missed their targets, and both results are accepted: see the README. See "Next session" below.
+**Status (2027-01-03):** steps 1 to 3 are done. The tool-call test moved to phase 5. The news labels, the judge and the explanations missed their targets: see the README.
 
 **Goal:** `python -m stock_agents.analyse NVDA --as-of DATE` prints a full cited report, and a failed analyst is shown as failed, never guessed.
 
@@ -81,12 +81,12 @@ combine_scores -> bull -> bear -> judge -> risk_check -> report_writer
 - **Sentiment:** done early, in step 1. It missed the 80% target, which is accepted.
 - **Explanations:** done (2027-01-02), and missed: 15 of 444 sentences have a wrong number or direction, against a target of 0. See the README. The evidence for the five-month price change now names its two dates.
 - **Judge:** done early, in step 2. It failed, so its adjustment is 0.
-- **Final run:** all 10 demo stocks, plus one forced analyst failure. Then update the README.
+- **Final run:** done (2027-01-03), with one forced failure and one real one. See the README.
 
 ## Next session
 Idea from the project owner: one app with two uses. The local model is for interview demos, and `--profile claude_code` is for their own stock research. Both already work through the same switch.
 
-Step 5 waits for the project owner's go-ahead:
+All five steps are done. Decided 2027-01-03: the tool-call test from section 7 of the spec moves to phase 5, because it needs the Q&A agent.
 1. Done (2027-01-01): show the model's name in each report.
 2. Done (2027-01-02): if the model gives two invalid answers in the filing search, only that question is lost. The financial score and the other answers are kept, and the report has a note.
 3. Done (2027-01-02): NVDA for 2026-12-22 on both models, one run each, first compared by Claude.
@@ -94,7 +94,7 @@ Step 5 waits for the project owner's go-ahead:
    - The local model gives a cause of Graphics revenue (9% of the total) as a cause of total revenue, and twice says "over the past five months" for a period that ended a month earlier. Both passed the checks.
    - Claude's judge noticed that a $4.5 billion charge a year earlier flatters the margin increase. The local judge only repeated what the score counts.
 4. Done (2027-01-02): 20 local reports on 2026-08-28 and 2026-11-20, marked by Claude Opus, not by hand, in `evals/results/explanations_local.md`.
-5. Final run on all 10 demo stocks, then update the README.
+5. Done (2027-01-03): final run on all 10 demo stocks, and the README is updated.
 
 Known and not fixed: a wrong date passes the check if another item cited in the same point has that date (XOM bull case, Mizuho upgrade).
 

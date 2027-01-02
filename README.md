@@ -282,8 +282,24 @@ Every AI sentence was compared with the evidence it cites. Prepare the review fi
 - Other common mistakes are calling an effect "one-time" or "lasting" when the filing does not, and
   joining two unrelated facts as cause and effect.
 
+### Final run
+
+All 10 demo stocks as of 31 December 2026 with `qwen3.5:9b`, at 1 to 3 minutes each: AAPL, MSFT, AMZN
+and XOM were BUY, and NVDA, GOOGL, WMT, KO, JNJ and CAT were HOLD. In every report, all cited evidence
+exists and every filing and news item has a link.
+
+- **Forced failure:** with the news made unavailable, NVDA's report shows the sentiment analyst as
+  failed with the reason, warns that it is not in the score, and contains no news.
+- **Real failure:** Yahoo returned no prices for WMT in three tries. Two analysts failed, so the
+  result was `INSUFFICIENT_DATA`. Running it again with `--new` a few minutes later gave HOLD.
+- **Missing text:** the bull gave no valid answer for JNJ, so that report has no debate and says why.
+
 ## Known limitations
 
+- A failed analyst can change the recommendation. Without its negative news, NVDA went from HOLD
+  (+0.15) to BUY (+0.28). Check the warnings before trusting a report with a failed analyst.
+- A report with a failed analyst is saved like any other, so the same command shows it again. Use
+  `--new` to retry.
 - With the local model, 88% of the claims in filing answers are supported by their passages, below
   the 90% target. It sometimes mixes up periods or misreads a gain as a loss.
 - AI-written explanations contain mistakes that the checks in code cannot see: in 20 reports, Claude

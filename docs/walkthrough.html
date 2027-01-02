@@ -25,21 +25,21 @@ li{margin:5px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav{display:none}.wrap{display:block}pre{white-space:pre-wrap}}
 </style></head>
-<body><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#overview">The big picture</a></li><li><a href="#config">1. Settings: config.yaml and config.py</a></li><li><a href="#structured">2. Getting reliable answers from an LLM</a></li><li><a href="#prices">3. Prices</a></li><li><a href="#fundamentals">4. Company financials</a></li><li><a href="#news">5. News</a></li><li><a href="#indicators">6. Technical indicators</a></li><li><a href="#ratios">7. Financial ratios</a></li><li><a href="#scoring">8. From numbers to scores</a></li><li><a href="#filings">9. Downloading filings</a></li><li><a href="#parse">10. Splitting filings into chunks</a></li><li><a href="#index">11. Indexing the chunks</a></li><li><a href="#tests">12. How it is tested</a></li><li><a href="#next">13. What comes next</a></li></ul></nav><main><h1>How the stock analyst works, step by step</h1><p class="lead">The code up to phase 3, step 1 (filing ingestion), as of 24 December 2026. Educational project, not financial advice.</p><section id="overview"><h2>The big picture</h2>
-<p>The finished system will take a stock ticker and return Buy, Hold or Sell, with every claim traced to a calculated number or a cited document. So far it can fetch the data, score a stock on two of the three dimensions, and prepare company filings for search. No LLM takes part in any of that yet.</p>
-<div class="flow" role="img" aria-label="Data flows from sources through providers and pure calculations to the scores command and the search index">
+<body><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#overview">The big picture</a></li><li><a href="#config">1. Settings: config.yaml and config.py</a></li><li><a href="#structured">2. Getting reliable answers from an LLM</a></li><li><a href="#prices">3. Prices</a></li><li><a href="#fundamentals">4. Company financials</a></li><li><a href="#news">5. News</a></li><li><a href="#indicators">6. Technical indicators</a></li><li><a href="#ratios">7. Financial ratios</a></li><li><a href="#scoring">8. From numbers to scores</a></li><li><a href="#filings">9. Downloading filings</a></li><li><a href="#parse">10. Splitting filings into chunks</a></li><li><a href="#index">11. Indexing the chunks</a></li><li><a href="#retrieve">12. Searching the filings</a></li><li><a href="#cite">13. Grading and cited answers</a></li><li><a href="#graph">14. The graph: how the agents connect</a></li><li><a href="#analysts">15. The three analysts</a></li><li><a href="#sentiment">16. Scoring the news</a></li><li><a href="#checks">17. Checking what the LLM writes</a></li><li><a href="#debate">18. Bull, bear and judge</a></li><li><a href="#risk">19. Risk warnings</a></li><li><a href="#report">20. The report</a></li><li><a href="#tests">21. How it is tested</a></li><li><a href="#next">22. What comes next</a></li></ul></nav><main><h1>How the stock analyst works, step by step</h1><p class="lead">The code up to phase 4, step 2 (the full cited report), as of 1 January 2027. Educational project, not financial advice.</p><section id="overview"><h2>The big picture</h2>
+<p>You give the system a stock ticker and a date. It returns Buy, Hold or Sell in a written report, with every claim traced to a calculated number or a cited document. One command now runs the whole flow:</p>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.analyse NVDA --as-of 2026-12-22</code></pre></figure><div class="flow" role="img" aria-label="Data flows from outside sources through providers and processing to the agents and the report">
 <div class="col"><h4>Outside sources</h4><span>Yahoo prices</span><span>SEC financial facts</span><span>Alpaca news</span><span>SEC filings</span></div>
 <div class="arrow">→</div>
-<div class="col"><h4>data/</h4><span>prices.py</span><span>fundamentals.py</span><span>news.py</span><span>filings.py</span></div>
+<div class="col"><h4>Code: data/, analysis/ and rag/</h4><span>Keep only what was public</span><span>Calculate indicators and ratios</span><span>Set the scores</span><span>Index and search filings</span></div>
 <div class="arrow">→</div>
-<div class="col"><h4>Processing</h4><span>indicators.py</span><span>ratios.py</span><span>scoring.py</span><span>rag/parse.py</span></div>
+<div class="col"><h4>LangGraph agents</h4><span>Three analysts</span><span>Bull and bear</span><span>Judge</span></div>
 <div class="arrow">→</div>
-<div class="col"><h4>Results today</h4><span>Technical and financial scores</span><span>Search index of filing chunks</span></div>
-</div>
-<div class="scroll"><table><thead><tr><th>Phase</th><th>What it adds</th><th>Status</th></tr></thead><tbody><tr><td>1. Foundations</td><td>Config, model factory, price, financials and news providers</td><td>Done</td></tr><tr><td>2. Scoring</td><td>Technical and financial scores</td><td>Done</td></tr><tr><td>3. Filing search (RAG)</td><td>Step 1 of 4: download, split and index filings</td><td>Step 1 built and checked: all 10 stocks are indexed</td></tr><tr><td>4 to 8</td><td>Agents, dashboard, backtest, paper trading, presentation</td><td>Not started</td></tr></tbody></table></div>
+<div class="col"><h4>Result</h4><span>Recommendation</span><span>Risk warnings</span><span>Cited report</span></div>
+</div><div class="scroll"><table><thead><tr><th>Phase</th><th>What it adds</th><th>Status</th></tr></thead><tbody><tr><td>1. Foundations</td><td>Config, model factory, price, financials and news providers</td><td>Done</td></tr><tr><td>2. Scoring</td><td>Technical and financial scores</td><td>Done</td></tr><tr><td>3. Filing search (RAG)</td><td>Index, search, grade and cite filings, then measure the results</td><td>Done</td></tr><tr><td>4. Agents</td><td>Three analysts, debate, risk warnings and report</td><td>Built; the last model tests remain</td></tr><tr><td>5 to 8</td><td>Dashboard and Q&amp;A, backtest, paper trading, presentation</td><td>Not started</td></tr></tbody></table></div>
 <h3>Three rules explain most of the design</h3>
 <ul><li><strong>Code calculates, the LLM interprets.</strong> A language model can get arithmetic wrong, so it never does any.</li><li><strong>Everything takes an <code>as_of</code> date.</strong> Ask about 28 June 2024 and you get only what was public by the end of that day. Without this, a backtest would be cheating.</li><li><strong>Failures are visible.</strong> Missing data raises an error or lowers confidence. It is never filled with a guess.</li></ul>
-<p>Throughout this page, AAPL on 23 December 2026 is the worked example, using the real numbers from your cache.</p></section><section id="config"><h2>1. Settings: config.yaml and config.py</h2><p>Model names, thresholds and dates live in <code>config.yaml</code>. <code>config.py</code> loads that file and checks it before anything runs.</p>
+<p>What does the LLM do, then? It labels news, picks relevant filing passages, and writes short texts about evidence that code has collected. Code checks those texts before they are used.</p>
+<p>Sections 3 to 11 use AAPL on 23 December 2026 as the worked example. From section 14 on, the example is a real saved run on NVDA for 22 December 2026, with the local model.</p></section><section id="config"><h2>1. Settings: config.yaml and config.py</h2><p>Model names, thresholds and dates live in <code>config.yaml</code>. <code>config.py</code> loads that file and checks it before anything runs.</p>
 <figure><figcaption>src/stock_agents/config.py:29</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">StrictModel</span>(BaseModel):
     <span class="s">&quot;&quot;&quot;Reject unknown keys, so a typo in the config fails at startup.&quot;&quot;&quot;</span>
 
@@ -50,7 +50,7 @@ li{margin:5px 0}
     <span class="k">return</span> Config.model_validate(yaml.safe_load(path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)))</code></pre></figure>
 <ul><li><code>extra="forbid"</code> rejects unknown keys. A typo such as <code>temprature</code> stops the program instead of being ignored.</li><li><code>frozen=True</code> means no code can change a setting while the program runs.</li></ul>
 <p>Some checks compare settings with each other. This one catches weights that don't add up:</p>
-<figure><figcaption>src/stock_agents/config.py:113</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">TechnicalWeights</span>(StrictModel):
+<figure><figcaption>src/stock_agents/config.py:137</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">TechnicalWeights</span>(StrictModel):
     trend: float = Field(ge=<span class="n">0</span>)
     momentum: float = Field(ge=<span class="n">0</span>)
     macd: float = Field(ge=<span class="n">0</span>)
@@ -63,7 +63,7 @@ li{margin:5px 0}
             <span class="k">raise</span> ValueError(<span class="s">&quot;technical weights must sum to 1&quot;</span>)
         <span class="k">return</span> self</code></pre></figure>
 <h3>One place creates models</h3>
-<figure><figcaption>src/stock_agents/llm.py:24</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_model</span>(role: Role, config: Config) -&gt; BaseChatModel:
+<figure><figcaption>src/stock_agents/llm.py:25</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_model</span>(role: Role, config: Config) -&gt; BaseChatModel:
     <span class="s">&quot;&quot;&quot;Return the chat model configured for an agent role.&quot;&quot;&quot;</span>
     <span class="k">return</span> build_model(config.models.for_role(role))
 
@@ -73,18 +73,38 @@ li{margin:5px 0}
     <span class="k">match</span> profile:
         <span class="k">case</span> OllamaProfile():
             <span class="k">return</span> _build_ollama(profile)
+        <span class="k">case</span> ClaudeCodeProfile():  <span class="c"># before its parent class, AnthropicProfile</span>
+            <span class="c"># The key is a placeholder, so that a real one is never sent to the local endpoint.</span>
+            <span class="k">return</span> _build_claude(profile, api_key=<span class="s">&quot;local&quot;</span>, base_url=profile.base_url)
         <span class="k">case</span> AnthropicProfile():
-            <span class="k">return</span> _build_anthropic(profile)</code></pre></figure>
-<ul><li>An agent asks for a model by <em>role</em>, such as <code>judge</code>, and never by name.</li><li>Moving the judge to a hosted model later takes one line in the config: <code>judge: hosted</code>.</li><li>A test searches the source code to confirm that no model name appears outside the config.</li></ul>
-<details><summary>Interview: why not write the model name where it is used?</summary><p>Models change often, and an 8 GB GPU limits the choice. With one factory, every agent can be switched or compared without touching its code.</p></details></section><section id="structured"><h2>2. Getting reliable answers from an LLM</h2><p>This is built but not used in the main flow until phase 4. It asks a model for an answer that fits a Pydantic class, and retries once if the answer is invalid.</p>
-<figure><figcaption>src/stock_agents/schemas.py:31</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">JudgeDecision</span>(BaseModel):
-    <span class="s">&quot;&quot;&quot;The judge&#x27;s bounded change to the score, backed by evidence.&quot;&quot;&quot;</span>
+            <span class="k">return</span> _build_claude(profile, api_key=_anthropic_key(profile))</code></pre></figure>
+<ul><li>An agent asks for a model by <em>role</em>, such as <code>judge</code>, and never by name.</li><li>Moving the judge to a hosted model takes one line in the config: <code>judge: hosted</code>.</li><li>There are three ways to run: <code>local</code> (Ollama on your GPU, the default), <code>claude_code</code> (Claude through your own login, on this computer only) and <code>hosted</code> (the paid Claude API).</li><li>A test searches the source code to confirm that no model name appears outside the config.</li></ul>
+<details><summary>Interview: why not write the model name where it is used?</summary><p>Models change often, and an 8 GB GPU limits the choice. With one factory, every agent can be switched or compared without touching its code.</p></details></section><section id="structured"><h2>2. Getting reliable answers from an LLM</h2><p>Every LLM call in the system goes through one function. It asks for an answer that fits a Pydantic class, and retries once if the answer is invalid. The judge's answer is an example of such a class:</p>
+<figure><figcaption>src/stock_agents/schemas.py:122</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">JudgeDecision</span>(BaseModel):
+    <span class="s">&quot;&quot;&quot;The judge&#x27;s proposed change to the score. Code sets its sign and limits its size.
 
-    adjustment: float = Field(ge=-<span class="n">0.15</span>, le=<span class="n">0.15</span>, description=<span class="s">&quot;Between -0.15 and 0.15&quot;</span>)
-    reason: NonEmptyText
-    evidence_ids: list[str] = Field(min_length=<span class="n">1</span>, description=<span class="s">&quot;IDs of the evidence relied on&quot;</span>)</code></pre></figure>
-<figure><figcaption>src/stock_agents/structured.py:25</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">generate_structured</span>(model: BaseChatModel, schema: type[T], prompt: str) -&gt; StructuredResult[T]:
-    <span class="s">&quot;&quot;&quot;Ask for `schema`. If the answer is invalid, retry once with the error message.&quot;&quot;&quot;</span>
+    Models answer in field order, so the reason comes first. With the number first, the judge often
+    picked one that contradicted its own reason.
+    &quot;&quot;&quot;</span>
+
+    reason: NonEmptyText = Field(
+        description=<span class="s">&quot;What the base score misses, or why it needs no change&quot;</span>
+    )
+    evidence_ids: EvidenceIds = Field(description=<span class="s">&quot;IDs of the evidence relied on&quot;</span>)
+    direction: Literal[<span class="s">&quot;higher&quot;</span>, <span class="s">&quot;lower&quot;</span>, <span class="s">&quot;none&quot;</span>] = Field(
+        description=<span class="s">&quot;Where the score should move, following from the reason&quot;</span>
+    )
+    size: float = Field(ge=<span class="n">0</span>, allow_inf_nan=<span class="k">False</span>, description=<span class="s">&quot;From 0 to 0.15&quot;</span>)</code></pre></figure>
+<figure><figcaption>src/stock_agents/structured.py:26</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">generate_structured</span>(
+    model: BaseChatModel,
+    schema: type[T],
+    prompt: str,
+    find_problem: Callable[[T], str | <span class="k">None</span>] = <span class="k">lambda</span> answer: <span class="k">None</span>,
+) -&gt; StructuredResult[T]:
+    <span class="s">&quot;&quot;&quot;Ask for `schema`. If the answer is invalid, retry once with the error message.
+
+    `find_problem` checks what a schema cannot, such as whether a cited ID exists.
+    &quot;&quot;&quot;</span>
     <span class="c"># json_schema makes the provider constrain its output, instead of forcing a tool call.</span>
     structured = model.with_structured_output(schema, method=<span class="s">&quot;json_schema&quot;</span>, include_raw=<span class="k">True</span>)
     messages: list[BaseMessage] = [HumanMessage(prompt)]
@@ -92,14 +112,18 @@ li{margin:5px 0}
     <span class="k">for</span> attempt <span class="k">in</span> range(<span class="n">1</span>, MAX_ATTEMPTS + <span class="n">1</span>):
         answer = structured.invoke(messages)
         <span class="k">if</span> isinstance(answer[<span class="s">&quot;parsed&quot;</span>], schema):
-            <span class="k">return</span> StructuredResult(answer[<span class="s">&quot;parsed&quot;</span>], attempt)
-        error = str(answer[<span class="s">&quot;parsing_error&quot;</span>] <span class="k">or</span> <span class="s">&quot;The answer was empty.&quot;</span>)
+            problem = find_problem(answer[<span class="s">&quot;parsed&quot;</span>])
+            <span class="k">if</span> problem <span class="k">is</span> <span class="k">None</span>:
+                <span class="k">return</span> StructuredResult(answer[<span class="s">&quot;parsed&quot;</span>], attempt)
+            error = problem
+        <span class="k">else</span>:
+            error = str(answer[<span class="s">&quot;parsing_error&quot;</span>] <span class="k">or</span> <span class="s">&quot;The answer was empty.&quot;</span>)
         messages += [
             answer[<span class="s">&quot;raw&quot;</span>],
             HumanMessage(<span class="s">f&quot;</span><span class="s">That answer was invalid:\n</span>{error}<span class="s">\nReply again with valid JSON only.</span><span class="s">&quot;</span>),
         ]
     <span class="k">raise</span> StructuredOutputError(<span class="s">f&quot;</span>{schema.__name__}<span class="s">: </span>{error}<span class="s">&quot;</span>)</code></pre></figure>
-<ul><li>The schema limits the judge to a change of 0.15 either way. An answer of 0.5 fails validation.</li><li>On failure, the model sees its own answer and the error message, then gets one more try.</li><li>After the second failure an error is raised, so the analyst can be marked as failed.</li></ul>
+<ul><li>The field order matters. Models answer in order, so the reason comes before the number. With the number first, the judge often contradicted its own reason.</li><li><code>find_problem</code> checks what a schema can't, such as whether a cited ID exists.</li><li>On failure, the model sees its own answer and the error message, then gets one more try.</li><li>After the second failure an error is raised, and the caller decides what to do: mark the analyst as failed, or keep its score and leave the text out.</li></ul>
 <p>Four local models were tested on 20 fixed prompts. All reached 100% valid answers after a retry. <code>qwen3.5:9b</code> is the default, at a median of 1.9 seconds per call.</p></section><section id="prices"><h2>3. Prices</h2><p>Yahoo rewrites its history after every stock split. If you download Apple's 2019 prices today, they are already divided by the 4-for-1 split of 2020. That leaks the future, so the provider undoes it before saving.</p>
 <figure><figcaption>src/stock_agents/data/prices.py:55</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">undo_split_adjustment</span>(yahoo: pd.DataFrame) -&gt; pd.DataFrame:
     <span class="s">&quot;&quot;&quot;Turn Yahoo&#x27;s split-adjusted history into prices, volumes and dividends as traded.&quot;&quot;&quot;</span>
@@ -207,7 +231,7 @@ li{margin:5px 0}
     <span class="k">return</span> derived | reported</code></pre></figure>
 <ul><li>Values that already cover about 13 weeks are taken directly.</li><li>Otherwise, two totals that start on the same day are subtracted.</li><li><code>known</code> compares only figures available at the same time, so a later correction to one total doesn't distort the quarter.</li></ul>
 <div class="scroll"><table><thead><tr><th>AAPL fiscal 2026</th><th>Revenue</th><th>Filed</th></tr></thead><tbody><tr><td>Full year</td><td>$478.834 bn</td><td>3 Nov 2026</td></tr><tr><td>First nine months</td><td>$364.357 bn</td><td>31 Jul 2026</td></tr><tr><td><strong>Fourth quarter (calculated)</strong></td><td><strong>$114.477 bn</strong></td><td></td></tr></tbody></table></div>
-<details><summary>Interview: why not use Yahoo's financials?</summary><p>Yahoo shows today's view, including later corrections, and doesn't say when each number became public. That is fine as a cross-check, which is how it was used here, but not for a backtest.</p></details></section><section id="news"><h2>5. News</h2><p>News is stored but not scored yet. That happens in phase 4, when the LLM labels each article.</p>
+<details><summary>Interview: why not use Yahoo's financials?</summary><p>Yahoo shows today's view, including later corrections, and doesn't say when each number became public. That is fine as a cross-check, which is how it was used here, but not for a backtest.</p></details></section><section id="news"><h2>5. News</h2><p>This part only collects the articles. Section 16 shows how they become a score.</p>
 <figure><figcaption>src/stock_agents/data/news.py:91</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">get_news</span>(self, ticker: str, as_of: date) -&gt; list[Article]:
     <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
         <span class="k">raise</span> NewsDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
@@ -308,7 +332,7 @@ li{margin:5px 0}
             history.append(pe)
     <span class="k">return</span> history</code></pre></figure>
 <p>For each past month, this asks the provider what was known <em>that day</em>. It then compares today's P/E with the median of up to 60 such values.</p></section><section id="scoring"><h2>8. From numbers to scores</h2><p>Each metric becomes +1, 0 or -1. One small function handles both "higher is better" and "lower is better".</p>
-<figure><figcaption>src/stock_agents/analysis/scoring.py:29</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">band_points</span>(value: float | <span class="k">None</span>, band: Band) -&gt; int | <span class="k">None</span>:
+<figure><figcaption>src/stock_agents/analysis/scoring.py:30</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">band_points</span>(value: float | <span class="k">None</span>, band: Band) -&gt; int | <span class="k">None</span>:
     <span class="k">if</span> value <span class="k">is</span> <span class="k">None</span>:
         <span class="k">return</span> <span class="k">None</span>
     direction = <span class="n">1</span> <span class="k">if</span> band.good &gt; band.bad <span class="k">else</span> -<span class="n">1</span>
@@ -330,9 +354,9 @@ li{margin:5px 0}
 <div class="scroll"><table><thead><tr><th>AAPL technical</th><th>Points</th><th>Weight</th><th>Contribution</th></tr></thead><tbody><tr><td>Trend</td><td>0</td><td>0.35</td><td>0</td></tr><tr><td>Momentum</td><td>+1</td><td>0.25</td><td>+0.25</td></tr><tr><td>MACD</td><td>-1</td><td>0.15</td><td>-0.15</td></tr><tr><td>RSI</td><td>0</td><td>0.15</td><td>0</td></tr><tr><td>OBV</td><td>-1</td><td>0.10</td><td>-0.10</td></tr><tr><td><strong>Score</strong></td><td></td><td>1.00</td><td><strong>0.00</strong></td></tr></tbody></table></div>
 <p>Its financial score is +0.33: revenue growth and return on equity earn +1 each, the other four are 0, and 2 / 6 = 0.33.</p>
 <figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.scores AAPL --as-of 2024-06-28</code></pre></figure>
-<details><summary>Interview: what happens when a metric is missing?</summary><p>It is left out of the average and confidence drops. Caterpillar has no debt figure this quarter, so its financial confidence is 5/6. In phase 4, confidence reduces how much that score counts in the final recommendation.</p></details>
+<details><summary>Interview: what happens when a metric is missing?</summary><p>It is left out of the average and confidence drops. Caterpillar has no debt figure this quarter, so its financial confidence is 5/6. Confidence then reduces how much that score counts in the final recommendation (section 14).</p></details>
 <details><summary>Interview: do these scores predict returns?</summary><p>Not known yet. The thresholds are reasonable starting points, not proven values. The phase 6 backtest will test them, with the last two years kept untouched until the end.</p></details></section><section id="filings"><h2>9. Downloading filings</h2><p>The scores say <em>what</em> changed. Filings explain <em>why</em>. For each stock this step takes the latest annual report (10-K), three quarterly reports (10-Q) and four earnings releases (8-K).</p>
-<figure><figcaption>src/stock_agents/data/filings.py:67</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">list_filings</span>(self, ticker: str, as_of: date, counts: dict[Form, int]) -&gt; list[Filing]:
+<figure><figcaption>src/stock_agents/data/filings.py:68</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">list_filings</span>(self, ticker: str, as_of: date, counts: dict[Form, int]) -&gt; list[Filing]:
     <span class="k">if</span> <span class="k">not</span> is_valid_ticker(ticker):
         <span class="k">raise</span> FilingsDataError(<span class="s">f&quot;</span><span class="s">not a valid ticker: </span>{ticker!r}<span class="s">&quot;</span>)
     cik = find_cik(json.loads(self._get_listing(TICKERS_URL, <span class="s">&quot;tickers.json&quot;</span>, as_of)), ticker)
@@ -411,8 +435,8 @@ li{margin:5px 0}
         chunks.append(<span class="s">&quot;\n&quot;</span>.join(current))
     <span class="k">return</span> chunks</code></pre></figure>
 <ul><li>Whole paragraphs and tables are added until the next one would pass 450 tokens.</li><li>Each chunk starts with up to 60 tokens from the end of the one before, so an explanation is less likely to be cut from its context.</li><li>A table over the limit is split by rows, and its header is repeated in each part.</li></ul>
-<details><summary>Interview: why 450 tokens?</summary><p>The embedding model reads at most 512 tokens and silently ignores the rest. The planned reranker needs room for the question as well. The original plan of 500 to 800 tokens would have lost text without any error.</p></details></section><section id="index"><h2>11. Indexing the chunks</h2><p>An embedding model turns each chunk into a list of 384 numbers. Texts with similar meaning get similar numbers, so a question can find a passage that uses different words. The model runs on the CPU, which leaves the GPU for the LLM.</p>
-<figure><figcaption>src/stock_agents/rag/store.py:16</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">CpuEmbeddings</span>(Embeddings):
+<details><summary>Interview: why 450 tokens?</summary><p>The embedding model reads at most 512 tokens and silently ignores the rest. The reranker needs room for the question as well. The original plan of 500 to 800 tokens would have lost text without any error.</p></details></section><section id="index"><h2>11. Indexing the chunks</h2><p>An embedding model turns each chunk into a list of 384 numbers. Texts with similar meaning get similar numbers, so a question can find a passage that uses different words. The model runs on the CPU, which leaves the GPU for the LLM.</p>
+<figure><figcaption>src/stock_agents/rag/store.py:17</figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="f">CpuEmbeddings</span>(Embeddings):
     <span class="s">&quot;&quot;&quot;Keeps the GPU free for the LLM.&quot;&quot;&quot;</span>
 
     <span class="k">def</span> <span class="f">__init__</span>(self, model: str, cache_path: Path) -&gt; <span class="k">None</span>:
@@ -452,7 +476,7 @@ li{margin:5px 0}
         <span class="k">raise</span> RuntimeError(<span class="s">f&quot;</span><span class="s">chunk IDs of </span>{filing.accession}<span class="s"> are already used by another filing</span><span class="s">&quot;</span>)
     <span class="c"># One call, so an interrupted run cannot leave a filing half indexed.</span>
     store.add_texts(
-        texts=[chunk.text <span class="k">for</span> _, chunk <span class="k">in</span> chunks],
+        texts=[<span class="s">f&quot;</span>{chunk_label(filing, chunk.section)}<span class="s">\n</span>{chunk.text}<span class="s">&quot;</span> <span class="k">for</span> _, chunk <span class="k">in</span> chunks],
         metadatas=[
             {
                 <span class="s">&quot;chunk_id&quot;</span>: id_,
@@ -469,8 +493,391 @@ li{margin:5px 0}
         ids=ids,
     )
     <span class="k">return</span> IngestResult(filing=filing, chunks=dict(sections), problem=problem)</code></pre></figure>
-<ul><li><code>filed_at</code> is saved as a number such as 20261103, because Chroma compares numbers rather than dates. The next step uses it for the <code>as_of</code> filter.</li><li>All chunks of a filing are stored in one call. A filing that is already stored is skipped on the next run.</li><li>IDs such as <code>AAPL-10K-20261103-012</code> are short because the LLM will have to copy them when citing.</li><li>If the main section is missing, the result carries a warning.</li></ul>
-<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.rag.ingest AAPL</code></pre></figure></section><section id="tests"><h2>12. How it is tested</h2><p>There are 120 tests. None of them uses the network or a real LLM. Each provider accepts its download function as a parameter, so a test can pass in a fake one.</p>
+<ul><li><code>filed_at</code> is saved as a number such as 20261103, because Chroma compares numbers rather than dates. The search uses it for the <code>as_of</code> filter.</li><li><code>chunk_label</code> adds a first line with the company, document, section and period, because a chunk's own text rarely says them. Without that line, the search found a passage stating the answer for 72% of the test questions; with it, 88%.</li><li>All chunks of a filing are stored in one call. A filing that is already stored is skipped on the next run.</li><li>IDs such as <code>AAPL-10K-20261103-012</code> are short because the LLM will have to copy them when citing.</li><li>If the main section is missing, the result carries a warning.</li></ul>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.rag.ingest AAPL</code></pre></figure></section><section id="retrieve"><h2>12. Searching the filings</h2><p>The search looks for <strong>the reasons behind the financial numbers</strong>. Code has already calculated that revenue rose, for example. The filings say why.</p>
+<h3>What it searches for</h3>
+<p>In a full analysis, code picks the questions from a fixed table, <code>FILING_QUESTIONS</code> in <code>agents/analysts.py</code>. It asks only about metrics that moved the score, and at most three questions per run.</p>
+<div class="scroll"><table><thead><tr><th>What the code found</th><th>Question it searches with</th></tr></thead><tbody><tr><td>Revenue growth raised the score</td><td>Total revenue increased from a year ago, driven by which segments or products?</td></tr><tr><td>Revenue growth lowered the score</td><td>Total revenue decreased from a year ago, driven by which segments or products?</td></tr><tr><td>Margin change raised the score</td><td>Why did net income or margins improve?</td></tr><tr><td>Margin change lowered the score</td><td>Why did net income or margins decline?</td></tr><tr><td>Free cash flow yield lowered the score</td><td>What are the main reasons for capital spending?</td></tr><tr><td>Debt-to-equity lowered the score</td><td>What debt does the company have, and what is it used for?</td></tr><tr><td>Return on equity lowered the score</td><td>What reduced net income?</td></tr></tbody></table></div>
+<p>The answers explain the score but never change it.</p>
+<h3>The three stages</h3>
+<p>A search runs in three stages: two different searches, a merge, and a slower but more accurate reranking.</p>
+<div class="flow" role="img" aria-label="A question goes to a vector and a keyword search, whose results are merged, reranked and cut to five passages">
+<div class="col"><h4>Two searches</h4><span>By meaning: vectors, top 20</span><span>By word: BM25, top 20</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>Merge</h4><span>Reciprocal rank fusion</span><span>Keep 20</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>Rerank</h4><span>A model reads the question and each passage together</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>Result</h4><span>The best 5 passages</span></div>
+</div>
+<figure><figcaption>src/stock_agents/rag/retrieve.py:55</figcaption><pre tabindex="0"><code>conditions: list[dict] = [{<span class="s">&quot;ticker&quot;</span>: ticker}, {<span class="s">&quot;filed_at&quot;</span>: {<span class="s">&quot;$lte&quot;</span>: date_number(as_of)}}]
+<span class="k">if</span> recent_only:
+    start = _recent_start(store, conditions, config.recent_days)
+    <span class="k">if</span> start <span class="k">is</span> <span class="k">None</span>:
+        <span class="k">return</span> []
+    conditions.append({<span class="s">&quot;filed_at&quot;</span>: {<span class="s">&quot;$gte&quot;</span>: date_number(start)}})
+allowed = {<span class="s">&quot;$and&quot;</span>: conditions}
+<span class="c"># Both searches see only these chunks, so BM25 word counts cannot leak later filings either.</span>
+stored = store.get(where=allowed, include=[<span class="s">&quot;documents&quot;</span>, <span class="s">&quot;metadatas&quot;</span>])
+<span class="k">if</span> <span class="k">not</span> stored[<span class="s">&quot;ids&quot;</span>]:
+    <span class="k">return</span> []
+texts = dict(zip(stored[<span class="s">&quot;ids&quot;</span>], stored[<span class="s">&quot;documents&quot;</span>], strict=<span class="k">True</span>))
+metadata = dict(zip(stored[<span class="s">&quot;ids&quot;</span>], stored[<span class="s">&quot;metadatas&quot;</span>], strict=<span class="k">True</span>))
+
+found = store.similarity_search(question, k=config.candidates, filter=allowed)
+ids = [document.metadata[<span class="s">&quot;chunk_id&quot;</span>] <span class="k">for</span> document <span class="k">in</span> found]
+<span class="k">if</span> method != <span class="s">&quot;vector&quot;</span>:
+    ids = fuse_rankings([ids, keyword_search(question, texts, config.candidates)])
+    ids = ids[: config.candidates]
+<span class="k">if</span> method == <span class="s">&quot;hybrid_rerank&quot;</span>:
+    scores = dict(zip(ids, rerank(question, [texts[id_] <span class="k">for</span> id_ <span class="k">in</span> ids]), strict=<span class="k">True</span>))
+    ids = sorted(ids, key=scores.__getitem__, reverse=<span class="k">True</span>)
+best = [_to_passage(texts[id_], metadata[id_]) <span class="k">for</span> id_ <span class="k">in</span> ids[: config.results]]
+<span class="k">return</span> fit_prompt(best, config.max_passage_tokens)</code></pre></figure>
+<ul><li>The <code>as_of</code> filter comes first. Both searches see only filings public on that date.</li><li>Search by meaning finds passages that use other words. Search by word finds exact terms such as product names.</li><li><code>recent_only</code> limits the search to the newest quarter's filings, because older ones explain older numbers.</li><li><code>fit_prompt</code> drops the lowest-ranked passages if they would be too long. Ollama cuts long prompts without an error.</li></ul>
+<h3>How the first passages are found</h3>
+<p>No LLM is involved here. Each chunk gets a score for how well it fits the question, and each search keeps its 20 best.</p>
+<p><strong>By meaning</strong> (<code>store.similarity_search</code>):</p>
+<ol><li>When the filings were indexed, each chunk was turned into 384 numbers, called a vector (section 11).</li><li>The same model now turns the question into 384 numbers.</li><li>Chroma returns the 20 allowed chunks whose vectors point in the closest direction to the question's (cosine similarity).</li></ol>
+<p><strong>By word</strong> (<code>keyword_search</code>):</p>
+<figure><figcaption>src/stock_agents/rag/retrieve.py:81</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">keyword_search</span>(question: str, texts: dict[str, str], limit: int) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;IDs of the texts that share words with the question, best BM25 score first.&quot;&quot;&quot;</span>
+    [words] = bm25s.tokenize(question, return_ids=<span class="k">False</span>, show_progress=<span class="k">False</span>)
+    <span class="k">if</span> <span class="k">not</span> words:
+        <span class="k">return</span> []
+    <span class="c"># A few hundred chunks per stock index in milliseconds, so nothing is saved to disk.</span>
+    index = bm25s.BM25()
+    corpus = bm25s.tokenize(list(texts.values()), return_ids=<span class="k">False</span>, show_progress=<span class="k">False</span>)
+    index.index(corpus, show_progress=<span class="k">False</span>)
+    scores = dict(zip(texts, index.get_scores(words), strict=<span class="k">True</span>))
+    matches = [id_ <span class="k">for</span> id_ <span class="k">in</span> texts <span class="k">if</span> scores[id_] &gt; <span class="n">0</span>]
+    <span class="k">return</span> sorted(matches, key=scores.__getitem__, reverse=<span class="k">True</span>)[:limit]</code></pre></figure>
+<ol><li>The question is split into words. Very common ones, such as "a" and "by", are dropped.</li><li>BM25 scores every allowed chunk. A shared word adds more if few chunks contain it, and if it appears often in a short chunk.</li><li>Chunks that share no words are removed, and the 20 best are kept.</li></ol>
+<h3>A real search, stage by stage</h3>
+<p>This is the revenue question for NVDA on 22 December 2026:</p>
+<ol><li><strong>Filter:</strong> 408 NVDA chunks were public by that date. 121 of them come from the newest quarter's filings, which are searched first.</li><li><strong>Two searches:</strong> each returns 20 chunks. Together they make 28 different ones, because 12 are in both lists.</li><li><strong>Merge:</strong> the best 20 of the 28 are kept.</li><li><strong>Rerank:</strong> these five come out on top.</li></ol>
+<div class="scroll"><table><thead><tr><th>Final place and passage</th><th>By meaning</th><th>By word</th><th>After merge</th></tr></thead><tbody><tr><td>1. 10-Q: what drove revenue and income in each segment</td><td>1st</td><td>5th</td><td>2nd</td></tr><tr><td>2. 10-Q: Edge Computing revenue and margins</td><td>2nd</td><td>4th</td><td>4th</td></tr><tr><td>3. Earnings release: Data Center revenue up 110%, and why</td><td>5th</td><td>1st</td><td>3rd</td></tr><tr><td>4. 10-Q: table of revenue by segment</td><td>3rd</td><td>2nd</td><td>1st</td></tr><tr><td>5. 10-Q: growth "driven by data center products"</td><td>Not found</td><td>8th</td><td>13th</td></tr></tbody></table></div>
+<p>The fifth passage shows what the search by word and the reranking add. It directly answers the question, but the search by meaning missed it. The search by word found it, and the reranker moved it from 13th to 5th.</p>
+<h3>Merging two rankings</h3>
+<figure><figcaption>src/stock_agents/rag/retrieve.py:95</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">fuse_rankings</span>(rankings: list[list[str]]) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Reciprocal rank fusion: each list adds 1 / (RRF_K + rank) to an ID&#x27;s score.
+
+    It uses ranks because vector and BM25 scores are on different scales.
+    &quot;&quot;&quot;</span>
+    scores: dict[str, float] = {}
+    <span class="k">for</span> ranking <span class="k">in</span> rankings:
+        <span class="k">for</span> rank, id_ <span class="k">in</span> enumerate(ranking, start=<span class="n">1</span>):
+            scores[id_] = scores.get(id_, <span class="n">0</span>) + <span class="n">1</span> / (RRF_K + rank)
+    <span class="k">return</span> sorted(scores, key=scores.__getitem__, reverse=<span class="k">True</span>)</code></pre></figure>
+<p>The two searches score on different scales, so their scores can't be added. Their ranks can. A passage ranked 1st in one list and 3rd in the other gets 1/61 + 1/63 = 0.0323, which beats a passage that is 1st in only one list (0.0164).</p>
+<div class="scroll"><table><thead><tr><th>Passage that states the answer is in the top 5</th><th>Vector</th><th>Hybrid</th><th>Hybrid + reranking</th></tr></thead><tbody><tr><td>25 original questions</td><td>76%</td><td>80%</td><td><strong>88%</strong></td></tr><tr><td>8 fresh questions</td><td>5 of 8</td><td>5 of 8</td><td><strong>7 of 8</strong></td></tr><tr><td>Median seconds per search</td><td>0.07</td><td>0.13</td><td>1.1</td></tr></tbody></table></div>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.rag.retrieve AAPL &quot;Why did gross margin change?&quot; --as-of 2026-08-15</code></pre></figure>
+<details><summary>Interview: why not use vector search alone?</summary><p>It was measured. Adding keyword search and reranking moved the passage that states the answer into the top 5 more often: 88% against 76%. It costs about one second per search. The fresh questions were held back until all settings were chosen, so they are the fairer test, but there are only 8.</p></details></section><section id="cite"><h2>13. Grading and cited answers</h2><p>A search always returns something, even if nothing fits. So an LLM first picks the passages that state part of the answer. If there are none, it rewrites the search, at most twice.</p>
+<figure><figcaption>src/stock_agents/rag/grade.py:49</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">find_relevant</span>(
+    question: str,
+    ticker: str,
+    search: Callable[[str], list[Passage]],
+    model: BaseChatModel,
+    max_rewrites: int,
+) -&gt; SearchResult:
+    <span class="s">&quot;&quot;&quot;Search, grade, and rewrite the search at most `max_rewrites` times.&quot;&quot;&quot;</span>
+    searches = [question]
+    <span class="k">while</span> <span class="k">True</span>:
+        passages = search(searches[-<span class="n">1</span>])
+        <span class="k">if</span> <span class="k">not</span> passages:  <span class="c"># nothing is indexed, so other words cannot help</span>
+            <span class="k">return</span> SearchResult(passages=[], searches=searches)
+        <span class="c"># Always grade against the original question, so that a rewrite cannot change its meaning.</span>
+        relevant = grade(question, ticker, passages, model)
+        <span class="k">if</span> relevant <span class="k">or</span> len(searches) &gt; max_rewrites:
+            <span class="k">return</span> SearchResult(passages=relevant, searches=searches)
+        searches.append(rewrite(question, ticker, searches, model))</code></pre></figure>
+<ul><li>Results are always graded against the <em>original</em> question, so a rewrite can't change what was asked.</li><li>If nothing relevant turns up, the answer is that the filings don't say. No answer is invented.</li></ul>
+<h3>Checking the answer</h3>
+<p>The LLM writes at most three claims, each with the IDs of its passages. Code then checks every claim:</p>
+<figure><figcaption>src/stock_agents/rag/cite.py:96</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_problem</span>(claim: Claim, retrieved: dict[str, Passage]) -&gt; str | <span class="k">None</span>:
+    <span class="k">if</span> <span class="k">not</span> retrieved.keys() &gt;= set(claim.chunk_ids):
+        <span class="k">return</span> <span class="s">&quot;cites a passage that was not retrieved&quot;</span>
+    <span class="c"># The same text that the LLM saw, so the dates next to each passage count too.</span>
+    source = format_passages([retrieved[id_] <span class="k">for</span> id_ <span class="k">in</span> claim.chunk_ids])
+    <span class="k">if</span> missing := numbers_in(claim.text) - numbers_in(source):
+        <span class="k">return</span> <span class="s">f&quot;</span><span class="s">numbers not in the cited passages: </span>{<span class="s">&#x27;, &#x27;</span>.join(map(str, sorted(missing)))}<span class="s">&quot;</span>
+    <span class="k">return</span> <span class="k">None</span></code></pre></figure>
+<ul><li>A citation to a passage that was not retrieved is rejected.</li><li>So is a claim with a number that its cited passages don't contain.</li><li>The check can't tell whether a real number is used correctly. A gain described as a loss would pass.</li></ul>
+<div class="scroll"><table><thead><tr><th>Answer model, same search</th><th>Claims supported (target 90%)</th><th>Main point correct</th><th>Declined when unanswerable</th></tr></thead><tbody><tr><td><code>qwen3.5:9b</code>, local</td><td>66 of 75 (88%)</td><td>33 of 41</td><td>9 of 9</td></tr><tr><td>Claude Opus 5.6</td><td>66 of 66 (100%)</td><td>36 of 41</td><td>9 of 9</td></tr></tbody></table></div>
+<p>The local model just misses the 90% target, which is accepted as a known limit. Claude marked the claims, including its own, so its 100% still needs an independent check.</p>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.rag.cite AAPL &quot;Why did gross margin change?&quot;</code></pre></figure></section><section id="graph"><h2>14. The graph: how the agents connect</h2><p>LangGraph runs the steps as a graph. Each step, called a node, reads a shared state and returns only what it changes.</p>
+<div class="flow" role="img" aria-label="Load data, then three analysts in parallel, then combine scores and debate, then risk check and report">
+<div class="col"><h4>1. Prepare</h4><span>load_data</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>2. In parallel</h4><span>technical_analyst</span><span>financial_analyst</span><span>sentiment_analyst</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>3. Decide, in order</h4><span>combine_scores</span><span>bull</span><span>bear</span><span>judge</span></div>
+<div class="arrow">→</div>
+<div class="col"><h4>4. Report</h4><span>risk_check</span><span>report_writer</span></div>
+</div>
+<p>If fewer than two analysts have a usable score, the graph skips from <code>combine_scores</code> straight to <code>report_writer</code>, and the result is <code>INSUFFICIENT_DATA</code>.</p>
+<figure><figcaption>src/stock_agents/graph.py:90</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">build_graph</span>(checkpointer: BaseCheckpointSaver) -&gt; CompiledStateGraph:
+    graph = StateGraph(AnalysisState, context_schema=Services)
+    graph.add_node(<span class="s">&quot;load_data&quot;</span>, load_data)
+    graph.add_node(<span class="s">&quot;combine_scores&quot;</span>, combine_scores)
+    graph.add_edge(START, <span class="s">&quot;load_data&quot;</span>)
+    <span class="k">for</span> name, node <span class="k">in</span> ANALYSTS.items():
+        graph.add_node(name, node)
+        graph.add_edge(<span class="s">&quot;load_data&quot;</span>, name)
+    graph.add_edge(list(ANALYSTS), <span class="s">&quot;combine_scores&quot;</span>)  <span class="c"># waits for all three</span>
+    graph.add_conditional_edges(<span class="s">&quot;combine_scores&quot;</span>, enough_data, [<span class="s">&quot;bull&quot;</span>, <span class="s">&quot;report_writer&quot;</span>])
+    <span class="k">for</span> name, node <span class="k">in</span> {<span class="s">&quot;bull&quot;</span>: bull, <span class="s">&quot;bear&quot;</span>: bear, <span class="s">&quot;judge&quot;</span>: judge}.items():
+        graph.add_node(name, node)
+    graph.add_node(<span class="s">&quot;risk_check&quot;</span>, risk_check)
+    graph.add_edge(<span class="s">&quot;bull&quot;</span>, <span class="s">&quot;bear&quot;</span>)
+    graph.add_edge(<span class="s">&quot;bear&quot;</span>, <span class="s">&quot;judge&quot;</span>)
+    graph.add_edge(<span class="s">&quot;judge&quot;</span>, <span class="s">&quot;risk_check&quot;</span>)
+    graph.add_node(<span class="s">&quot;report_writer&quot;</span>, report_writer)
+    graph.add_edge(<span class="s">&quot;risk_check&quot;</span>, <span class="s">&quot;report_writer&quot;</span>)
+    graph.add_edge(<span class="s">&quot;report_writer&quot;</span>, END)
+    <span class="k">return</span> graph.compile(checkpointer=checkpointer)</code></pre></figure>
+<ul><li><code>add_edge(list(ANALYSTS), ...)</code> waits for all three analysts before continuing.</li><li><code>add_conditional_edges</code> chooses the next step from the state.</li><li>The order is fixed. The steps are always the same, so letting an LLM choose them would only add cost and ways to fail.</li></ul>
+<h3>Combining the three scores</h3>
+<figure><figcaption>src/stock_agents/analysis/scoring.py:115</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">combine_analysts</span>(reports: list[AnalystReport], config: ScoringConfig) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Average of the analysts&#x27; scores, weighted by importance and confidence.
+
+    None if too few analysts have a usable score. A failed analyst has none, and neither does one
+    with zero confidence, such as sentiment in a period without relevant news.
+    &quot;&quot;&quot;</span>
+    usable = [
+        (getattr(config.analyst_weights, r.analyst) * r.confidence, r.score)
+        <span class="k">for</span> r <span class="k">in</span> reports
+        <span class="k">if</span> r.status == <span class="s">&quot;ok&quot;</span> <span class="k">and</span> r.score <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">and</span> r.confidence
+    ]
+    <span class="k">if</span> len(usable) &lt; config.min_analysts:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> sum(weight * score <span class="k">for</span> weight, score <span class="k">in</span> usable) / sum(weight <span class="k">for</span> weight, _ <span class="k">in</span> usable)</code></pre></figure>
+<div class="scroll"><table><thead><tr><th>NVDA</th><th>Score</th><th>Confidence</th><th>Weight</th><th>Contribution</th></tr></thead><tbody><tr><td>Financial</td><td>+0.83</td><td>1.00</td><td>0.40</td><td>+0.333</td></tr><tr><td>Technical</td><td>-0.55</td><td>1.00</td><td>0.35</td><td>-0.193</td></tr><tr><td>Sentiment</td><td>-0.66</td><td>1.00</td><td>0.25</td><td>-0.166</td></tr><tr><td><strong>Base score</strong></td><td></td><td></td><td>1.00</td><td><strong>-0.02, so HOLD</strong></td></tr></tbody></table></div>
+<p>Strong financials are cancelled out by a falling price and bad news. An analyst that failed, or has zero confidence, is left out and the other weights count for more.</p>
+<h3>Saving and resuming</h3>
+<figure><figcaption>src/stock_agents/graph.py:122</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">run_analysis</span>(
+    graph: CompiledStateGraph, ticker: str, as_of: date, services: Services, new: bool = <span class="k">False</span>
+) -&gt; AnalysisState:
+    <span class="s">&quot;&quot;&quot;Return the saved result if there is one, finish a stopped run, or start a new one.&quot;&quot;&quot;</span>
+    models = services.config.models
+    <span class="c"># With the model names, a stopped run never continues on a different model.</span>
+    thread = <span class="s">f&quot;</span>{ticker}<span class="s">-</span>{as_of}<span class="s">-</span>{models.default}<span class="s">-</span>{models.describe()}<span class="s">&quot;</span>
+    config = {<span class="s">&quot;configurable&quot;</span>: {<span class="s">&quot;thread_id&quot;</span>: thread}}
+    saved = graph.get_state(config)
+    finished = saved.created_at <span class="k">and</span> <span class="k">not</span> saved.next
+    <span class="c"># A run finished by an earlier version of this graph has no report.</span>
+    <span class="k">if</span> new <span class="k">or</span> (finished <span class="k">and</span> <span class="s">&quot;report_md&quot;</span> <span class="k">not</span> <span class="k">in</span> saved.values):
+        graph.checkpointer.delete_thread(thread)
+        saved = graph.get_state(config)
+    <span class="k">elif</span> finished:
+        <span class="k">return</span> saved.values
+    <span class="c"># None continues from the last checkpoint. New input would add to the old reports instead.</span>
+    start = <span class="k">None</span> <span class="k">if</span> saved.created_at <span class="k">else</span> {<span class="s">&quot;ticker&quot;</span>: ticker, <span class="s">&quot;as_of&quot;</span>: as_of, <span class="s">&quot;reports&quot;</span>: []}
+    <span class="c"># &quot;sync&quot; saves each step before the next one starts, so a crash loses at most one step.</span>
+    <span class="k">return</span> graph.invoke(start, config, context=services, durability=<span class="s">&quot;sync&quot;</span>)</code></pre></figure>
+<ul><li>Every step is saved in a SQLite file. If Ollama stops halfway, the same command continues from the last finished step.</li><li>A finished run is shown again without any new LLM call. <code>--new</code> starts over.</li><li>The model names are part of the key, so changing a model starts a new run instead of mixing two models in one report.</li></ul>
+<details><summary>Interview: how can three analysts write to the same state at once?</summary><p>The <code>reports</code> field is declared as <code>Annotated[list[AnalystReport], operator.add]</code>. LangGraph then joins the three lists instead of letting one overwrite another. The branches run in parallel, but one GPU may still handle the LLM calls one at a time.</p></details></section><section id="analysts"><h2>15. The three analysts</h2><p>All three work the same way: code calculates the score, code writes the evidence as sentences, and the LLM explains that evidence.</p>
+<div class="scroll"><table><thead><tr><th>Analyst</th><th>Score comes from</th><th>What the LLM does</th></tr></thead><tbody><tr><td>Technical</td><td>Indicators (section 6)</td><td>Explains the signals</td></tr><tr><td>Financial</td><td>Ratios (section 7)</td><td>Finds reasons in filings, then explains</td></tr><tr><td>Sentiment</td><td>Labelled news (section 16)</td><td>Labels each article, then explains</td></tr></tbody></table></div>
+<figure><figcaption>src/stock_agents/agents/analysts.py:146</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_financial</span>(state: AnalysisState, services: Services) -&gt; AnalystReport:
+    _require(state, <span class="s">&quot;prices&quot;</span>, <span class="s">&quot;fundamentals&quot;</span>)
+    ticker, as_of = state[<span class="s">&quot;ticker&quot;</span>], state[<span class="s">&quot;as_of&quot;</span>]
+    score = _usable(
+        financial_score(
+            ticker, as_of, services.prices, services.fundamentals, services.config.scoring
+        )
+    )
+    <span class="k">if</span> error := state[<span class="s">&quot;data_errors&quot;</span>].get(<span class="s">&quot;filings&quot;</span>):
+        reasons, notes = [], [<span class="s">f&quot;</span><span class="s">Filings are missing, so this uses ratios only: </span>{error}<span class="s">&quot;</span>]
+    <span class="k">else</span>:
+        reasons, notes = _filing_evidence(score.signals, state, services)
+    evidence = metric_evidence(score.signals, <span class="s">&quot;F&quot;</span>) + reasons
+    model = services.get_model(<span class="s">&quot;financial_analyst&quot;</span>)
+    summary, problems = _explain(<span class="s">&quot;financial&quot;</span>, ticker, as_of, evidence, model)
+    <span class="k">return</span> AnalystReport(
+        analyst=<span class="s">&quot;financial&quot;</span>,
+        status=<span class="s">&quot;ok&quot;</span>,
+        score=score.score,
+        confidence=score.confidence,
+        summary=summary,
+        evidence=evidence,
+        notes=missing_note(score.signals) + notes + problems,
+    )</code></pre></figure>
+<h3>Evidence with IDs</h3>
+<p>Every fact gets an ID that later agents must cite: T for technical, F for financial, C for filing claims, S for the news total and N for a news article. From the NVDA run:</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Evidence text, written by code</th></tr></thead><tbody><tr><td>T1</td><td>Trend: price 134.93, 50-day average 170.35, 200-day average 197.99; the price is below the 50-day average, which is below the 200-day average. Effect on score: negative.</td></tr><tr><td>F1</td><td>Revenue, trailing 12 months: grew by 93.3% in a year. Effect on score: positive.</td></tr><tr><td>S1</td><td>Relevant news articles up to 2026-12-22: 32, of which 5 positive, 3 neutral, 24 negative.</td></tr></tbody></table></div>
+<p>Code even writes "above" and "below", because models sometimes compare two numbers wrongly.</p>
+<h3>From a number to its reason</h3>
+<figure><figcaption>src/stock_agents/agents/analysts.py:188</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">filing_questions</span>(signals: list[Signal], limit: int) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Ask only about metrics that moved the score, in the order the spec lists them.&quot;&quot;&quot;</span>
+    asked = [FILING_QUESTIONS.get((signal.name, signal.points)) <span class="k">for</span> signal <span class="k">in</span> signals]
+    <span class="k">return</span> [question <span class="k">for</span> question <span class="k">in</span> asked <span class="k">if</span> question][:limit]</code></pre></figure>
+<p>Code chooses the filing questions. Only results that moved the score get one, at most three. NVDA's revenue growth scored +1, so the question was which segments or products drove it. The filing's answer became evidence C1: sales of its Blackwell architecture.</p>
+<h3>When something goes wrong</h3>
+<figure><figcaption>src/stock_agents/agents/analysts.py:108</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_run</span>(
+    analyst: Analyst,
+    work: Callable[[AnalysisState, Services], AnalystReport],
+    state: AnalysisState,
+    services: Services,
+) -&gt; dict:
+    <span class="k">try</span>:
+        report = work(state, services)
+    <span class="k">except</span> EXPECTED_ERRORS <span class="k">as</span> error:
+        report = AnalystReport(analyst=analyst, status=<span class="s">&quot;failed&quot;</span>, notes=[str(error)])
+    <span class="k">return</span> {<span class="s">&quot;reports&quot;</span>: [report]}</code></pre></figure>
+<ul><li>An expected problem, such as missing news, marks only that analyst as failed. The others continue.</li><li>An unexpected one, such as Ollama not running, stops the run, which can be resumed later.</li><li>If only the explanation fails its checks, the score stays and the report says that the text is missing.</li><li>If the LLM gives no valid answer to a filing question, only that question is lost. The report says which one.</li></ul></section><section id="sentiment"><h2>16. Scoring the news</h2><p>The LLM gives each article a label (-1, 0 or 1) and a relevance from 0 to 1. Code does the rest.</p>
+<figure><figcaption>src/stock_agents/analysis/sentiment.py:28</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">article_weight</span>(item: LabelledArticle, as_of: date, half_life_days: float) -&gt; float:
+    age = (as_of - item.article.public_at.astimezone(NEW_YORK).date()).days
+    <span class="k">return</span> item.relevance * <span class="n">0.5</span> ** (age / half_life_days)
+
+
+<span class="k">def</span> <span class="f">score_sentiment</span>(
+    articles: list[LabelledArticle], as_of: date, config: SentimentConfig
+) -&gt; SentimentScore:
+    <span class="s">&quot;&quot;&quot;Every article counts by its weight. Only relevant ones raise the confidence.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">weight</span>(item: LabelledArticle) -&gt; float:
+        <span class="k">return</span> article_weight(item, as_of, config.half_life_days)
+
+    total = sum(map(weight, articles))
+    relevant = [item <span class="k">for</span> item <span class="k">in</span> articles <span class="k">if</span> item.relevance &gt;= config.min_relevance]
+    <span class="k">return</span> SentimentScore(
+        score=sum(weight(item) * item.label <span class="k">for</span> item <span class="k">in</span> articles) / total <span class="k">if</span> total <span class="k">else</span> <span class="k">None</span>,
+        confidence=min(<span class="n">1</span>, len(relevant) / config.full_confidence_articles),
+        relevant=sorted(relevant, key=weight, reverse=<span class="k">True</span>),
+    )</code></pre></figure>
+<ul><li>An article's weight halves every 3 days. With relevance 0.8, it counts 0.8 today and 0.4 three days later.</li><li>The score is the weighted average of the labels.</li><li>Confidence grows with the number of relevant articles and is full at 10.</li></ul>
+<p>Articles are labelled ten at a time. Code checks that every article got exactly one label, and asks again if not.</p>
+<p>This is the weakest part. On 50 new headlines the local model agreed with hand labels on 60%, against a target of 80%. Sentiment therefore has the lowest weight of the three, and the limit is stated in the README.</p></section><section id="checks"><h2>17. Checking what the LLM writes</h2><p>Explanations, the debate and the overview all consist of points: one sentence plus the IDs it relies on. The same check covers them all.</p>
+<figure><figcaption>src/stock_agents/agents/explain.py:58</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">find_problem</span>(answer: CitedPoints, evidence: list[Evidence]) -&gt; str | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Unknown IDs, or numbers that are not in the evidence cited next to them.
+
+    This cannot tell whether a number is described correctly, such as &quot;rose&quot; for a fall.
+    &quot;&quot;&quot;</span>
+    texts = {item.id: item.text <span class="k">for</span> item <span class="k">in</span> evidence}
+    problems = []
+    <span class="k">for</span> point <span class="k">in</span> answer.points:
+        <span class="k">if</span> unknown := [id_ <span class="k">for</span> id_ <span class="k">in</span> point.evidence_ids <span class="k">if</span> id_ <span class="k">not</span> <span class="k">in</span> texts]:
+            problems.append(<span class="s">f&quot;</span><span class="s">These evidence IDs do not exist: </span>{<span class="s">&#x27;, &#x27;</span>.join(unknown)}<span class="s">.</span><span class="s">&quot;</span>)
+            <span class="k">continue</span>
+        cited = <span class="s">&quot; &quot;</span>.join(texts[id_] <span class="k">for</span> id_ <span class="k">in</span> point.evidence_ids)
+        <span class="k">if</span> wrong := numbers_in(point.text) - numbers_in(cited):
+            problems += [_misplaced(number, texts) <span class="k">for</span> number <span class="k">in</span> sorted(wrong)]
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(problems) <span class="k">or</span> <span class="k">None</span></code></pre></figure>
+<ul><li>An ID that doesn't exist is rejected.</li><li>Every number in a sentence must appear in the evidence cited next to it. Numbers are compared as values, so 1,628 equals 1628.</li><li>The error message says where the number really is, so the one retry can fix the citation.</li></ul>
+<figure><figcaption>src/stock_agents/agents/explain.py:75</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">find_vague_period</span>(answer: CitedPoints, evidence: list[Evidence]) -&gt; str | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Phrases such as &quot;last quarter&quot;, unless the evidence cited next to them uses the same one.&quot;&quot;&quot;</span>
+    texts = {item.id: item.text.lower() <span class="k">for</span> item <span class="k">in</span> evidence}
+    <span class="k">for</span> point <span class="k">in</span> answer.points:
+        cited = <span class="s">&quot; &quot;</span>.join(texts[id_] <span class="k">for</span> id_ <span class="k">in</span> point.evidence_ids)
+        <span class="k">for</span> phrase <span class="k">in</span> VAGUE_PERIOD.findall(point.text):
+            <span class="k">if</span> phrase.lower() <span class="k">not</span> <span class="k">in</span> cited:
+                <span class="k">return</span> <span class="s">f&#x27;</span><span class="s">Do not write &quot;</span>{phrase}<span class="s">&quot;. Name the period exactly as the evidence does.</span><span class="s">&#x27;</span>
+    <span class="k">return</span> <span class="k">None</span></code></pre></figure>
+<p>In the debate and the overview, phrases such as "last quarter" are rejected too. Models used them for a quarter a year earlier, which a number check can't see.</p>
+<details><summary>Interview: does this stop all mistakes?</summary><p>No. It stops invented numbers and sources, but not a true number described wrongly, such as "rose" for a fall. A wrong date can also pass if another item cited in the same point has that date. That is why reports will still be checked by hand.</p></details></section><section id="debate"><h2>18. Bull, bear and judge</h2><p>The bull argues why the price may rise. The bear sees the bull's case and argues why it may fall. Both may use only the collected evidence.</p>
+<figure><figcaption>src/stock_agents/agents/debate.py:147</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">_wrong_side</span>(side: str, answer: DebateCase, evidence: list[Evidence]) -&gt; str | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;A case must use at least one item that supports its side, if there is any.&quot;&quot;&quot;</span>
+    wanted = SUPPORTS[side]
+    supporting = {item.id <span class="k">for</span> item <span class="k">in</span> evidence <span class="k">if</span> item.points == wanted}
+    cited = {id_ <span class="k">for</span> point <span class="k">in</span> answer.points <span class="k">for</span> id_ <span class="k">in</span> point.evidence_ids}
+    <span class="k">if</span> <span class="k">not</span> supporting <span class="k">or</span> supporting &amp; cited:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> (
+        <span class="s">f&quot;</span><span class="s">This does not make the </span>{side}<span class="s"> case. Use at least one of the items with a </span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span>{EFFECT[wanted]}<span class="s"> effect: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(supporting))}<span class="s">.</span><span class="s">&quot;</span>
+    )</code></pre></figure>
+<p>Each side must cite at least one item that supports it, if there is any. Before this rule, the bear on AMZN only repeated the bull's points. If nothing supports a side, it may say that it has no case.</p>
+<h3>The judge only comments</h3>
+<figure><figcaption>src/stock_agents/agents/debate.py:97</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">judge</span>(state: AnalysisState, runtime: Runtime[Services]) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;The LLM proposes an adjustment. Code limits it and sets the score and recommendation.&quot;&quot;&quot;</span>
+    scoring = runtime.context.config.scoring
+    <span class="k">if</span> state[<span class="s">&quot;bull_case&quot;</span>] <span class="k">and</span> state[<span class="s">&quot;bear_case&quot;</span>]:
+        adjustment, reason = decide(state, runtime.context.get_model(<span class="s">&quot;judge&quot;</span>), scoring)
+    <span class="k">else</span>:
+        adjustment, reason = <span class="n">0.0</span>, state[<span class="s">&quot;judge_reason&quot;</span>]  <span class="c"># set by the side that failed</span>
+    <span class="k">if</span> <span class="k">not</span> scoring.judge_moves_score:
+        adjustment = <span class="n">0.0</span>
+    final_score = clip(state[<span class="s">&quot;base_score&quot;</span>] + adjustment, <span class="n">1</span>)
+    <span class="k">return</span> {
+        <span class="s">&quot;adjustment&quot;</span>: adjustment,
+        <span class="s">&quot;judge_reason&quot;</span>: reason,
+        <span class="s">&quot;final_score&quot;</span>: final_score,
+        <span class="s">&quot;recommendation&quot;</span>: recommend(final_score, scoring),
+    }</code></pre></figure>
+<p>The judge was built to move the score by up to 0.15 for something the score misses, such as a one-time gain. Then it was tested on 10 fixed cases, 5 runs each:</p>
+<div class="scroll"><table><thead><tr><th>Judge</th><th>Stable cases (target 10)</th><th>Right when filings matter (target 80%)</th><th>Leaves the score alone when it should (target 80%)</th></tr></thead><tbody><tr><td><code>qwen3.5:9b</code></td><td>9</td><td>97%</td><td>25%</td></tr><tr><td>Claude Opus 5.6</td><td>10</td><td>100%</td><td>80%</td></tr></tbody></table></div>
+<p>The local judge nearly always changed something, often repeating what the score already counts. Claude passed here, but on real data it moved CAT from SELL to HOLD because of revenue growth that was already in the score. So <code>judge_moves_score</code> is <code>false</code> for every model, and the judge's text is a comment.</p>
+<h3>The final recommendation</h3>
+<figure><figcaption>src/stock_agents/analysis/scoring.py:136</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">recommend</span>(final_score: float, config: ScoringConfig) -&gt; Recommendation:
+    <span class="k">if</span> final_score &gt;= config.buy_from:
+        <span class="k">return</span> <span class="s">&quot;BUY&quot;</span>
+    <span class="k">return</span> <span class="s">&quot;SELL&quot;</span> <span class="k">if</span> final_score &lt;= config.sell_from <span class="k">else</span> <span class="s">&quot;HOLD&quot;</span></code></pre></figure>
+<p>BUY from +0.25, SELL from -0.25, otherwise HOLD. Code decides this, never an LLM.</p>
+<details><summary>Interview: why keep a judge that changes nothing?</summary><p>Its comment helps a reader, and the failed test is a result worth showing. The phase 6 backtest will show whether letting it move the score adds anything.</p></details></section><section id="risk"><h2>19. Risk warnings</h2><p>Warnings inform the reader and never change the score. There are three kinds: high volatility, weak or missing analysts, and an earnings release expected within 14 days.</p>
+<figure><figcaption>src/stock_agents/analysis/risk.py:19</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">volatility</span>(close: pd.Series, days: int) -&gt; float | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;How much daily returns vary, as a yearly figure. `close` comes from `adjust_prices`.&quot;&quot;&quot;</span>
+    returns = close.pct_change().iloc[<span class="n">1</span>:]
+    <span class="k">if</span> len(returns) &lt; days:
+        <span class="k">return</span> <span class="k">None</span>
+    <span class="k">return</span> float(returns.iloc[-days:].std() * math.sqrt(TRADING_DAYS))
+
+
+<span class="k">def</span> <span class="f">next_earnings</span>(releases: list[date], as_of: date) -&gt; date | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Estimate the next earnings release: one from the past year, moved a year ahead.
+
+    An estimate stays open for a week after its date, in case the company reports late.
+    &quot;&quot;&quot;</span>
+    known = [day <span class="k">for</span> day <span class="k">in</span> releases <span class="k">if</span> day &lt;= as_of]
+    expected = [day + YEAR <span class="k">for</span> day <span class="k">in</span> known <span class="k">if</span> day + YEAR &gt;= as_of - LATE]
+    still_open = [
+        day <span class="k">for</span> day <span class="k">in</span> expected <span class="k">if</span> <span class="k">not</span> any(abs(day - other) &lt;= SAME_RELEASE <span class="k">for</span> other <span class="k">in</span> known)
+    ]
+    <span class="k">return</span> min(still_open, default=<span class="k">None</span>)</code></pre></figure>
+<ul><li>Volatility is how much daily returns vary, scaled to a year. Above 40% gives a warning. NVDA was at 89%.</li><li>The next earnings date is an estimate: a release from the past year plus 52 weeks. It uses only dates known on <code>as_of</code>.</li><li>Over two years of the 10 demo stocks, the warning was on a week before all 80 releases. About 1 in 9 warning days was a false alarm.</li></ul></section><section id="report"><h2>20. The report</h2><p>The LLM writes only the overview, 3 to 5 checked sentences. Code writes everything else, so a score, table or link can't be mistyped by a model.</p>
+<figure><figcaption>src/stock_agents/agents/report.py:66</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">render_report</span>(state: AnalysisState, overview: str, config: Config) -&gt; str:
+    <span class="s">&quot;&quot;&quot;The whole report in Markdown. `overview` is not used if there is too little data.&quot;&quot;&quot;</span>
+    enough_data = state[<span class="s">&quot;final_score&quot;</span>] <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>
+    parts = [
+        <span class="s">f&quot;</span><span class="s"># </span>{state[<span class="s">&#x27;ticker&#x27;</span>]}<span class="s">: </span>{state[<span class="s">&#x27;recommendation&#x27;</span>].replace(<span class="s">&#x27;_&#x27;</span>, <span class="s">&#x27; &#x27;</span>)}<span class="s">&quot;</span>,
+        <span class="s">f&quot;</span><span class="s">As of </span>{state[<span class="s">&#x27;as_of&#x27;</span>]}<span class="s">. </span>{DISCLAIMER}<span class="s">&quot;</span>,
+        <span class="s">f&quot;</span><span class="s">Model: </span>{escape(config.models.describe())}<span class="s">. Code sets the scores and the recommendation.</span><span class="s">&quot;</span>,
+    ]
+    <span class="k">if</span> enough_data:
+        parts += [_score_line(state, config.scoring), <span class="s">&quot;## Overview&quot;</span>, overview]
+    <span class="k">else</span>:
+        parts.append(
+            <span class="s">f&quot;</span><span class="s">Fewer than </span>{config.scoring.min_analysts}<span class="s"> analysts have a usable score, so there is </span><span class="s">&quot;</span>
+            <span class="s">&quot;no recommendation.&quot;</span>
+        )
+    reports = in_order(state[<span class="s">&quot;reports&quot;</span>])
+    parts += [<span class="s">&quot;## Scores&quot;</span>, _score_table(reports, config.scoring)]
+    <span class="k">if</span> enough_data:
+        parts += _debate(state, config.scoring)
+        parts += [<span class="s">&quot;## Risk warnings&quot;</span>, _bullets(state[<span class="s">&quot;risk_flags&quot;</span>]) <span class="k">or</span> <span class="s">&quot;None.&quot;</span>]
+    <span class="k">for</span> report <span class="k">in</span> reports:
+        parts += _analyst(report)
+    <span class="k">if</span> evidence := all_evidence(state):
+        parts += [<span class="s">&quot;## Evidence&quot;</span>, <span class="s">&quot;\n&quot;</span>.join(_evidence_line(item) <span class="k">for</span> item <span class="k">in</span> evidence)]
+    <span class="k">return</span> <span class="s">&quot;\n\n&quot;</span>.join(parts) + <span class="s">&quot;\n&quot;</span></code></pre></figure>
+<ul><li>The model's name comes from the config, because models often misstate their own name.</li><li>If the overview fails its checks, the report says so and the rest is still printed.</li><li>With too little data, code writes the whole report and no LLM is asked.</li><li>Headlines come from outside, so <code>escape</code> shows them as plain text. A headline can't add a link or formatting.</li></ul>
+<p>The start of a report, shortened from the NVDA run. That run was saved before the model line was added, so the line is shown here as the current code writes it:</p>
+<figure><figcaption>Report excerpt</figcaption><pre tabindex="0"><code># NVDA: HOLD
+
+As of 2026-12-22. Educational project, not financial advice.
+
+Model: qwen3.5:9b. Code sets the scores and the recommendation.
+
+**Final score -0.02** (base score -0.02, judge +0.00).
+BUY from +0.25, SELL from -0.25, else HOLD.
+
+...
+
+## Risk warnings
+
+- High volatility: 89% a year over the last 60 trading days.</code></pre></figure>
+<p>To use Claude instead of the local model, start the local endpoint in one terminal, then run the analysis in another:</p>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run python -m stock_agents.claude_code_api
+uv run python -m stock_agents.analyse NVDA --profile claude_code</code></pre></figure></section><section id="tests"><h2>21. How it is tested</h2><p>There are 232 tests. None of them uses the network or a real LLM. Each provider accepts its download function as a parameter, so a test can pass in a fake one. A fake model returns fixed answers, which lets the whole graph run in a test.</p>
 <figure><figcaption>src/stock_agents/data/prices.py:80</figcaption><pre tabindex="0"><code><span class="k">def</span> <span class="f">__init__</span>(
     self,
     cache_path: Path,
@@ -484,10 +891,11 @@ li{margin:5px 0}
     self._download = download
     self._now = now
     self._sleep = sleep</code></pre></figure>
-<div class="scroll"><table><thead><tr><th>What must hold</th><th>Test file</th></tr></thead><tbody><tr><td>Nothing dated after <code>as_of</code> appears</td><td>test_prices, test_fundamentals, test_news, test_filings</td></tr><tr><td>Q4 is calculated correctly and fallback names work</td><td>test_fundamentals</td></tr><tr><td>Indicators and ratios match hand calculations</td><td>test_indicators, test_ratios</td></tr><tr><td>Missing data lowers confidence</td><td>test_scoring</td></tr><tr><td>Chunks stay within the limit and lose no words</td><td>test_parse</td></tr><tr><td>Filings are not indexed twice</td><td>test_ingest</td></tr></tbody></table></div>
-<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run pytest</code></pre></figure></section><section id="next"><h2>13. What comes next</h2><p>The rest of phase 3 makes the index useful:</p>
-<ol><li><strong>Retrieval:</strong> search by meaning and by keyword, merge the results, and rerank the top 20 down to 5.</li><li><strong>Checks:</strong> grade the results, rewrite a weak question, and reject citations to chunks that were not retrieved.</li><li><strong>Evaluation:</strong> 30 questions that compare three ways of searching.</li></ol><p>Phase 4 then connects everything with LangGraph: three analysts, a bull and a bear, a judge, and the final report.</p>
+<div class="scroll"><table><thead><tr><th>What must hold</th><th>Test file</th></tr></thead><tbody><tr><td>Nothing dated after <code>as_of</code> appears</td><td>test_prices, test_fundamentals, test_news, test_filings</td></tr><tr><td>Q4 is calculated correctly and fallback names work</td><td>test_fundamentals</td></tr><tr><td>Indicators and ratios match hand calculations</td><td>test_indicators, test_ratios</td></tr><tr><td>Missing data lowers confidence</td><td>test_scoring</td></tr><tr><td>Chunks stay within the limit and lose no words</td><td>test_parse</td></tr><tr><td>Filings are not indexed twice</td><td>test_ingest</td></tr><tr><td>Searches never see later filings</td><td>test_retrieve</td></tr><tr><td>Claims with unknown sources or numbers are rejected</td><td>test_answers</td></tr><tr><td>A failed analyst is reported, and a stopped run resumes</td><td>test_graph</td></tr><tr><td>The judge can't exceed 0.15</td><td>test_debate</td></tr><tr><td>Warnings use only what was known</td><td>test_risk</td></tr><tr><td>The report is complete, and outside text can't add links</td><td>test_report</td></tr></tbody></table></div>
+<figure><figcaption>Try it</figcaption><pre tabindex="0"><code>uv run pytest</code></pre></figure><p>These tests check the code. How good the models are is measured separately in <code>evals/</code>: filing search, news labels, the judge and structured output. Those runs use the real models.</p></section><section id="next"><h2>22. What comes next</h2><p>These steps would finish phase 4. None has started:</p>
+<ol><li><strong>Filing search failures:</strong> keep the financial score if the filing search gives two invalid answers. Today the whole financial analyst fails.</li><li><strong>Claude run:</strong> one full NVDA report on Claude, compared with the local one.</li><li><strong>Check by hand:</strong> 20 reports, looking for wrong numbers or directions.</li><li><strong>Final run:</strong> all 10 demo stocks plus one forced analyst failure.</li></ol>
+<p>After that come the dashboard with questions and answers (phase 5), the backtest (6), paper trading with human approval (7) and the presentation (8).</p>
 <h3>Known limits so far</h3>
-<ul><li>News starts on 29 April 2026, so sentiment can't be tested on earlier dates.</li><li>Caterpillar's missing debt figure may flatter its score.</li><li>Debt leaves out most leases, so debt/equity can be lower than on Yahoo.</li><li>The 10 demo stocks were picked today, so they are already known survivors.</li></ul></section></main></div><script>const links=new Map([...document.querySelectorAll('nav a')].map(a=>[a.hash.slice(1),a]));
+<ul><li>With the local model, 88% of filing claims are supported by their passages, just below the 90% target.</li><li>News labels agree with hand labels on 60% of new headlines. Always answering "neutral" would reach 70%.</li><li>The checks on LLM texts can't catch a true number that is described wrongly.</li><li>News starts on 29 April 2026, so sentiment can't be tested on earlier dates.</li><li>Caterpillar's missing debt figure may flatter its score.</li><li>Debt leaves out most leases, so debt/equity can be lower than on Yahoo.</li><li>The scores are not yet shown to predict returns. The backtest will test that.</li><li>The 10 demo stocks were picked today, so they are already known survivors.</li></ul></section></main></div><script>const links=new Map([...document.querySelectorAll('nav a')].map(a=>[a.hash.slice(1),a]));
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));links.get(e.target.id).classList.add('on')}}),{rootMargin:'-10% 0px -80% 0px'});
 document.querySelectorAll('section').forEach(s=>seen.observe(s));</script></body></html>

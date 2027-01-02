@@ -80,6 +80,7 @@ rejects an explanation that cites unknown evidence or contains a number its evid
   answer. Code adds the period to every filing claim.
 - An analyst without a valid score is shown as failed with the reason, and the others continue. If only
   its explanation fails the checks, the score is kept and the report says that the text is missing.
+  The same applies if the model gives no valid answer to a filing question.
   With fewer than two usable scores the result is `INSUFFICIENT_DATA`.
 - Every step is saved in `.cache/checkpoints.sqlite`. Run the same command again to finish a run that
   was stopped, or to see a finished one. `--new` discards the saved result.

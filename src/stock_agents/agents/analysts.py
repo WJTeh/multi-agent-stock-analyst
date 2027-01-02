@@ -194,11 +194,18 @@ def filing_questions(signals: list[Signal], limit: int) -> list[str]:
 def _filing_evidence(
     signals: list[Signal], state: AnalysisState, services: Services
 ) -> tuple[list[Evidence], list[str]]:
-    """Checked claims from the filings, and a note for each question they do not answer."""
+    """Checked claims from the filings, and a note for each question without an answer.
+
+    An invalid LLM answer costs only its own question, because the score does not depend on it.
+    """
     evidence: list[Evidence] = []
     notes = []
     for question in filing_questions(signals, services.config.agents.max_filing_questions):
-        claims, passages = _ask_filings(question, state, services)
+        try:
+            claims, passages = _ask_filings(question, state, services)
+        except StructuredOutputError as error:
+            notes.append(f"The model gave no valid answer to: {question} {error}")
+            continue
         if not claims:
             notes.append(f"The filings gave no usable answer to: {question}")
         for claim in claims:

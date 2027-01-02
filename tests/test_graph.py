@@ -82,6 +82,21 @@ def test_an_invalid_explanation_is_left_out_but_the_score_is_kept(graph, service
     assert len(models["technical_analyst"].seen) == 2
 
 
+def test_a_failed_filing_question_keeps_the_score_and_the_other_answers(graph, services, models):
+    facts = services.fundamentals.get_fundamentals("AAA", AS_OF)
+    facts["net_income"] = [10.0] * 4 + [30.0] * 4  # a better margin adds a second question
+    services.fundamentals.get_fundamentals = lambda ticker, as_of: facts
+    valid = ANSWERS["retrieval_grader"][0]
+    models["retrieval_grader"] = fake("not JSON", "still not JSON", valid)
+    state = run_analysis(graph, "AAA", AS_OF, services)
+    report = by_name(state)["financial"]
+    assert report.status == "ok" and report.score is not None
+    assert [item.id for item in report.evidence if item.id.startswith("C")] == ["C1"]
+    [note] = [note for note in report.notes if "gave no valid answer" in note]
+    assert "Total revenue increased" in note
+    assert "- The model gave no valid answer" in state["report_md"]
+
+
 def test_sentiment_fails_without_valid_labels(graph, services, models):
     models["sentiment_analyst"] = fake(labels((1, 1, 1.0)))  # there are two articles
     failed = by_name(run_analysis(graph, "AAA", AS_OF, services))["sentiment"]
